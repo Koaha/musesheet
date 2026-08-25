@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>琴房 Practice Room</title>
+<meta name="description" content="Piano arrangements worked into key-by-key practice pages.">
+<style>
+:root{
+  --ground:#e9ebe6; --paper:#f4f5f2; --sunk:#dfe2dc;
+  --ink:#14161a; --ink-2:#4a5150; --ink-3:#78807d;
+  --rule:#cdd2cb; --rule-2:#bcc3ba;
+  --rh:#a92f28; --lh:#2f5a4c; --lh-soft:#2f5a4c18;
+  --gold:#836316; --gold-soft:#83631614;
+  --shadow:0 1px 2px rgba(20,22,26,.07), 0 6px 22px rgba(20,22,26,.06);
+  --ff-sans:system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --ff-serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --ff-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0f1013; --paper:#181a1e; --sunk:#121417;
+  --ink:#e7e4dc; --ink-2:#a3a8a3; --ink-3:#767c78;
+  --rule:#2b2f33; --rule-2:#3a3f43;
+  --rh:#e2695c; --lh:#6fae95; --lh-soft:#6fae951f;
+  --gold:#cfa44e; --gold-soft:#cfa44e1a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 24px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  --ground:#0f1013; --paper:#181a1e; --sunk:#121417;
+  --ink:#e7e4dc; --ink-2:#a3a8a3; --ink-3:#767c78;
+  --rule:#2b2f33; --rule-2:#3a3f43;
+  --rh:#e2695c; --lh:#6fae95; --lh-soft:#6fae951f;
+  --gold:#cfa44e; --gold-soft:#cfa44e1a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--ff-sans);
+  font-size:16px;line-height:1.62;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px 96px}
+h1,h2,h3{font-family:var(--ff-serif);text-wrap:balance;margin:0;line-height:1.22;font-weight:700}
+p{margin:0}
+.mono{font-family:var(--ff-mono);font-variant-numeric:tabular-nums}
+
+header.mast{padding:66px 0 32px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:var(--ff-mono);font-size:11px;letter-spacing:.19em;
+  text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-size:clamp(38px,7vw,64px);font-weight:900;letter-spacing:.05em;margin:14px 0 8px}
+.sub{font-size:clamp(15px,2.2vw,18px);color:var(--ink-2);font-weight:500;max-width:56ch}
+
+.count{font-family:var(--ff-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;margin:44px 0 14px;display:block}
+
+.entry{background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow);
+  margin-bottom:20px;overflow:hidden}
+.entry-top{padding:22px 24px 18px;display:grid;gap:8px}
+.tag{font-family:var(--ff-mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--gold);font-weight:600}
+.entry h2{font-size:clamp(24px,4vw,32px);letter-spacing:.03em}
+.entry .en{font-size:15px;color:var(--ink-2);font-weight:500}
+.facts{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.fact{font-family:var(--ff-mono);font-size:11.5px;letter-spacing:.02em;
+  border:1px solid var(--rule-2);border-radius:2px;padding:4px 9px;color:var(--ink-2)}
+.fact b{color:var(--ink);font-weight:600}
+.note{font-size:14.5px;color:var(--ink-2);line-height:1.55;max-width:64ch;margin-top:4px}
+
+.links{border-top:1px solid var(--rule);background:var(--sunk);
+  display:flex;flex-wrap:wrap;gap:1px}
+.lk{flex:1 1 auto;background:var(--paper);padding:14px 18px;text-decoration:none;
+  display:grid;gap:2px;min-width:150px;border:0}
+.lk:hover{background:var(--lh-soft)}
+.lk:focus-visible{outline:2px solid var(--rh);outline-offset:-2px}
+.lk .t{font-size:14.5px;font-weight:600;color:var(--rh)}
+.lk .d{font-family:var(--ff-mono);font-size:11px;color:var(--ink-3);letter-spacing:.02em}
+.lk.file .t{color:var(--lh)}
+
+footer{margin-top:66px;padding-top:22px;border-top:1px solid var(--rule);
+  font-size:13.5px;color:var(--ink-3);max-width:64ch;display:grid;gap:10px}
+footer a{color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <div class="eyebrow">Piano · practice pages</div>
+  <h1>琴房</h1>
+  <p class="sub">Arrangements worked out key by key, hand by hand — each one a page you can prop on the music stand and play along with. Everything here runs offline.</p>
+</header>
+
+<span class="count" id="count"></span>
+<main id="list"></main>
+
+<footer>
+  <p>Each practice page is a single self-contained HTML file: no network requests, no fonts to load, audio synthesized in the browser. Open one from a phone at the piano and it works with the wifi off.</p>
+  <p>Source scores are not included in this repository — only the practice pages and the MIDI generated from them.</p>
+</footer>
+
+</div>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   TO ADD A SCORE: copy one block, change the fields, done.
+   `files` entries: {t: label, d: sub-label, href: path, file: true|false}
+   Set file:true for downloads (MIDI etc), false for a page to open.
+   ───────────────────────────────────────────────────────────── */
+const SCORES=[
+{
+  tag:'Black Myth: Wukong',
+  title:'云宫讯音',
+  en:'Celestial Symphony — the white-key edition',
+  facts:['A minor · <b>no sharps or flats</b>','<b>43</b> bars','4/4 · <b>♩=70</b>','Level <b>late beginner</b>','<b>34</b> drills'],
+  note:'Transposed so every note falls on a white key. Both hands on one grid with the count on every attack, a reorderable running order, and the whole piece playable back at your own tempo.',
+  files:[
+    {t:'Open the practice page', d:'wukong-white-keys.html', href:'Wukong/wukong-white-keys.html'},
+    {t:'MIDI · as printed',      d:'wukong-white-keys.mid',       href:'Wukong/midi/wukong-white-keys.mid',       file:1},
+    {t:'MIDI · rolled chords',   d:'wukong-white-keys-rolls.mid', href:'Wukong/midi/wukong-white-keys-rolls.mid', file:1},
+    {t:'MIDI · A C B D order',   d:'wukong-white-keys-acbd.mid',  href:'Wukong/midi/wukong-white-keys-acbd.mid',  file:1}
+  ]
+}
+];
+
+const list=document.getElementById('list');
+SCORES.forEach(s=>{
+  const el=document.createElement('article'); el.className='entry';
+  const top=document.createElement('div'); top.className='entry-top';
+  top.innerHTML=`<div class="tag">${s.tag}</div><h2>${s.title}</h2>
+    <div class="en">${s.en}</div>
+    <div class="facts">${s.facts.map(f=>`<span class="fact">${f}</span>`).join('')}</div>
+    <p class="note">${s.note}</p>`;
+  const links=document.createElement('div'); links.className='links';
+  s.files.forEach(f=>{
+    const a=document.createElement('a');
+    a.className='lk'+(f.file?' file':''); a.href=f.href;
+    if(f.file) a.setAttribute('download','');
+    a.innerHTML=`<span class="t">${f.t}</span><span class="d">${f.d}</span>`;
+    links.append(a);
+  });
+  el.append(top,links); list.append(el);
+});
+const n=SCORES.length;
+document.getElementById('count').textContent=n===1?'One arrangement':n+' arrangements';
+</script>
+</body>
+</html>
