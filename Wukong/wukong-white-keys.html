@@ -1,0 +1,804 @@
+<title>云宫讯音 in A Minor</title>
+<style>
+:root{
+  --ground:#e9ebe6; --paper:#f4f5f2; --sunk:#dfe2dc;
+  --ink:#14161a; --ink-2:#4a5150; --ink-3:#78807d;
+  --rule:#cdd2cb; --rule-2:#bcc3ba;
+  --rh:#a92f28; --rh-soft:#a92f2818;
+  --lh:#2f5a4c; --lh-soft:#2f5a4c18;
+  --gold:#836316; --gold-soft:#83631614;
+  --key-w:#fbfbf9; --key-b:#23262a; --key-edge:#b9beb7;
+  --shadow:0 1px 2px rgba(20,22,26,.07), 0 6px 22px rgba(20,22,26,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0f1013; --paper:#181a1e; --sunk:#121417;
+  --ink:#e7e4dc; --ink-2:#a3a8a3; --ink-3:#767c78;
+  --rule:#2b2f33; --rule-2:#3a3f43;
+  --rh:#e2695c; --rh-soft:#e2695c1f;
+  --lh:#6fae95; --lh-soft:#6fae951f;
+  --gold:#cfa44e; --gold-soft:#cfa44e1a;
+  --key-w:#d8d6cf; --key-b:#1b1e21; --key-edge:#41464a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 24px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  --ground:#0f1013; --paper:#181a1e; --sunk:#121417;
+  --ink:#e7e4dc; --ink-2:#a3a8a3; --ink-3:#767c78;
+  --rule:#2b2f33; --rule-2:#3a3f43;
+  --rh:#e2695c; --rh-soft:#e2695c1f;
+  --lh:#6fae95; --lh-soft:#6fae951f;
+  --gold:#cfa44e; --gold-soft:#cfa44e1a;
+  --key-w:#d8d6cf; --key-b:#1b1e21; --key-edge:#41464a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.62;margin:0;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px 96px}
+h1,h2,h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  text-wrap:balance;margin:0;line-height:1.22;font-weight:700}
+p{margin:0}
+a{color:var(--rh)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  font-variant-numeric:tabular-nums}
+
+/* ── masthead ───────────────────────────── */
+header.mast{padding:64px 0 34px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;letter-spacing:.19em;
+  text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-size:clamp(40px,7.4vw,72px);font-weight:900;letter-spacing:.04em;margin:14px 0 6px}
+.sub-en{font-family:system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:clamp(15px,2.2vw,19px);
+  color:var(--ink-2);font-weight:500;letter-spacing:.01em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.fact{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12px;letter-spacing:.03em;
+  border:1px solid var(--rule-2);border-radius:2px;padding:5px 10px;color:var(--ink-2);
+  background:var(--paper)}
+.fact b{color:var(--ink);font-weight:600}
+
+/* ── transport ──────────────────────────── */
+.transport{position:sticky;top:0;z-index:40;background:var(--ground);
+  border-bottom:1px solid var(--rule);margin-bottom:0;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:11px 0}
+.transport label{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+input[type=range]{accent-color:var(--rh);width:150px;vertical-align:middle}
+#bpmOut{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-weight:600;color:var(--ink);
+  min-width:66px;display:inline-block;font-size:13px}
+.navlinks{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.navlinks a{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12px;text-decoration:none;
+  color:var(--ink-2);padding:4px 8px;border-radius:2px}
+.navlinks a:hover{background:var(--sunk);color:var(--ink)}
+.navlinks a:focus-visible{outline:2px solid var(--rh);outline-offset:1px}
+
+/* ── prose ──────────────────────────────── */
+.prose{max-width:68ch}
+.prose p+p{margin-top:14px}
+h2{font-size:clamp(25px,3.6vw,33px);letter-spacing:.02em}
+h3{font-size:19px;letter-spacing:.01em;font-weight:700}
+.lede{font-size:18px;color:var(--ink-2);margin-top:18px;max-width:64ch}
+
+/* ── the three laws ─────────────────────── */
+.laws{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin:32px 0 8px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.law{background:var(--paper);padding:22px 20px}
+.law .n{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;letter-spacing:.16em;
+  color:var(--gold);font-weight:600;text-transform:uppercase}
+.law h3{margin:9px 0 8px;font-size:17px}
+.law p{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+
+/* ── sections ───────────────────────────── */
+section.sec{padding-top:60px;scroll-margin-top:60px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:8px}
+.sec-letter{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12px;font-weight:600;
+  letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.sec-bars{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12px;color:var(--ink-3);
+  margin-left:auto;letter-spacing:.04em}
+.sec-note{font-size:15.5px;color:var(--ink-2);margin:16px 0 4px;max-width:66ch}
+
+/* ── drill card ─────────────────────────── */
+.drill{background:var(--paper);border:1px solid var(--rule);margin-top:22px;
+  box-shadow:var(--shadow);overflow:hidden}
+.drill-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--sunk)}
+.hand{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.13em;text-transform:uppercase;padding:3px 8px;border-radius:2px;
+  white-space:nowrap}
+.hand.rh{color:var(--rh);background:var(--rh-soft);border:1px solid var(--rh)}
+.hand.lh{color:var(--lh);background:var(--lh-soft);border:1px solid var(--lh)}
+.hand.both{color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold)}
+.drill-name{font-weight:600;font-size:15.5px}
+.drill-bars{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;color:var(--ink-3)}
+.play{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;
+  font-weight:600;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;
+  background:var(--ink);color:var(--ground);border:0;padding:7px 15px;border-radius:2px}
+.play:hover{opacity:.86}
+.play:focus-visible{outline:2px solid var(--rh);outline-offset:2px}
+.play.on{background:var(--rh);color:#fff}
+.drill-body{padding:18px}
+.tip{font-size:14.5px;color:var(--ink-2);line-height:1.55;padding:0 18px 18px;
+  max-width:70ch}
+.tip b{color:var(--ink);font-weight:600}
+.warn{border-left:3px solid var(--gold);background:var(--gold-soft);
+  padding:12px 14px;margin:0 18px 18px;font-size:14px;color:var(--ink-2);line-height:1.55}
+.warn b{color:var(--gold);font-weight:600;letter-spacing:.02em}
+
+/* ── beat grid ──────────────────────────── */
+.gridwrap{overflow-x:auto;padding-bottom:4px}
+.staffrow{display:flex;align-items:stretch;gap:0;min-width:640px;margin-bottom:3px}
+.rowlab{flex:0 0 30px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10px;font-weight:600;
+  letter-spacing:.1em;color:var(--ink-3);display:flex;align-items:center;
+  justify-content:flex-end;padding-right:9px}
+.grid{flex:1;display:grid;gap:2px}
+.cell{border-radius:2px;padding:4px 3px 4px;text-align:center;min-height:58px;
+  display:flex;flex-direction:column;justify-content:center;gap:2px;
+  border:1px solid transparent;transition:transform .09s ease}
+.cell.rh{background:var(--rh-soft);border-color:var(--rh)}
+.cell.lh{background:var(--lh-soft);border-color:var(--lh)}
+.cell.rest{background:transparent;border-color:var(--rule);border-style:dashed}
+.cell.lit{transform:translateY(-2px)}
+.cell.rh.lit{background:var(--rh);border-color:var(--rh)}
+.cell.lh.lit{background:var(--lh);border-color:var(--lh)}
+.cell.lit .nn,.cell.lit .ff{color:#fff}
+.ct{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:9px;font-weight:600;line-height:1;
+  color:var(--ink-3);letter-spacing:.05em;opacity:.8}
+.ct.beat{color:var(--ink-2);font-weight:700;opacity:1}
+.ct.one{color:var(--gold);font-weight:700;opacity:1;font-size:10px}
+.cell.lit .ct{color:rgba(255,255,255,.8)}
+.nn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;font-weight:600;
+  line-height:1.28;color:var(--ink);letter-spacing:-.01em}
+.ff{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10px;font-weight:600;
+  line-height:1.2;letter-spacing:.06em}
+.cell.rh .ff{color:var(--rh)}
+.cell.lh .ff{color:var(--lh)}
+.beats{display:flex;min-width:640px;margin-bottom:5px}
+.beats .rowlab{flex:0 0 30px}
+.beats .bgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.beats span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10px;color:var(--ink-3);
+  letter-spacing:.14em;border-left:1px solid var(--rule-2);padding-left:5px}
+.barsep{width:1px;background:var(--ink-3);margin:0 3px;flex:0 0 1px}
+
+/* ── keyboard ───────────────────────────── */
+.kbwrap{margin-top:16px;overflow-x:auto}
+.kb{position:relative;display:flex;min-width:280px;height:104px;user-select:none}
+.wk{position:relative;flex:1 0 30px;background:var(--key-w);border:1px solid var(--key-edge);
+  border-radius:0 0 3px 3px;margin-right:-1px}
+.wk .lbl{position:absolute;bottom:4px;left:0;right:0;text-align:center;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:9px;color:var(--ink-3)}
+.bk{position:absolute;top:0;width:22px;height:62px;background:var(--key-b);
+  border-radius:0 0 3px 3px;z-index:2;transform:translateX(-50%)}
+.wk.on{background:var(--rh);border-color:var(--rh)}
+.wk.on.lhk{background:var(--lh);border-color:var(--lh)}
+.bk.on{background:var(--rh)}
+.bk.on.lhk{background:var(--lh)}
+.fg{position:absolute;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-weight:600;
+  font-size:12px;color:#fff;left:50%;transform:translateX(-50%)}
+.wk .fg{bottom:19px}
+.bk .fg{bottom:6px;font-size:11px}
+.kbkey{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10.5px;color:var(--ink-3);
+  margin-top:9px;letter-spacing:.03em}
+
+/* ── ladder table ───────────────────────── */
+table{border-collapse:collapse;width:100%;margin-top:20px;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600;border-bottom:1px solid var(--ink-3)}
+td.mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:var(--sunk)}
+.tblwrap{overflow-x:auto}
+
+.sub{border-left:3px solid var(--lh);background:var(--lh-soft);
+  padding:12px 14px;margin:0 18px 18px;font-size:14px;color:var(--ink-2);line-height:1.55}
+.sub b{color:var(--lh);font-weight:600}
+.changed{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:22px}
+.chg{background:var(--paper);padding:15px 18px;display:grid;
+  grid-template-columns:78px 1fr;gap:16px;align-items:baseline}
+.chg .b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;font-weight:600;
+  color:var(--gold);letter-spacing:.06em}
+.chg .d{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+.chg .d b{color:var(--ink);font-weight:600}
+@media(max-width:560px){.chg{grid-template-columns:1fr;gap:5px}}
+.player{background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow);
+  margin-top:24px;padding:26px 24px;display:grid;gap:20px}
+.ptop{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.pbtn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:13px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;cursor:pointer;background:var(--ink);color:var(--ground);
+  border:0;padding:15px 30px;border-radius:2px;flex:0 0 auto}
+.pbtn:hover{opacity:.87}
+.pbtn:focus-visible{outline:2px solid var(--rh);outline-offset:2px}
+.pbtn.on{background:var(--rh);color:#fff}
+.pread{display:flex;gap:26px;flex-wrap:wrap;align-items:baseline}
+.pstat{display:flex;flex-direction:column;gap:2px}
+.pstat .k{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.pstat .v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:20px;font-weight:600;
+  color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.pstat .v.sm{font-size:15px;font-weight:500;color:var(--ink-2)}
+.ptrack{position:relative;height:34px;background:var(--sunk);border:1px solid var(--rule);
+  border-radius:2px;overflow:hidden}
+.pfill{position:absolute;inset:0 auto 0 0;width:0;background:var(--rh);opacity:.22}
+.pmark{position:absolute;top:0;bottom:0;width:1px;background:var(--rule-2)}
+.pmark.big{background:var(--ink-3)}
+.pmark span{position:absolute;top:3px;left:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  font-size:9px;color:var(--ink-3);letter-spacing:.06em;white-space:nowrap}
+.phead{position:absolute;top:0;bottom:0;width:2px;background:var(--rh);left:0}
+.pnote{font-size:14.5px;color:var(--ink-2);line-height:1.55;max-width:70ch}
+.pnote b{color:var(--ink);font-weight:600}
+.order{display:flex;gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin-top:24px;flex-wrap:wrap}
+.chip{background:var(--paper);padding:14px 15px;flex:1 1 152px;display:grid;gap:4px;min-width:0}
+.chip.newmat{background:var(--gold-soft)}
+.chip-h{display:flex;align-items:center;gap:6px}
+.chip-l{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:23px;font-weight:600;color:var(--rh);line-height:1}
+.chip.newmat .chip-l{color:var(--gold)}
+.mv{margin-left:auto;background:transparent;border:1px solid var(--rule-2);color:var(--ink-2);
+  font-size:12px;line-height:1;cursor:pointer;border-radius:2px;padding:4px 7px}
+.mv+.mv{margin-left:0}
+.mv:hover:not(:disabled){background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.mv:disabled{opacity:.3;cursor:default}
+.mv:focus-visible{outline:2px solid var(--rh);outline-offset:1px}
+.chip-n{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.chip-b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;color:var(--ink-3);letter-spacing:.03em}
+.chip-w{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.presetrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.preset{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;cursor:pointer;background:transparent;color:var(--ink-2);
+  border:1px solid var(--rule-2);padding:7px 13px;border-radius:2px}
+.preset:hover{background:var(--sunk);color:var(--ink)}
+.preset.active{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.preset:focus-visible{outline:2px solid var(--rh);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--rule-2);border-radius:2px;overflow:hidden;flex:0 0 auto}
+.segb{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;cursor:pointer;background:transparent;color:var(--ink-2);
+  border:0;padding:11px 15px;white-space:nowrap}
+.segb+.segb{border-left:1px solid var(--rule-2)}
+.segb:hover{background:var(--sunk);color:var(--ink)}
+.segb.active{background:var(--lh);color:#fff}
+.segb:focus-visible{outline:2px solid var(--rh);outline-offset:-3px}
+.seams{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:24px}
+.seam{background:var(--paper);padding:14px 17px;display:grid;
+  grid-template-columns:62px 200px 1fr;gap:16px;align-items:baseline}
+.seam-j{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:14px;font-weight:600;color:var(--ink)}
+.seam-h{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;color:var(--ink-3);letter-spacing:.02em}
+.seam-h b{color:var(--lh);font-weight:600}
+.seam-t{font-size:14px;color:var(--ink-2);line-height:1.5}
+.seam-t b{color:var(--ink);font-weight:600}
+@media(max-width:660px){.seam{grid-template-columns:1fr;gap:4px}}
+footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--rule);
+  font-size:13.5px;color:var(--ink-3);max-width:68ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="eyebrow">Black Myth: Wukong · white keys only · 43 bars</div>
+  <h1>云宫讯音</h1>
+  <div class="sub-en">Celestial Symphony, transposed to A minor — no black keys, both hands</div>
+  <div class="facts">
+    <span class="fact"><b>4/4</b> throughout</span>
+    <span class="fact"><b>♩=70</b></span>
+    <span class="fact">A minor · <b>no sharps or flats</b></span>
+    <span class="fact">Level <b>late beginner</b></span>
+    <span class="fact">≈ <b>2:30</b></span>
+    <span class="fact"><b>34</b> drills · all 43 bars</span>
+    <span class="fact">Works <b>offline</b></span>
+  </div>
+</header>
+
+<div class="transport">
+  <label for="bpm">Tempo</label>
+  <input id="bpm" type="range" min="34" max="80" value="52" step="2">
+  <span id="bpmOut" class="mono">♩=52</span>
+  <nav class="navlinks">
+    <a href="#a">A · Ostinato</a><a href="#b">B · Flute</a><a href="#c">C · Theme</a>
+    <a href="#d">D · Octaves</a><a href="#e">E · Coda</a><a href="#changed">Changes</a><a href="#plan">Plan</a><a href="#whole">Order</a>
+  </nav>
+</div>
+
+<div class="prose">
+  <p class="lede">Every note in this version is a white key. Each drill shows <b>both hands on one grid</b>, so you can read exactly which strikes land together and which land between — with the count written on every attack. Learn hands separately first, in the order the sections are numbered, then use the grid to put them back together.</p>
+  <p style="margin-top:14px;font-size:15px;color:var(--ink-2);max-width:64ch">Read the counts down the column: <b class="mono" style="color:var(--gold)">1</b> is the downbeat of a bar, <b class="mono">2 3 4</b> are the other beats, and <span class="mono">e &amp; a</span> are the sixteenths in between. A dot means a thirty-second, falling between two sixteenths. Any two cells sharing a column are struck at the same instant.</p>
+</div>
+
+<div class="laws">
+  <div class="law">
+    <div class="n">Law one</div>
+    <h3>Your left hand plays one shape</h3>
+    <p>Root, fifth, octave — fingers <b class="mono">5&nbsp;2&nbsp;1</b>. A–E–A, F–C–F, G–D–G, E–B–E, C–G–C, D–A–D. That single hand-shape covers roughly 90% of the piece. Learn the shape once, then you only ever move it.</p>
+  </div>
+  <div class="law">
+    <div class="n">Law two</div>
+    <h3>Two rhythms run the whole piece</h3>
+    <p>The <b>push</b> (bars 1–8): a 16th on the beat, then a second attack immediately after that holds. The <b>gallop</b> (bars 22–37): dotted-8th, 16th tied over, 8th. Clap each one out loud before you touch a key — the rhythms, not the notes, are what this piece is made of.</p>
+  </div>
+  <div class="law">
+    <div class="n">Law three</div>
+    <h3>Flat fingers, not curled</h3>
+    <p>With no black keys to reach over, let the hand sit low and the fingers lie long. Play near the front edge of the keys where the leverage is easiest. The curled, arched hand you need for the original key will only make this version harder.</p>
+  </div>
+  <div class="law">
+    <div class="n">Law four</div>
+    <h3>Roll what is held, strike what drives</h3>
+    <p>Spread the chords that <b>ring</b> — bar 8, the four held bass chords in bars 17–20, the last chord of the piece. Never spread the ones that <b>pulse</b>: the push in bars 1–7, the gallop in bars 22–37, the repeating inner notes in bar 20. Those are the motor. A rolled chord arrives late by design, and a motor that arrives late is a motor that has stopped.</p>
+  </div>
+</div>
+
+<div id="sections"></div>
+
+<section class="sec" id="changed">
+  <div class="sec-head">
+    <span class="sec-letter">Honesty</span>
+    <h2>What this version changes</h2>
+    <span class="sec-bars">8 transposed, 1 optional</span>
+  </div>
+  <p class="sec-note">A minor is the only minor key with no black keys, so a white-key version has to make choices. Thirty-five of the forty-three bars transpose exactly — same intervals, same shapes, nothing lost. These eight do not. Each one is flagged again on the drill it belongs to.</p>
+  <div class="changed">
+    <div class="chg"><div class="b">The key</div><div class="d">The original moves from <b>B♭ minor</b> to <b>F minor</b> at bar 21. Both halves are now in <b>A minor</b>, because only one minor key is all white. The piece loses a modulation; every theme keeps its own shape.</div></div>
+    <div class="chg"><div class="b">Bars 9–12</div><div class="d">The raised sixth that gives the flute line its Dorian tint would be F♯. This version plays <b>F natural</b> — plain A minor. The most audible of the changes.</div></div>
+    <div class="chg"><div class="b">Bar 12</div><div class="d">The left hand’s second interval is <b>B–E</b>, a fourth, rather than the strict B–F, which is a tritone and sounds sour under a rising line.</div></div>
+    <div class="chg"><div class="b">Bars 14, 20</div><div class="d">The bright major chord needs G♯, so it is <b>E minor</b> here. The gesture survives; the shaft of light does not.</div></div>
+    <div class="chg"><div class="b">Bar 27</div><div class="d">The major third glaring against a minor chord — the most surprising note in the arrangement — becomes an ordinary <b>F natural</b>. If you learn one black key for this piece, make it this one.</div></div>
+    <div class="chg"><div class="b">Bar 8 <em>(optional)</em></div><div class="d">The one place on this page where the notes are <b>mine, not the file’s</b>. Alongside the printed version — one chord struck seven times — there is a second drill that re-voices the same bar using the ostinato figure from bars 1–2, so the climax flows instead of stopping. Built entirely from material already in your arrangement. Take it or leave it; the full-piece playback uses the printed bar.</div></div>
+    <div class="chg"><div class="b">Bar 37</div><div class="d">The climactic <b>half-step</b> drop becomes a <b>whole-step</b> drop, A down to G. Less violent, and completely idiomatic for this modal language.</div></div>
+  </div>
+</section>
+
+<section class="sec" id="plan">
+  <div class="sec-head">
+    <span class="sec-letter">Practice</span>
+    <h2>The four-week ladder</h2>
+    <span class="sec-bars">tempo targets</span>
+  </div>
+  <p class="sec-note">Do not run the piece top to bottom until week three. Sections D and A are the two that need physical conditioning, so they go first and get the most days.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Week</th><th>Work on</th><th>Hands</th><th>Tempo</th><th>You're done when</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td>D-gallop (bars 22–25), A-engine (bars 1–4)</td><td>Separate</td><td class="mono">♩=40–48</td><td>LH plays 8 bars of gallop without looking down</td></tr>
+      <tr><td class="mono">2</td><td>B (9–12), C (13–20), add hands together on A and D</td><td>Together</td><td class="mono">♩=48–58</td><td>C's arpeggio sweeps are even, not rushed at the top</td></tr>
+      <tr><td class="mono">3</td><td>E (38–43), joins: 8→9, 12→13, 21→22, 37→38</td><td>Together</td><td class="mono">♩=58–66</td><td>You can start from any of the four joins cold</td></tr>
+      <tr><td class="mono">4</td><td>Full run, dynamics, pedal</td><td>Together</td><td class="mono">♩=66–70</td><td>Three clean runs in a row at ♩=70</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 style="margin-top:38px">Pedal</h3>
+  <p class="sec-note">One rule: the pedal changes when the left-hand chord changes, never when the melody changes. In bars 1–8 that is twice per bar. In bars 22–33 it's on beats 1 and 3. In bars 14 and 16 you hold one pedal for the entire bar — that's what lets the two-octave sweep sound like a harp instead of a scale.</p>
+
+  <h3 style="margin-top:30px">Dynamics</h3>
+  <p class="sec-note">The arrangement is written without dynamic marks, so shape it yourself: bars 1–8 start <b>mp</b> and grow; bars 9–12 drop back to <b>p</b> — it's the solo flute line; bars 13–20 build steadily; bars 22–37 are <b>f</b> and never let up; bar 38 drops suddenly to <b>mf</b> so the last five bars can climb again to the end.</p>
+</section>
+
+<section class="sec" id="whole">
+  <div class="sec-head">
+    <span class="sec-letter">Combined</span>
+    <h2>Running order</h2>
+    <span class="sec-bars">all 43 bars, your sequence</span>
+  </div>
+  <p class="sec-note">The page teaches the sections in printed order. What you <em>play</em> is a separate decision. Move the blocks below and the whole piece plays back in that sequence — every bar kept, nothing dropped, just resequenced. Sections A–D are the Journey to the West theme; E and F are where the arrangement leaves it.</p>
+  <div class="order" id="orderRow"></div>
+  <div class="presetrow">
+    <button class="preset" data-order="A,B,C,D,E,F">As written</button>
+    <button class="preset" data-order="A,C,B,D,E,F">Yours · A C B D</button>
+  </div>
+  <h3 style="margin-top:36px">What happens at each join</h3>
+  <div class="seams" id="seams"></div>
+  <div class="player">
+    <div class="ptop">
+      <button class="pbtn" id="fullBtn">Play this order</button>
+      <div class="seg" id="variant" role="group" aria-label="Chord treatment">
+        <button class="segb active" data-v="print">As printed</button>
+        <button class="segb" data-v="roll">With rolls</button>
+      </div>
+      <div class="pread">
+        <div class="pstat"><span class="k">Bar</span><span class="v" id="fBar">—</span></div>
+        <div class="pstat"><span class="k">Section</span><span class="v sm" id="fSec">ready</span></div>
+        <div class="pstat"><span class="k">Time</span><span class="v sm" id="fTime">0:00 / 0:00</span></div>
+      </div>
+    </div>
+    <div class="ptrack" id="fTrack"><div class="pfill" id="fFill"></div><div class="phead" id="fHead"></div></div>
+    <p class="pnote">Playback follows the tempo at the top of the page. Switch between <b>as printed</b> and <b>with rolls</b> to hear the difference the spread chords make: bar 8 becomes a single roll instead of seven hits, the four held bass chords in bars 17–20 spread bottom to top, and the last chord of the piece opens out slowly. Everything else is identical, so the comparison is clean. Both settings play the voices no pair of hands can reach in bars 5–7 and 39–40 — a synthesiser has no hands.</p>
+  </div>
+</section>
+
+<footer>
+  Transposed from your MusicXML at <code>Wukong/black-myth-wukong-celestial-symphony.mxl</code> — 43 bars, single piano part.
+  Bars 1–20 are down a semitone, bars 21–43 up a major third, which puts both halves in A minor.
+  Rhythms and bar numbers come straight from the file; fingerings, hand divisions, the practice order and the six substitutions above are suggestions, and any of them is fair to change if your hand or your ear disagrees.
+  Bar 8 carries an optional re-voicing of my own, built from the ostinato already in bars 1–2 and clearly labelled as such; every other note on this page comes from your file. This page is fully self-contained — no fonts, scripts or audio are loaded from the network, so it works with the wifi off.
+</footer>
+
+</div>
+
+<script>
+/* ══ note utilities ══════════════════════════════════════ */
+const STEP={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function midi(n){
+  const m=n.match(/^([A-G])(b{1,2}|#{1,2}|)(-?\d)$/); if(!m) return 60;
+  let v=STEP[m[1]]+(m[3]*1+1)*12;
+  for(const c of m[2]) v+= c==='b'?-1:1;
+  return v;
+}
+const freq=n=>440*Math.pow(2,(midi(n)-69)/12);
+const pretty=n=>n.replace(/bb/,'𝄫').replace(/b/,'♭').replace(/#/,'♯');
+
+/* ══ audio ═══════════════════════════════════════════════ */
+let ac=null;
+function ctx(){ if(!ac){ ac=new (window.AudioContext||window.webkitAudioContext)();
+  ac.master=ac.createGain(); ac.master.gain.value=.55; ac.master.connect(ac.destination); } return ac; }
+function ping(f,t,dur,gain){
+  const c=ctx();
+  const o=c.createOscillator(), o2=c.createOscillator(), g=c.createGain();
+  o.type='triangle'; o.frequency.value=f;
+  o2.type='sine'; o2.frequency.value=f*2; 
+  const g2=c.createGain(); g2.gain.value=.18; o2.connect(g2); g2.connect(g);
+  o.connect(g); g.connect(c.master);
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(gain,t+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(dur,.14)+.5);
+  o.start(t); o2.start(t); o.stop(t+dur+.6); o2.stop(t+dur+.6);
+}
+
+/* ══ data ════════════════════════════════════════════════
+   step = {k:[notes], f:[fingers], d:duration in 16ths}  ·  k:null = rest
+   ═══════════════════════════════════════════════════════ */
+const SECTIONS=[{"id":"a","letter":"Section A","title":"The engine room","bars":"bars 1–8","note":"A four-note left-hand cell under a spinning right-hand ostinato. Nothing here is fast — it is entirely about keeping the pulse dead even while the harmony slides between A minor and F major.","drills":[{"name":"The push — left hand","bars":"bars 1–2","hand":"both","tip":"Fingers <b>5 2 1</b> on A2, E3, A3, and they never change shape. The rhythm is the whole point: strike on the beat, strike again one 16th later, then <b>hold</b> until beat 3. Wrist drops on the first attack, stays down for the second. Practise it on a single note first if the chord distracts you.","lh":[{"k":["A2","E3","A3"],"f":[5,2,1],"d":1},{"k":["A2","E3","A3"],"f":[5,2,1],"d":7},{"k":["A2","E3","A3"],"f":[5,2,1],"d":1},{"k":["A2","E3","A3"],"f":[5,2,1],"d":7}],"rh":[{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["E4"],"f":[1],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["C5"],"f":[5],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["E4"],"f":[1],"d":1},{"k":["G4"],"f":[2],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["E4"],"f":[1],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["C5"],"f":[5],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["E4"],"f":[1],"d":1},{"k":["G4"],"f":[2],"d":1}]},{"name":"The push moves to F","bars":"bars 3–4","hand":"both","tip":"Identical rhythm, identical <b>5 2 1</b> shape, slid down to F2–C3–F3. Drill bars 1→3 as a two-bar loop until the move happens without you looking. Your hand travels the same distance every time — a third down, a third back.","lh":[{"k":["F2","C3","F3"],"f":[5,2,1],"d":1},{"k":["F2","C3","F3"],"f":[5,2,1],"d":7},{"k":["F2","C3","F3"],"f":[5,2,1],"d":1},{"k":["F2","C3","F3"],"f":[5,2,1],"d":7}],"rh":[{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["F4"],"f":[1],"d":1},{"k":["G4"],"f":[2],"d":1},{"k":["C5"],"f":[5],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["F4"],"f":[1],"d":1},{"k":["G4"],"f":[2],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["F4"],"f":[1],"d":1},{"k":["G4"],"f":[2],"d":1},{"k":["C5"],"f":[5],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["F4"],"f":[1],"d":1},{"k":["G4"],"f":[2],"d":1}]},{"name":"Ostinato — right hand","bars":"bars 1–2","hand":"both","tip":"Set the hand once and leave it: <b>1</b> on E4, <b>2</b> on G4, <b>3</b> on A4, <b>5</b> on C5. Every note in these two bars comes from that fixed position — no shifts, no thumb-unders. Finger 4 never plays; let it float above B4 and stay relaxed.","rh":[{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["E4"],"f":[1],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["C5"],"f":[5],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["E4"],"f":[1],"d":1},{"k":["G4"],"f":[2],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["E4"],"f":[1],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["C5"],"f":[5],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["E4"],"f":[1],"d":1},{"k":["G4"],"f":[2],"d":1}],"lh":[{"k":["A2","E3","A3"],"f":[5,2,1],"d":1},{"k":["A2","E3","A3"],"f":[5,2,1],"d":7},{"k":["A2","E3","A3"],"f":[5,2,1],"d":1},{"k":["A2","E3","A3"],"f":[5,2,1],"d":7}]},{"name":"Ostinato over F","bars":"bars 3–4","hand":"both","tip":"One note changes: E4 becomes F4, so the thumb slides up one white key. Re-set as <b>1</b> F4, <b>2</b> G4, <b>3</b> A4, <b>5</b> C5 — now the hand is compressed into a sixth and feels tighter. Loop bars 1→3 hands together once each half is secure.","rh":[{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["F4"],"f":[1],"d":1},{"k":["G4"],"f":[2],"d":1},{"k":["C5"],"f":[5],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["F4"],"f":[1],"d":1},{"k":["G4"],"f":[2],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["F4"],"f":[1],"d":1},{"k":["G4"],"f":[2],"d":1},{"k":["C5"],"f":[5],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["F4"],"f":[1],"d":1},{"k":["G4"],"f":[2],"d":1}],"lh":[{"k":["F2","C3","F3"],"f":[5,2,1],"d":1},{"k":["F2","C3","F3"],"f":[5,2,1],"d":7},{"k":["F2","C3","F3"],"f":[5,2,1],"d":1},{"k":["F2","C3","F3"],"f":[5,2,1],"d":7}]},{"name":"The upper line enters","bars":"bars 5–6","hand":"both","warn":"The score stacks a second right-hand voice a tenth above the ostinato in bars 5–7. No hand can hold both — this is an orchestral reduction, not a playable texture. Play the <b>top</b> line, shown here; it is the melody. Drop the 16th ostinato underneath it and let the pedal carry the sound.","tip":"Position: <b>1</b> E5, <b>2</b> F5, <b>3</b> A5, <b>4</b> C6, <b>5</b> D6. The two 8th-notes are heavy, the three 16ths that follow are light and lead into the next downbeat.","rh":[{"k":["A5"],"f":[3],"d":2},{"k":["E5"],"f":[1],"d":2},{"k":null,"d":1},{"k":["E5"],"f":[1],"d":1},{"k":["A5"],"f":[3],"d":1},{"k":["C6"],"f":[4],"d":1},{"k":["A5"],"f":[3],"d":2},{"k":["E5"],"f":[1],"d":2},{"k":null,"d":1},{"k":["E5"],"f":[1],"d":1},{"k":["A5"],"f":[3],"d":1},{"k":["C6"],"f":[4],"d":1},{"k":["A5"],"f":[3],"d":2},{"k":["E5"],"f":[1],"d":2},{"k":null,"d":1},{"k":["E5"],"f":[1],"d":1},{"k":["A5"],"f":[3],"d":1},{"k":["C6"],"f":[4],"d":1},{"k":["D6"],"f":[5],"d":2},{"k":["A5"],"f":[3],"d":2},{"k":null,"d":1},{"k":["F5"],"f":[2],"d":1},{"k":["A5"],"f":[3],"d":1},{"k":["C6"],"f":[4],"d":1}],"lh":[{"k":["A2","E3","A3"],"f":[5,2,1],"d":1.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":7.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":1.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":7.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":1.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":7.0},{"k":["F2","C3","F3"],"f":[5,2,1],"d":1.0},{"k":["F2","C3","F3"],"f":[5,2,1],"d":7.0}]},{"name":"Octave climb","bars":"bar 7","hand":"both","tip":"Here the two written voices <em>are</em> exactly an octave apart, so play them as real octaves — <b>1</b> and <b>5</b>, forearm doing the lifting, wrist loose. All-white octaves are easier to place than black ones: let the fingers sit deep, near the fallboard, so the hand never travels in and out. Do not practise this bar alone — it is a launch ramp. Always play <b>bar 7 straight into bar 8</b>, so the climb arrives somewhere instead of stopping.","rh":[{"k":["D5","D6"],"f":[1,5],"d":2},{"k":["A4","A5"],"f":[1,5],"d":2},{"k":["C5","C6"],"f":[1,5],"d":2},{"k":["D5","D6"],"f":[1,5],"d":2},{"k":["F5","F6"],"f":[1,5],"d":2},{"k":["C5","C6"],"f":[1,5],"d":2},{"k":["D5","D6"],"f":[1,5],"d":2},{"k":["F5","F6"],"f":[1,5],"d":2}],"lh":[{"k":["F2","C3","F3"],"f":[5,2,1],"d":1.0},{"k":["F2","C3","F3"],"f":[5,2,1],"d":7.0},{"k":["F2","C3","F3"],"f":[5,2,1],"d":1.0},{"k":["F2","C3","F3"],"f":[5,2,1],"d":7.0}]},{"name":"The ostinato underneath","bars":"bars 5–6","hand":"both","tip":"This is the voice you are dropping in bars 5–7 — the 16ths that keep spinning under the melody. It is written for the right hand too, which is why the texture is impossible as printed. Worth learning on its own: play it as a study, or play it <em>instead</em> of the top line for a quieter reading of these two bars. Position <b>1</b> E4, <b>2</b> F4, <b>3</b> A4, <b>4</b> C5, <b>5</b> D5. Bar 7’s lower voice is simply the octave climb doubled an octave down, so once you can play bar 7 in octaves you already have it.","rh":[{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["E4"],"f":[1],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["C5"],"f":[4],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["E4"],"f":[1],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["C5"],"f":[4],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["C5"],"f":[4],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["E4"],"f":[1],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["C5"],"f":[4],"d":1},{"k":["D5"],"f":[5],"d":1},{"k":["D5"],"f":[5],"d":1},{"k":["F4"],"f":[2],"d":1},{"k":["C5"],"f":[4],"d":1},{"k":["D5"],"f":[5],"d":1},{"k":["A4"],"f":[3],"d":1},{"k":["C5"],"f":[4],"d":1},{"k":["D5"],"f":[5],"d":1}],"lh":[{"k":["A2","E3","A3"],"f":[5,2,1],"d":1.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":7.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":1.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":7.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":1.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":7.0},{"k":["F2","C3","F3"],"f":[5,2,1],"d":1.0},{"k":["F2","C3","F3"],"f":[5,2,1],"d":7.0}]},{"name":"The hit — both hands","bars":"bar 8","hand":"both","tip":"Both hands play the same rhythm on fat open chords: right hand <b>1 2 5</b> on E5–B5–E6, left hand <b>5 2 1</b> on G3–D4–G4. The F6 on the very first attack is a crush note — finger 5 lands on F6 and slides straight down onto E6. Then a full beat of silence before section B: count it, do not shorten it.","rh":[{"k":["E5","B5","F6"],"f":[1,2,5],"d":2},{"k":["E5","B5","E6"],"f":[1,2,5],"d":1},{"k":["E5","B5","E6"],"f":[1,2,5],"d":2},{"k":["E5","B5","E6"],"f":[1,2,5],"d":1},{"k":["E5","B5","E6"],"f":[1,2,5],"d":1},{"k":["E5","B5","E6"],"f":[1,2,5],"d":1},{"k":["E5","B5","E6"],"f":[1,2,5],"d":4},{"k":null,"d":4}],"lh":[{"k":["G3","D4","G4"],"f":[5,2,1],"d":2},{"k":["G3","D4","G4"],"f":[5,2,1],"d":1},{"k":["G3","D4","G4"],"f":[5,2,1],"d":2},{"k":["G3","D4","G4"],"f":[5,2,1],"d":1},{"k":["G3","D4","G4"],"f":[5,2,1],"d":1},{"k":["G3","D4","G4"],"f":[5,2,1],"d":1},{"k":["G3","D4","G4"],"f":[5,2,1],"d":4},{"k":null,"d":4}]},{"name":"Bar 8 — rolled, not struck","bars":"bar 8","hand":"both","substitution":"This replaces the printed bar 8, and it is the one place on this page where the notes are <b>mine rather than the file’s</b> — same chord, same bar, different gesture. Your score hits one block chord seven times. This version <b>rolls</b> it: a single spread running from the bottom of the left hand to the top of the right, arriving on E6 and left to ring. Nothing is imported from outside your arrangement; only the voicing of a chord already there has changed. The full-piece playback still uses the printed bar.","tip":"Seven notes, bottom to top, one after another: left hand <b>5</b> G3, <b>2</b> D4, <b>1</b> G4, then right hand <b>1</b> E5, <b>2</b> B5, and finger <b>5</b> arriving on F6 and sliding straight down onto E6. That F is the crush note your score already puts on the first beat — the roll keeps it, and lands on it, so the spread finishes with a lean and a resolution rather than just a top note. Keep every key down as you go — the hands stack the chord up rather than playing it. Pedal down on the first note and do not change it. The roll should take about a beat and a half and feel unhurried; the F6–E6 arrival is the moment, not the start. Then let it ring and <b>keep the printed rest on beat 4</b> — that silence is what lets the flute line begin.","rh":[{"k":null,"d":3},{"k":["E5"],"f":[1],"d":1},{"k":["B5"],"f":[2],"d":1},{"k":["F6"],"f":[5],"d":1},{"k":["E6"],"f":[5],"d":6},{"k":null,"d":4}],"lh":[{"k":["G3"],"f":[5],"d":1},{"k":["D4"],"f":[2],"d":1},{"k":["G4"],"f":[1],"d":10},{"k":null,"d":4}]}]},{"id":"b","letter":"Section B","title":"The flute line","bars":"bars 9–12","note":"The most delicate four bars in the piece, and now the easiest to play accurately — the whole right-hand figure sits inside one unmoving five-finger position with every finger on its own white key. Play it quietly; it is a solo instrument over a drone.","drills":[{"name":"The figure — right hand","bars":"bars 9 and 11","hand":"both","substitution":"The original raises the sixth degree here — a Dorian colour that becomes F♯ in A minor. This version uses <b>F natural</b>, so the passage is plain A minor instead. It is the one substitution you will hear most; if you ever want the original flavour back, play every F in bars 9–12 as F♯.","tip":"Set five fingers on five white keys and do not move them: <b>1</b> A3, <b>2</b> C4, <b>3</b> D4, <b>4</b> E4, <b>5</b> F4. Every note of bars 9–11 is in there. The paired 32nds are ornaments — flick them, do not measure them. The thumb on A3 is the low anchor the figure keeps falling back to.","rh":[{"k":["D4"],"f":[3],"d":1},{"k":["C4"],"f":[2],"d":0.5},{"k":["D4"],"f":[3],"d":0.5},{"k":["A3"],"f":[1],"d":1},{"k":["D4"],"f":[3],"d":1},{"k":["C4"],"f":[2],"d":0.5},{"k":["D4"],"f":[3],"d":0.5},{"k":["A3"],"f":[1],"d":1},{"k":["D4"],"f":[3],"d":1},{"k":["F4"],"f":[5],"d":1},{"k":["E4"],"f":[4],"d":1},{"k":["D4"],"f":[3],"d":0.5},{"k":["E4"],"f":[4],"d":0.5},{"k":["A3"],"f":[1],"d":1},{"k":["E4"],"f":[4],"d":1},{"k":["D4"],"f":[3],"d":0.5},{"k":["E4"],"f":[4],"d":0.5},{"k":["A3"],"f":[1],"d":1},{"k":["E4"],"f":[4],"d":1},{"k":["D4"],"f":[3],"d":1}],"lh":[{"k":["A2","E3","A3"],"f":[5,2,1],"d":1.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":3.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":3.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":1.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":4.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":3.0},{"k":["A2","E3","A3"],"f":[5,2,1],"d":1.0}]},{"name":"Bar 10 — the different ending","bars":"bar 10","hand":"both","tip":"Bars 9 and 11 are identical. Bar 10 is identical too until the last two notes, where the figure lifts to <b>G4</b> and falls to F4 instead of dropping back to D4. Those two notes are the only place the hand leaves its five-finger position: let finger <b>5</b> take G4 and finger <b>4</b> take F4, then reset for bar 11. Playing all three bars back to back is the real drill — the ear has to hear which one is which.","rh":[{"k":["D4"],"f":[3],"d":1},{"k":["C4"],"f":[2],"d":0.5},{"k":["D4"],"f":[3],"d":0.5},{"k":["A3"],"f":[1],"d":1},{"k":["D4"],"f":[3],"d":1},{"k":["C4"],"f":[2],"d":0.5},{"k":["D4"],"f":[3],"d":0.5},{"k":["A3"],"f":[1],"d":1},{"k":["D4"],"f":[3],"d":1},{"k":["F4"],"f":[5],"d":1},{"k":["E4"],"f":[4],"d":1},{"k":["D4"],"f":[3],"d":0.5},{"k":["E4"],"f":[4],"d":0.5},{"k":["A3"],"f":[1],"d":1},{"k":["E4"],"f":[4],"d":1},{"k":["D4"],"f":[3],"d":0.5},{"k":["E4"],"f":[4],"d":0.5},{"k":["A3"],"f":[1],"d":1},{"k":["G4"],"f":[5],"d":1},{"k":["F4"],"f":[4],"d":1}],"lh":[{"k":["A2","E3","A3"],"f":[5,2,1],"d":4},{"k":["A2","E3","A3"],"f":[5,2,1],"d":3},{"k":["A2","E3","A3"],"f":[5,2,1],"d":1},{"k":["A2","E3","A3"],"f":[5,2,1],"d":4},{"k":["A2","E3","A3"],"f":[5,2,1],"d":3},{"k":["A2","E3","A3"],"f":[5,2,1],"d":1}]},{"name":"Drone — left hand","bars":"bar 10","hand":"both","tip":"Same <b>5 2 1</b> shape on A2–E3–A3, now in a plainer rhythm: long, long-short, long, long-short. Keep it soft and absolutely steady — it is the ground the flute floats over, and it should never compete with it.","lh":[{"k":["A2","E3","A3"],"f":[5,2,1],"d":4},{"k":["A2","E3","A3"],"f":[5,2,1],"d":3},{"k":["A2","E3","A3"],"f":[5,2,1],"d":1},{"k":["A2","E3","A3"],"f":[5,2,1],"d":4},{"k":["A2","E3","A3"],"f":[5,2,1],"d":3},{"k":["A2","E3","A3"],"f":[5,2,1],"d":1}],"rh":[{"k":["D4"],"f":[3],"d":1},{"k":["C4"],"f":[2],"d":0.5},{"k":["D4"],"f":[3],"d":0.5},{"k":["A3"],"f":[1],"d":1},{"k":["D4"],"f":[3],"d":1},{"k":["C4"],"f":[2],"d":0.5},{"k":["D4"],"f":[3],"d":0.5},{"k":["A3"],"f":[1],"d":1},{"k":["D4"],"f":[3],"d":1},{"k":["F4"],"f":[5],"d":1},{"k":["E4"],"f":[4],"d":1},{"k":["D4"],"f":[3],"d":0.5},{"k":["E4"],"f":[4],"d":0.5},{"k":["A3"],"f":[1],"d":1},{"k":["E4"],"f":[4],"d":1},{"k":["D4"],"f":[3],"d":0.5},{"k":["E4"],"f":[4],"d":0.5},{"k":["A3"],"f":[1],"d":1},{"k":["G4"],"f":[5],"d":1},{"k":["F4"],"f":[4],"d":1}]},{"name":"The ramp — both hands","bars":"bar 12","hand":"both","substitution":"Two changes in this bar. The top note is <b>F natural</b> rather than F♯, matching the drill above. And the left hand’s second interval is <b>B–E</b>, a fourth: the strict transposition gives B–F, a tritone that sounds sour under a rising line. The fourth keeps E ringing as a common tone and the ramp stays clean.","tip":"Right hand <b>1 2 3 1 2 3</b> — the thumb tucks under after C4 and lands on D4. This is the standard white-key scale tuck, so the habit you build here pays off everywhere else. Left hand walks in open intervals, <b>5 1</b> on every one. Start the bar quiet and crescendo hard into bar 13.","rh":[{"k":["A3"],"f":[1],"d":1},{"k":["A3"],"f":[1],"d":1},{"k":["A3"],"f":[1],"d":1},{"k":["A3"],"f":[1],"d":1},{"k":["B3"],"f":[2],"d":1},{"k":["B3"],"f":[2],"d":1},{"k":["B3"],"f":[2],"d":1},{"k":["B3"],"f":[2],"d":1},{"k":["C4"],"f":[3],"d":1},{"k":["C4"],"f":[3],"d":1},{"k":["D4"],"f":[1],"d":1},{"k":["D4"],"f":[1],"d":1},{"k":["E4"],"f":[2],"d":1},{"k":["E4"],"f":[2],"d":1},{"k":["F4"],"f":[3],"d":1},{"k":["F4"],"f":[3],"d":1}],"lh":[{"k":["A2","E3"],"f":[5,1],"d":1},{"k":["A2","E3"],"f":[5,1],"d":1},{"k":["A2","E3"],"f":[5,1],"d":1},{"k":["A2","E3"],"f":[5,1],"d":1},{"k":["B2","E3"],"f":[5,1],"d":1},{"k":["B2","E3"],"f":[5,1],"d":1},{"k":["B2","E3"],"f":[5,1],"d":1},{"k":["B2","E3"],"f":[5,1],"d":1},{"k":["C3","G3"],"f":[5,1],"d":1},{"k":["C3","G3"],"f":[5,1],"d":1},{"k":["C3","G3"],"f":[5,1],"d":1},{"k":["C3","G3"],"f":[5,1],"d":1},{"k":["D3","A3"],"f":[5,1],"d":1},{"k":["D3","A3"],"f":[5,1],"d":1},{"k":["D3","A3"],"f":[5,1],"d":1},{"k":["D3","A3"],"f":[5,1],"d":1}]}]},{"id":"c","letter":"Section C","title":"The theme, with sweeps","bars":"bars 13–20","note":"The tune everybody knows, wrapped in harp-like arpeggios that run the full width of the keyboard. On white keys these sweeps become plain A minor, E minor and G major triads — the easiest shapes on the instrument. The trick is still giving the bottom half of each one to the left hand.","drills":[{"name":"Theme with rising sweep","bars":"bars 13 & 15","hand":"both","tip":"Beats 1–2 are an A minor arpeggio rocketing up two octaves: <b>1</b> E4, <b>2</b> A4, <b>3</b> C5, then thumb under to <b>1</b> E5, <b>2</b> A5, <b>5</b> C6, back to <b>3</b> A5. Beats 3–4 are the melody proper — drop the hand back down and sing it. In bar 15 the last note is E5 instead of D5; everything else is identical.","rh":[{"k":null,"d":1},{"k":["E4"],"f":[1],"d":1},{"k":["A4"],"f":[2],"d":1},{"k":["C5"],"f":[3],"d":1},{"k":["E5"],"f":[1],"d":1},{"k":["A5"],"f":[2],"d":1},{"k":["C6"],"f":[5],"d":1},{"k":["A5"],"f":[3],"d":1},{"k":["C5"],"f":[2],"d":2},{"k":["A4"],"f":[1],"d":2},{"k":["F5"],"f":[5],"d":3},{"k":["D5"],"f":[3],"d":1}],"lh":[{"k":["A2","E3","A3"],"f":[5,2,1],"d":8},{"k":["F2","C3","F3"],"f":[5,2,1],"d":4},{"k":["F2","C3","F3"],"f":[5,2,1],"d":4}]},{"name":"Under the theme","bars":"bar 13","hand":"both","tip":"Only three chords in the whole bar, all the same <b>5 2 1</b> shape: A2–E3–A3 held for two beats, then F2–C3–F3 twice. Place it, then forget it and give your attention to the right hand.","lh":[{"k":["A2","E3","A3"],"f":[5,2,1],"d":8},{"k":["F2","C3","F3"],"f":[5,2,1],"d":4},{"k":["F2","C3","F3"],"f":[5,2,1],"d":4}],"rh":[{"k":null,"d":1},{"k":["E4"],"f":[1],"d":1},{"k":["A4"],"f":[2],"d":1},{"k":["C5"],"f":[3],"d":1},{"k":["E5"],"f":[1],"d":1},{"k":["A5"],"f":[2],"d":1},{"k":["C6"],"f":[5],"d":1},{"k":["A5"],"f":[3],"d":1},{"k":["C5"],"f":[2],"d":2},{"k":["A4"],"f":[1],"d":2},{"k":["F5"],"f":[5],"d":3},{"k":["D5"],"f":[3],"d":1}]},{"name":"The big sweep, split between hands","bars":"bar 14","hand":"both","warn":"Written as one right-hand run from B3 up to E6 and back — over the top of a left-hand chord the left hand is supposed to be holding. Do it this way instead: put the pedal down on beat 1, play the E2–B2–E3 chord, then <b>let go</b> and let the left hand climb the bottom half of the run. The pedal holds the bass. This is the single most useful technical fix in the piece.","substitution":"The original flashes to a bright major chord here. Its white-key equivalent needs G♯, so this version uses <b>E minor</b> instead. You lose the sudden shaft of light; you keep the shape of the gesture, and the modal colour is consistent with the rest of this arrangement.","tip":"Left hand up: <b>4</b> B3, <b>3</b> E4, <b>2</b> G4. Right hand takes over: <b>1</b> B4, <b>2</b> E5, <b>3</b> G5, <b>4</b> B5, <b>5</b> E6. Coming down, right hand <b>5</b> C6, <b>4</b> G5, <b>3</b> E5, <b>1</b> B4, then left hand <b>1</b> G4, <b>2</b> E4, <b>4</b> B3.","rh":[{"k":null,"d":4},{"k":["B4"],"f":[1],"d":1},{"k":["E5"],"f":[2],"d":1},{"k":["G5"],"f":[3],"d":1},{"k":["B5"],"f":[4],"d":1},{"k":["E6"],"f":[5],"d":1},{"k":["C6"],"f":[5],"d":1},{"k":["G5"],"f":[4],"d":1},{"k":["E5"],"f":[3],"d":1},{"k":["B4"],"f":[1],"d":1},{"k":null,"d":3}],"lh":[{"k":["E2","B2","E3"],"f":[5,2,1],"d":1},{"k":["B3"],"f":[4],"d":1},{"k":["E4"],"f":[3],"d":1},{"k":["G4"],"f":[2],"d":1},{"k":null,"d":9},{"k":["G4"],"f":[1],"d":1},{"k":["E4"],"f":[2],"d":1},{"k":["B3"],"f":[4],"d":1}]},{"name":"G major sweep, same split","bars":"bar 16","hand":"both","tip":"The identical manoeuvre a third higher on a G major triad, and this one goes all the way to G6. Left hand <b>4</b> D4, <b>3</b> G4, <b>2</b> B4; right hand <b>1</b> D5, <b>2</b> G5, <b>3</b> B5, <b>4</b> D6, <b>5</b> G6. Mirror it exactly on the way down. Practise ascending only, ten times, before you ever turn around.","rh":[{"k":null,"d":4},{"k":["D5"],"f":[1],"d":1},{"k":["G5"],"f":[2],"d":1},{"k":["B5"],"f":[3],"d":1},{"k":["D6"],"f":[4],"d":1},{"k":["G6"],"f":[5],"d":1},{"k":["D6"],"f":[4],"d":1},{"k":["B5"],"f":[3],"d":1},{"k":["G5"],"f":[2],"d":1},{"k":["D5"],"f":[1],"d":1},{"k":null,"d":3}],"lh":[{"k":["G2","D3","G3"],"f":[5,2,1],"d":1},{"k":["D4"],"f":[4],"d":1},{"k":["G4"],"f":[3],"d":1},{"k":["B4"],"f":[2],"d":1},{"k":null,"d":9},{"k":["B4"],"f":[2],"d":1},{"k":["G4"],"f":[3],"d":1},{"k":["D4"],"f":[4],"d":1}]},{"name":"Melody over an inner pulse","bars":"bar 17","hand":"both","tip":"Now one hand does two jobs. Thumb and <b>2</b> tap the quiet inner double-stop E4+G4 on beats 2, 3, 4, while <b>5</b>, <b>4</b> and <b>3</b> sing the melody E5–D5–C5–E5 on top. Practise the melody alone first, then add the inner notes at a whisper. Bars 18–19 are the same idea moved: bar 18 uses D4+G4 under D5–C5–B4, bar 19 uses F4+C5 then G4+B4 under F5–E5–D5–G5.","rh":[{"k":null,"d":2},{"k":["E5"],"f":[5],"d":2},{"k":["E4","G4","D5"],"f":[1,2,4],"d":3},{"k":["C5"],"f":[3],"d":1},{"k":["E4","G4","E5"],"f":[1,2,5],"d":4},{"k":["E4","G4"],"f":[1,2],"d":4}],"lh":[{"k":["C3","G3","C4"],"f":[5,2,1],"d":16.0}]},{"name":"Bars 18 and 19 — the phrase continues","bars":"bars 18–19","hand":"both","tip":"Same two-jobs-one-hand idea as bar 17, moved twice. Bar 18: inner <b>1</b> D4 + <b>2</b> G4, melody <b>5</b> D5, <b>4</b> C5, <b>3</b> B4. Bar 19 opens the hand wider — inner <b>1</b> F4 + <b>3</b> C5 under melody <b>5</b> E5, then the inner voice closes to <b>1</b> G4 + <b>2</b> B4 under <b>5</b> G5. Keep the inner notes at a whisper the whole way; only the top line should be audible from across the room.","rh":[{"k":null,"d":2},{"k":["D5"],"f":[5],"d":2},{"k":["D4","G4","C5"],"f":[1,2,4],"d":3},{"k":["B4"],"f":[3],"d":1},{"k":["D4","G4","D5"],"f":[1,2,5],"d":4},{"k":["D4","G4"],"f":[1,2],"d":4},{"k":null,"d":2},{"k":["F5"],"f":[5],"d":2},{"k":["F4","C5","E5"],"f":[1,3,5],"d":2},{"k":["D5"],"f":[4],"d":2},{"k":["G4","B4","G5"],"f":[1,2,5],"d":6},{"k":["F5"],"f":[4],"d":2}],"lh":[{"k":["G3","D4","G4"],"f":[5,2,1],"d":16.0},{"k":["F3","A3","C4"],"f":[5,2,1],"d":16.0}]},{"name":"Bar 20 — the theme’s last bar","bars":"bar 20","hand":"both","substitution":"Bar 20’s chord wants a raised third, which is G♯ in A minor. This version plays <b>E minor</b>, so the bar is darker than the original. It still does its job — it is the last thing you hear before the octaves.","tip":"The inner double-stop E4+G4 now repeats on every 8th, and speeds to 16ths on beat 4 to push into bar 21. Melody is <b>5</b> E5, <b>4</b> D5, <b>5</b> E5. Keep the repeated inner notes light and absolutely even — this bar is a drum roll with a tune on top, and any bump in it kills the launch.","rh":[{"k":["E4","G4","E5"],"f":[1,2,5],"d":2},{"k":["E4","G4"],"f":[1,2],"d":2},{"k":["E4","G4"],"f":[1,2],"d":2},{"k":["E4","G4","D5"],"f":[1,2,4],"d":2},{"k":["E4","G4","E5"],"f":[1,2,5],"d":2},{"k":["E4","G4"],"f":[1,2],"d":2},{"k":["E4","G4"],"f":[1,2],"d":1},{"k":["E4","G4"],"f":[1,2],"d":1},{"k":["E4","G4"],"f":[1,2],"d":1},{"k":["E4","G4"],"f":[1,2],"d":1}],"lh":[{"k":["E3","G3","B3"],"f":[5,2,1],"d":16.0}]},{"name":"Bars 17 to 20 — left hand","bars":"bars 17–20","hand":"both","substitution":"Bar 20’s chord is <b>E minor</b> here rather than the original’s major — same reason as bar 14. It still functions as the dominant that pushes into the octave section, just without the leading-tone brightness.","tip":"Four held chords, one per bar, all the same <b>5 2 1</b> shape: C3–G3–C4, then G3–D4–G4, then F3–A3–C4, then E3–G3–B3. Because each one is held for a whole bar and nothing rhythmic depends on it, <b>roll every one</b> — 5, then 2, then 1, bottom to top, keeping each key down. The grid shows the roll. It costs nothing and it stops four bars of dead weight from sitting under the melody.","lh":[{"k":["C3"],"f":[5],"d":1},{"k":["G3"],"f":[2],"d":1},{"k":["C4"],"f":[1],"d":14},{"k":["G3"],"f":[5],"d":1},{"k":["D4"],"f":[2],"d":1},{"k":["G4"],"f":[1],"d":14},{"k":["F3"],"f":[5],"d":1},{"k":["A3"],"f":[2],"d":1},{"k":["C4"],"f":[1],"d":14},{"k":["E3"],"f":[5],"d":1},{"k":["G3"],"f":[2],"d":1},{"k":["B3"],"f":[1],"d":14}],"rh":[{"k":null,"d":2.0},{"k":["E5"],"f":[5],"d":2.0},{"k":["E4","G4","D5"],"f":[1,2,4],"d":3.0},{"k":["C5"],"f":[3],"d":1.0},{"k":["E4","G4","E5"],"f":[1,2,5],"d":4.0},{"k":["E4","G4"],"f":[1,2],"d":4.0},{"k":null,"d":2.0},{"k":["D5"],"f":[5],"d":2.0},{"k":["D4","G4","C5"],"f":[1,2,4],"d":3.0},{"k":["B4"],"f":[3],"d":1.0},{"k":["D4","G4","D5"],"f":[1,2,5],"d":4.0},{"k":["D4","G4"],"f":[1,2],"d":4.0},{"k":null,"d":2.0},{"k":["F5"],"f":[5],"d":2.0},{"k":["F4","C5","E5"],"f":[1,3,5],"d":2.0},{"k":["D5"],"f":[4],"d":2.0},{"k":["G4","B4","G5"],"f":[1,2,5],"d":4.0},{"k":["G4","B4"],"f":[1,2],"d":2.0},{"k":["F5"],"f":[5],"d":2.0},{"k":["E4","G4","E5"],"f":[1,2,5],"d":2.0},{"k":["E4","G4"],"f":[1,2],"d":2.0},{"k":["E4","G4"],"f":[1,2],"d":2.0},{"k":["E4","G4","D5"],"f":[1,2,4],"d":2.0},{"k":["E4","G4","E5"],"f":[1,2,5],"d":2.0},{"k":["E4","G4"],"f":[1,2],"d":2.0},{"k":["E4","G4"],"f":[1,2],"d":1.0},{"k":["E4","G4"],"f":[1,2],"d":1.0},{"k":["E4","G4"],"f":[1,2],"d":1.0},{"k":["E4","G4"],"f":[1,2],"d":1.0}]}]},{"id":"d","letter":"Section D","title":"The theme in octaves","bars":"bars 21–33","note":"The centrepiece, and the last statement of the tune: thirteen bars of the theme hammered out in right-hand octaves over a driving left hand. Every octave here is white-to-white, so they are faster to find and much harder to miss. It is not difficult note by note — it is a stamina problem. The theme finishes for good at bar 33.","drills":[{"name":"The launch run","bars":"bar 21","hand":"both","tip":"<b>1</b> A4, <b>2</b> D5, <b>3</b> E5, thumb tucks under to <b>1</b> F5, then <b>2</b> G5, <b>3</b> A5, <b>4</b> B5. The tuck lands on a white key this time, so it should feel like an ordinary scale. Aim the thumb tip forward, into the key, not sideways.","rh":[{"k":["A4"],"f":[1],"d":1},{"k":["A4"],"f":[1],"d":1},{"k":["A4"],"f":[1],"d":1},{"k":["A4"],"f":[1],"d":1},{"k":["D5"],"f":[2],"d":1},{"k":["D5"],"f":[2],"d":1},{"k":["D5"],"f":[2],"d":1},{"k":["E5"],"f":[3],"d":1},{"k":["F5"],"f":[1],"d":1},{"k":["F5"],"f":[1],"d":1},{"k":["G5"],"f":[2],"d":1},{"k":["G5"],"f":[2],"d":1},{"k":["A5"],"f":[3],"d":1},{"k":["A5"],"f":[3],"d":1},{"k":["B5"],"f":[4],"d":1},{"k":["B5"],"f":[4],"d":1}],"lh":[{"k":["D3","A3"],"f":[5,1],"d":4.0},{"k":["D3","A3"],"f":[5,1],"d":3.0},{"k":["E3","B3"],"f":[5,1],"d":1.0},{"k":["F3","C4"],"f":[5,1],"d":2.0},{"k":["F3","C4"],"f":[5,1],"d":2.0},{"k":["G3","D4"],"f":[5,1],"d":2.0},{"k":["G3","D4"],"f":[5,1],"d":2.0}]},{"name":"The gallop — left hand","bars":"bars 22–23","hand":"both","tip":"This rhythm runs for sixteen straight bars, so get it into your body now: <b>dotted-8th, 16th that ties over, 8th</b> — count it as \"ONE — and-a TWO — and\". Two chords per bar, both the <b>5 2 1</b> shape: A3–E4–A4 then G3–D4–G4 in bar 22; E3–B3–E4 then A3–E4–A4 in bar 23. Loop these two bars for five minutes with a metronome before you add anything.","lh":[{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2},{"k":["G3","D4","G4"],"f":[5,2,1],"d":3},{"k":["G3","D4","G4"],"f":[5,2,1],"d":3},{"k":["G3","D4","G4"],"f":[5,2,1],"d":2},{"k":["E3","B3","E4"],"f":[5,2,1],"d":3},{"k":["E3","B3","E4"],"f":[5,2,1],"d":3},{"k":["E3","B3","E4"],"f":[5,2,1],"d":2},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2}],"rh":[{"k":["A4","A5"],"f":[1,5],"d":3},{"k":["E5","E6"],"f":[1,5],"d":3},{"k":["G4","G5"],"f":[1,5],"d":2},{"k":["D5","D6"],"f":[1,5],"d":6},{"k":["C5","C6"],"f":[1,5],"d":1},{"k":["D5","D6"],"f":[1,5],"d":1},{"k":["G5","G6"],"f":[1,5],"d":3},{"k":["B4","B5"],"f":[1,5],"d":3},{"k":["C5","C6"],"f":[1,5],"d":2},{"k":["A4","A5"],"f":[1,5],"d":8}]},{"name":"Theme in octaves","bars":"bars 22–23","hand":"both","tip":"Every note is an octave, <b>1</b> and <b>5</b>. Play from a loose forearm, not from the fingers; the wrist should bounce. Watch the drop into bar 23 beat 2: G5+G6 falls a sixth to B4+B5, the biggest jump in the section. Aim it with the elbow, and look at the landing before you leave.","rh":[{"k":["A4","A5"],"f":[1,5],"d":3},{"k":["E5","E6"],"f":[1,5],"d":3},{"k":["G4","G5"],"f":[1,5],"d":2},{"k":["D5","D6"],"f":[1,5],"d":6},{"k":["C5","C6"],"f":[1,5],"d":1},{"k":["D5","D6"],"f":[1,5],"d":1},{"k":["G5","G6"],"f":[1,5],"d":3},{"k":["B4","B5"],"f":[1,5],"d":3},{"k":["C5","C6"],"f":[1,5],"d":2},{"k":["A4","A5"],"f":[1,5],"d":8}],"lh":[{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2},{"k":["G3","D4","G4"],"f":[5,2,1],"d":3},{"k":["G3","D4","G4"],"f":[5,2,1],"d":3},{"k":["G3","D4","G4"],"f":[5,2,1],"d":2},{"k":["E3","B3","E4"],"f":[5,2,1],"d":3},{"k":["E3","B3","E4"],"f":[5,2,1],"d":3},{"k":["E3","B3","E4"],"f":[5,2,1],"d":2},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2}]},{"name":"The answering phrase","bars":"bars 24–25","hand":"both","tip":"Bar 24 is bar 22 with a different tail — <b>B4+B5</b> then C5+C6 instead of C then D. Bar 25 climbs to the highest point of the section, B5+B6, and settles on E5+E6. Left hand underneath is unchanged: A–E–A, G–D–G, then E–B–E, A–E–A.","rh":[{"k":["A4","A5"],"f":[1,5],"d":3},{"k":["E5","E6"],"f":[1,5],"d":3},{"k":["G4","G5"],"f":[1,5],"d":2},{"k":["D5","D6"],"f":[1,5],"d":6},{"k":["B4","B5"],"f":[1,5],"d":1},{"k":["C5","C6"],"f":[1,5],"d":1},{"k":["B5","B6"],"f":[1,5],"d":3},{"k":["G5","G6"],"f":[1,5],"d":3},{"k":["D5","D6"],"f":[1,5],"d":2},{"k":["E5","E6"],"f":[1,5],"d":8}],"lh":[{"k":["A3","E4","A4"],"f":[5,2,1],"d":3.0},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3.0},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2.0},{"k":["G3","D4","G4"],"f":[5,2,1],"d":3.0},{"k":["G3","D4","G4"],"f":[5,2,1],"d":3.0},{"k":["G3","D4","G4"],"f":[5,2,1],"d":2.0},{"k":["E3","B3","E4"],"f":[5,2,1],"d":3.0},{"k":["E3","B3","E4"],"f":[5,2,1],"d":3.0},{"k":["E3","B3","E4"],"f":[5,2,1],"d":2.0},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3.0},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3.0},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2.0}]},{"name":"The turn","bars":"bars 26–27","hand":"both","substitution":"Bar 27 is the one real casualty. The original sets a major third glaring against a minor chord — the most surprising note in the whole arrangement — and its white-key equivalent is F♯. This version plays <b>F natural</b>, which turns the glare into an ordinary minor third. If you learn one black key for this piece, make it this one: play both F♯s in bar 27 and the moment comes back.","tip":"A two-bar breath in single notes before the octave section repeats. Left hand keeps the gallop going on A–E–A, then moves to D3–A3–D4.","rh":[{"k":["A5"],"f":[3],"d":10},{"k":["C6"],"f":[5],"d":2},{"k":["B5"],"f":[4],"d":2},{"k":["F5"],"f":[1],"d":2},{"k":["F5"],"f":[2],"d":6},{"k":["F5"],"f":[2],"d":1},{"k":["D5"],"f":[1],"d":1},{"k":["A5"],"f":[4],"d":8}],"lh":[{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2},{"k":["D3","A3","D4"],"f":[5,2,1],"d":3},{"k":["D3","A3","D4"],"f":[5,2,1],"d":3},{"k":["D3","A3","D4"],"f":[5,2,1],"d":2},{"k":["D3","A3","D4"],"f":[5,2,1],"d":3},{"k":["D3","A3","D4"],"f":[5,2,1],"d":3},{"k":["D3","A3","D4"],"f":[5,2,1],"d":2}]},{"name":"The restatement","bars":"bars 28–31","hand":"both","tip":"Bars 28 and 29 are bars 22 and 23 <b>note for note</b> — nothing new to learn, so do not re-learn them. Bars 30 and 31 repeat bars 24 and 25 with one oddity: bar 30 opens on <b>G4 under A5</b> where every parallel bar has the plain A octave. It reads like a slip in the arrangement rather than an intention; play it as written and decide for yourself, or make it A4+A5 to match. The grid below shows bars 30–31 as printed.","rh":[{"k":["G4","A5"],"f":[1,5],"d":3},{"k":["E5","E6"],"f":[1,5],"d":3},{"k":["G4","G5"],"f":[1,5],"d":2},{"k":["D5","D6"],"f":[1,5],"d":6},{"k":["B4","B5"],"f":[1,5],"d":1},{"k":["C5","C6"],"f":[1,5],"d":1},{"k":["B5","B6"],"f":[1,5],"d":3},{"k":["G5","G6"],"f":[1,5],"d":3},{"k":["D5","D6"],"f":[1,5],"d":2},{"k":["E5","E6"],"f":[1,5],"d":8}],"lh":[{"k":["A3","E4","A4"],"f":[5,2,1],"d":3.0},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3.0},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2.0},{"k":["G3","D4","G4"],"f":[5,2,1],"d":3.0},{"k":["G3","D4","G4"],"f":[5,2,1],"d":3.0},{"k":["G3","D4","G4"],"f":[5,2,1],"d":2.0},{"k":["E3","B3","E4"],"f":[5,2,1],"d":3.0},{"k":["E3","B3","E4"],"f":[5,2,1],"d":3.0},{"k":["E3","B3","E4"],"f":[5,2,1],"d":2.0},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3.0},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3.0},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2.0}]},{"name":"The theme lands","bars":"bars 32–33","hand":"both","tip":"The last two bars of the tune, and the only place it closes properly instead of turning around. Bar 32 settles onto a long D octave; bar 33 climbs <b>C5+C6, D5+D6, E5+E6</b> and finishes on <b>G5+G6</b> — the first time the melody ends on a rising line rather than falling back. Give bar 33 a real crescendo. Everything after this bar is new material.","rh":[{"k":["A4","A5"],"f":[1,5],"d":3},{"k":["E5","E6"],"f":[1,5],"d":3},{"k":["G4","G5"],"f":[1,5],"d":2},{"k":["D5","D6"],"f":[1,5],"d":8},{"k":["G5","G6"],"f":[1,5],"d":3},{"k":["C5","C6"],"f":[1,5],"d":3},{"k":["D5","D6"],"f":[1,5],"d":2},{"k":["E5","E6"],"f":[1,5],"d":4},{"k":["G5","G6"],"f":[1,5],"d":4}],"lh":[{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2},{"k":["G3","D4","G4"],"f":[5,2,1],"d":3},{"k":["G3","D4","G4"],"f":[5,2,1],"d":3},{"k":["G3","D4","G4"],"f":[5,2,1],"d":2},{"k":["E3","B3","E4"],"f":[5,2,1],"d":3},{"k":["E3","B3","E4"],"f":[5,2,1],"d":3},{"k":["E3","B3","E4"],"f":[5,2,1],"d":2},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2}]}]},{"id":"x","letter":"Section E","title":"Where the theme lets go","bars":"bars 34–37","note":"The hinge. From here the arrangement stops quoting the tune and becomes something else: the right hand freezes on long open fifths while the left hand keeps galloping underneath and starts filling the gaps with a walking line. Four bars, and they change the whole character of the piece.","drills":[{"name":"The right hand stops moving","bars":"bars 34–35","hand":"both","tip":"Two quick octaves — <b>B5+B6</b>, <b>C6+C7</b> — and then the right hand simply stops, holding <b>A5+A6</b> across the bar line and then <b>B5+B6</b> for a whole bar. That stillness is the point; resist the urge to add anything. Underneath, the left hand keeps the <b>5 2 1</b> gallop and threads a walking fill through it: B3 and C4 in bar 34, then A3–B3 and C4–D4 in bar 35. Those single notes are the only melodic movement in these two bars, so let them speak.","rh":[{"k":["B5","B6"],"f":[1,5],"d":1},{"k":["C6","C7"],"f":[1,5],"d":1},{"k":["A5","A6"],"f":[1,5],"d":14},{"k":["B5","B6"],"f":[1,5],"d":16}],"lh":[{"k":["A3","E4","A4"],"f":[5,2,1],"d":2},{"k":["A3","E4","A4"],"f":[5,2,1],"d":1},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2},{"k":["B3"],"f":[2],"d":1},{"k":["C4"],"f":[1],"d":2},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2},{"k":["A3","E4","A4"],"f":[5,2,1],"d":1},{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2},{"k":["G3","D4","G4"],"f":[5,2,1],"d":1},{"k":["A3"],"f":[4],"d":1},{"k":["B3"],"f":[3],"d":2},{"k":["B3","D4","G4"],"f":[5,3,1],"d":1},{"k":["C4"],"f":[2],"d":1},{"k":["D4"],"f":[1],"d":2},{"k":["G3","D4","G4"],"f":[5,2,1],"d":2},{"k":["G3","D4","G4"],"f":[5,2,1],"d":1},{"k":["G3","D4","G4"],"f":[5,2,1],"d":3},{"k":["G3","D4","G4"],"f":[5,2,1],"d":2}]},{"name":"The drop","bars":"bars 36–37","hand":"both","substitution":"In the original everything slides down a <b>half</b> step here — the climax of the piece. On white keys the nearest move is a <b>whole</b> step, A down to G. It is less violent but it is not a compromise: a whole-step drop to the flat seventh is the most idiomatic gesture in this modal language, and it lands.","tip":"Both hands sit on A–E–A, then everything falls to G–D–G together. Right hand holds the open fifth on top; left hand grinds the gallop underneath in 32nds. Play the shift with no gap and no crescendo — the drop does the work by itself.","rh":[{"k":["A5","E6"],"f":[1,5],"d":16},{"k":["G5","D6"],"f":[1,5],"d":16}],"lh":[{"k":["A3","E4","A4"],"f":[5,2,1],"d":3},{"k":["A3","E4","A4"],"f":[5,2,1],"d":0.5},{"k":["A3","E4","A4"],"f":[5,2,1],"d":0.5},{"k":["A3","E4","A4"],"f":[5,2,1],"d":1},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2},{"k":["A3","E4","A4"],"f":[5,2,1],"d":0.5},{"k":["A3","E4","A4"],"f":[5,2,1],"d":0.5},{"k":["A3","E4","A4"],"f":[5,2,1],"d":1},{"k":["A3","E4","A4"],"f":[5,2,1],"d":2},{"k":["A3","E4","A4"],"f":[5,2,1],"d":0.5},{"k":["A3","E4","A4"],"f":[5,2,1],"d":0.5},{"k":["A3","E4","A4"],"f":[5,2,1],"d":1},{"k":["A3","E4","A4"],"f":[5,2,1],"d":1},{"k":["A3","E4","A4"],"f":[5,2,1],"d":1},{"k":["A3","E4","A4"],"f":[5,2,1],"d":1},{"k":["G3","D4","G4"],"f":[5,2,1],"d":3},{"k":["G3","D4","G4"],"f":[5,2,1],"d":0.5},{"k":["G3","D4","G4"],"f":[5,2,1],"d":0.5},{"k":["G3","D4","G4"],"f":[5,2,1],"d":1},{"k":["G3","D4","G4"],"f":[5,2,1],"d":2},{"k":["G3","D4","G4"],"f":[5,2,1],"d":0.5},{"k":["G3","D4","G4"],"f":[5,2,1],"d":0.5},{"k":["G3","D4","G4"],"f":[5,2,1],"d":1},{"k":["G3","D4","G4"],"f":[5,2,1],"d":2},{"k":["G3","D4","G4"],"f":[5,2,1],"d":0.5},{"k":["G3","D4","G4"],"f":[5,2,1],"d":0.5},{"k":["G3","D4","G4"],"f":[5,2,1],"d":1},{"k":["G3","D4","G4"],"f":[5,2,1],"d":1},{"k":["G3","D4","G4"],"f":[5,2,1],"d":1},{"k":["G3","D4","G4"],"f":[5,2,1],"d":1}]}]},{"id":"e","letter":"Section F","title":"Coda","bars":"bars 38–43","note":"Six bars to the end. The texture thins to a broken chord, then rebuilds into the final octaves. The one genuinely clever bit of writing in the piece lives here — an inner melodic line moving inside a held octave — and it survives the transposition untouched.","drills":[{"name":"Broken chord — right hand","bars":"bar 38","hand":"both","tip":"A four-note cell repeated four times: <b>1</b> A4, <b>5</b> E5, <b>2</b> G4, <b>4</b> D5. The hand stays open and the fingers alternate outside-in — that fingering is what keeps it even. Left hand plays plain A3+E4 quarter notes, <b>5 1</b>, one per beat. Sudden drop in volume here after the octave section.","rh":[{"k":["A4"],"f":[1],"d":1},{"k":["E5"],"f":[5],"d":1},{"k":["G4"],"f":[2],"d":1},{"k":["D5"],"f":[4],"d":1},{"k":["A4"],"f":[1],"d":1},{"k":["E5"],"f":[5],"d":1},{"k":["G4"],"f":[2],"d":1},{"k":["D5"],"f":[4],"d":1},{"k":["A4"],"f":[1],"d":1},{"k":["E5"],"f":[5],"d":1},{"k":["G4"],"f":[2],"d":1},{"k":["D5"],"f":[4],"d":1},{"k":["A4"],"f":[1],"d":1},{"k":["E5"],"f":[5],"d":1},{"k":["G4"],"f":[2],"d":1},{"k":["D5"],"f":[4],"d":1}],"lh":[{"k":["A3","E4"],"f":[5,1],"d":4.0},{"k":["A3","E4"],"f":[5,1],"d":4.0},{"k":["A3","E4"],"f":[5,1],"d":4.0},{"k":["A3","E4"],"f":[5,1],"d":4.0}]},{"name":"A line inside an octave","bars":"bars 39–40","hand":"both","tip":"Strike the octave E5+E6 with <b>1</b> and <b>5</b> and <b>hold the thumb down</b>. Now walk the melody with the middle fingers inside that frame: <b>2</b> A5, <b>3</b> B5, <b>4</b> C6, then <b>5</b> takes D6 and steps up to E6. Bar 40 does the same inside G5+G6 — thumb on G5 stays put, <b>2 3 4</b> play A5–B5–C6. Once you see this, both bars stop being awkward and become one comfortable hand position.","rh":[{"k":["E5","E6"],"f":[1,5],"d":3},{"k":["A5"],"f":[2],"d":0.5},{"k":["B5"],"f":[3],"d":0.5},{"k":["C6"],"f":[4],"d":3},{"k":["C6"],"f":[4],"d":0.5},{"k":["D6"],"f":[5],"d":0.5},{"k":["E6"],"f":[5],"d":6},{"k":null,"d":2},{"k":["G5","G6"],"f":[1,5],"d":10},{"k":["A5"],"f":[2],"d":0.5},{"k":["B5"],"f":[3],"d":0.5},{"k":["C6"],"f":[4],"d":5}],"lh":[{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["A3","E4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0},{"k":["G3","D4"],"f":[5,1],"d":1.0}]},{"name":"Driving 16ths — left hand","bars":"bars 39–41","hand":"both","tip":"Open fifths in continuous 16ths, <b>5</b> and <b>1</b>: A3+E4 for bar 39, G3+D4 for bar 40, then bar 41 splits — A3+E4 for two beats, G3+D4 for two. Play from the wrist, not the fingers, or your forearm will seize up before bar 43. If it burns, you are pressing too deep.","lh":[{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1}],"rh":[{"k":["E5","E6"],"f":[1,5],"d":3.0},{"k":["A5"],"f":[2],"d":0.5},{"k":["B5"],"f":[3],"d":0.5},{"k":["C6"],"f":[4],"d":3.0},{"k":["C6"],"f":[4],"d":0.5},{"k":["D6"],"f":[5],"d":0.5},{"k":["E6"],"f":[5],"d":6.0},{"k":["A4","A5"],"f":[1,2],"d":2.0},{"k":["G5","G6"],"f":[1,5],"d":7.0},{"k":["A5"],"f":[2],"d":0.5},{"k":["B5"],"f":[3],"d":0.5},{"k":["C6"],"f":[4],"d":8.0},{"k":["A5","A6"],"f":[1,5],"d":6.0},{"k":["G5","G6"],"f":[1,5],"d":1.0},{"k":["A5","A6"],"f":[1,5],"d":1.0},{"k":["B5","B6"],"f":[1,5],"d":8.0}]},{"name":"Final octaves","bars":"bars 41–43","hand":"both","tip":"A5+A6, G5+G6, A5+A6, then B5+B6 — <b>1</b> and <b>5</b> throughout. The last chord is written B5 over A6, a seventh rather than an octave, so read it carefully: <b>1</b> on B5, <b>5</b> on A6, held for two full bars. Underneath, the left hand stops its 16ths and <b>rolls</b> one open A2–E3–A3 — 5, 2, 1, slowly, from the bottom. It is the last sound the left hand makes; do not stamp it. Let the pedal ring right to the end.","rh":[{"k":["A5","A6"],"f":[1,5],"d":6},{"k":["G5","G6"],"f":[1,5],"d":1},{"k":["A5","A6"],"f":[1,5],"d":1},{"k":["B5","B6"],"f":[1,5],"d":8},{"k":["B5","A6"],"f":[1,5],"d":16},{"k":["B5","A6"],"f":[1,5],"d":16}],"lh":[{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["A3","E4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["G3","D4"],"f":[5,1],"d":1},{"k":["A2"],"f":[5],"d":1},{"k":["E3"],"f":[2],"d":1},{"k":["A3"],"f":[1],"d":30}]}]}];
+
+const FULL=[[0,2,1,69],[0,2,2,45,52,57],[2,2,1,69],[2,14,2,45,52,57],[4,2,1,64],[6,2,1,69],[8,2,1,72],[10,2,1,69],[12,2,1,64],[14,2,1,67],[16,2,1,69],[16,2,2,45,52,57],[18,2,1,69],[18,14,2,45,52,57],[20,2,1,64],[22,2,1,69],[24,2,1,72],[26,2,1,69],[28,2,1,64],[30,2,1,67],[32,2,1,69],[32,2,2,45,52,57],[34,2,1,69],[34,14,2,45,52,57],[36,2,1,64],[38,2,1,69],[40,2,1,72],[42,2,1,69],[44,2,1,64],[46,2,1,67],[48,2,1,69],[48,2,2,45,52,57],[50,2,1,69],[50,14,2,45,52,57],[52,2,1,64],[54,2,1,69],[56,2,1,72],[58,2,1,69],[60,2,1,64],[62,2,1,67],[64,2,1,69],[64,2,2,41,48,53],[66,2,1,69],[66,14,2,41,48,53],[68,2,1,65],[70,2,1,67],[72,2,1,72],[74,2,1,69],[76,2,1,65],[78,2,1,67],[80,2,1,69],[80,2,2,41,48,53],[82,2,1,69],[82,14,2,41,48,53],[84,2,1,65],[86,2,1,67],[88,2,1,72],[90,2,1,69],[92,2,1,65],[94,2,1,67],[96,2,1,69],[96,2,2,41,48,53],[98,2,1,69],[98,14,2,41,48,53],[100,2,1,65],[102,2,1,67],[104,2,1,72],[106,2,1,69],[108,2,1,65],[110,2,1,67],[112,2,1,69],[112,2,2,41,48,53],[114,2,1,69],[114,14,2,41,48,53],[116,2,1,65],[118,2,1,67],[120,2,1,72],[122,2,1,69],[124,2,1,65],[126,2,1,67],[128,2,1,69],[128,2,2,45,52,57],[128,4,1,81],[130,2,1,69],[130,14,2,45,52,57],[132,2,1,64],[132,4,1,76],[134,2,1,69],[136,2,1,69],[138,2,1,69,76],[140,2,1,69,81],[142,2,1,72,84],[144,2,1,69],[144,2,2,45,52,57],[144,4,1,81],[146,2,1,69],[146,14,2,45,52,57],[148,2,1,64],[148,4,1,76],[150,2,1,69],[152,2,1,72],[154,2,1,69,76],[156,2,1,69,81],[158,2,1,72,84],[160,2,1,69],[160,2,2,45,52,57],[160,4,1,81],[162,2,1,69],[162,14,2,45,52,57],[164,2,1,64],[164,4,1,76],[166,2,1,69],[168,2,1,69],[170,2,1,69,76],[172,2,1,69,81],[174,2,1,72,84],[176,2,1,74],[176,2,2,41,48,53],[176,4,1,86],[178,2,1,74],[178,14,2,41,48,53],[180,2,1,65],[180,4,1,81],[182,2,1,72],[184,2,1,74],[186,2,1,69,77],[188,2,1,72,81],[190,2,1,74,84],[192,2,1,74],[192,2,2,41,48,53],[192,4,1,86],[194,2,1,74],[194,14,2,41,48,53],[196,2,1,69],[196,4,1,81],[198,2,1,69],[200,2,1,72],[200,4,1,84],[202,2,1,72],[204,2,1,74],[204,4,1,86],[206,2,1,74],[208,2,1,77],[208,2,2,41,48,53],[208,4,1,89],[210,2,1,77],[210,14,2,41,48,53],[212,2,1,72],[212,4,1,84],[214,2,1,72],[216,2,1,74],[216,4,1,86],[218,2,1,74],[220,2,1,77],[220,4,1,89],[222,2,1,77],[224,4,1,76,83,89],[224,4,2,55,62,67],[228,2,1,76,83,88],[228,2,2,55,62,67],[230,4,1,76,83,88],[230,4,2,55,62,67],[234,2,1,76,83,88],[234,2,2,55,62,67],[236,2,1,76,83,88],[236,2,2,55,62,67],[238,2,1,76,83,88],[238,2,2,55,62,67],[240,8,1,76,83,88],[240,8,2,55,62,67],[256,2,1,62],[256,2,2,45,52,57],[258,1,1,60],[258,6,2,45,52,57],[259,1,1,62],[260,2,1,57],[262,2,1,62],[264,1,1,60],[264,6,2,45,52,57],[265,1,1,62],[266,2,1,57],[268,2,1,62],[270,2,1,65],[270,2,2,45,52,57],[272,2,1,64],[272,8,2,45,52,57],[274,1,1,62],[275,1,1,64],[276,2,1,57],[278,2,1,64],[280,1,1,62],[280,6,2,45,52,57],[281,1,1,64],[282,2,1,57],[284,2,1,64],[286,2,1,62],[286,2,2,45,52,57],[288,2,1,62],[288,8,2,45,52,57],[290,1,1,60],[291,1,1,62],[292,2,1,57],[294,2,1,62],[296,1,1,60],[296,6,2,45,52,57],[297,1,1,62],[298,2,1,57],[300,2,1,62],[302,2,1,65],[302,2,2,45,52,57],[304,2,1,64],[304,8,2,45,52,57],[306,1,1,62],[307,1,1,64],[308,2,1,57],[310,2,1,64],[312,1,1,62],[312,6,2,45,52,57],[313,1,1,64],[314,2,1,57],[316,2,1,67],[318,2,1,65],[318,2,2,45,52,57],[320,2,1,62],[320,8,2,45,52,57],[322,1,1,60],[323,1,1,62],[324,2,1,57],[326,2,1,62],[328,1,1,60],[328,6,2,45,52,57],[329,1,1,62],[330,2,1,57],[332,2,1,62],[334,2,1,65],[334,2,2,45,52,57],[336,2,1,64],[336,8,2,45,52,57],[338,1,1,62],[339,1,1,64],[340,2,1,57],[342,2,1,64],[344,1,1,62],[344,8,2,45,52,57],[345,1,1,64],[346,2,1,57],[348,2,1,64],[350,2,1,62],[352,2,1,57],[352,2,2,45,52],[354,2,1,57],[354,2,2,45,52],[356,2,1,57],[356,2,2,45,52],[358,2,1,57],[358,2,2,45,52],[360,2,1,59],[360,2,2,47,52],[362,2,1,59],[362,2,2,47,52],[364,2,1,59],[364,2,2,47,52],[366,2,1,59],[366,2,2,47,52],[368,2,1,60],[368,2,2,48,55],[370,2,1,60],[370,2,2,48,55],[372,2,1,62],[372,2,2,48,55],[374,2,1,62],[374,2,2,48,55],[376,2,1,64],[376,2,2,50,57],[378,2,1,64],[378,2,2,50,57],[380,2,1,65],[380,2,2,50,57],[382,2,1,65],[382,2,2,50,57],[384,8,1,64],[384,16,2,45,52,57],[386,2,1,64],[388,2,1,69],[390,2,1,72],[392,2,1,76],[392,6,1,69],[394,2,1,81],[396,2,1,84],[398,2,1,71,81],[400,4,1,72],[400,8,2,41,48,53],[404,4,1,69],[408,6,1,77],[408,8,2,41,48,53],[414,2,1,74],[416,32,1,76],[416,32,2,40,47,52],[418,2,1,59],[420,2,1,64],[422,2,1,67],[424,2,1,71],[426,2,1,76],[428,2,1,79],[430,2,1,83],[432,2,1,88],[434,2,1,84],[436,2,1,79],[438,2,1,76],[440,2,1,71],[442,2,1,67],[444,2,1,64],[446,2,1,59],[448,8,1,64],[448,16,2,45,52,57],[450,2,1,64],[452,2,1,69],[454,2,1,72],[456,2,1,76],[456,6,1,69],[458,2,1,81],[460,2,1,84],[462,2,1,71,81],[464,4,1,72],[464,8,2,41,48,53],[468,4,1,69],[472,6,1,77],[472,8,2,41,48,53],[478,2,1,76],[480,32,1,74],[480,32,2,43,50,55],[482,2,1,62],[484,2,1,67],[486,2,1,71],[488,2,1,74],[490,2,1,79],[492,2,1,83],[494,2,1,86],[496,2,1,91],[498,2,1,86],[500,2,1,83],[502,2,1,79],[504,2,1,74],[506,2,1,71],[508,2,1,67],[510,2,1,62],[512,32,2,48,55,60],[516,4,1,76],[520,6,1,74],[520,8,1,64,67],[526,2,1,72],[528,8,1,64,67],[528,16,1,76],[536,8,1,64,67],[544,32,2,55,62,67],[548,4,1,74],[552,6,1,72],[552,8,1,62,67],[558,2,1,71],[560,8,1,62,67],[560,16,1,74],[568,8,1,62,67],[576,32,2,53,57,60],[580,4,1,77],[584,4,1,76],[584,8,1,65,72],[588,4,1,74],[592,8,1,67,71],[592,12,1,79],[600,8,1,67,71],[604,4,1,77],[608,4,1,64,67],[608,12,1,76],[608,32,2,52,55,59],[612,4,1,64,67],[616,4,1,64,67],[620,4,1,64,67,74],[624,4,1,64,67],[624,16,1,76],[628,4,1,64,67],[632,2,1,64,67],[634,2,1,64,67],[636,2,1,64,67],[638,2,1,64,67],[640,2,1,69],[640,8,2,50,57],[642,2,1,69],[644,2,1,69],[646,2,1,69],[648,2,1,74],[648,6,2,50,57],[650,2,1,74],[652,2,1,74],[654,2,1,76],[654,2,2,52,59],[656,2,1,77],[656,4,2,53,60],[658,2,1,77],[660,2,1,79],[660,4,2,53,60],[662,2,1,79],[664,2,1,81],[664,4,2,55,62],[666,2,1,81],[668,2,1,83],[668,4,2,55,62],[670,2,1,83],[672,6,1,69,81],[672,6,2,57,64,69],[678,6,1,76,88],[678,6,2,57,64,69],[684,4,1,67,79],[684,4,2,57,64,69],[688,6,2,55,62,67],[688,12,1,74,86],[694,6,2,55,62,67],[700,2,1,72,84],[700,4,2,55,62,67],[702,2,1,74,86],[704,6,1,79,91],[704,6,2,52,59,64],[710,6,1,71,83],[710,6,2,52,59,64],[716,4,1,72,84],[716,4,2,52,59,64],[720,6,2,57,64,69],[720,16,1,69,81],[726,6,2,57,64,69],[732,4,2,57,64,69],[736,6,1,69,81],[736,6,2,57,64,69],[742,6,1,76,88],[742,6,2,57,64,69],[748,4,1,67,79],[748,4,2,57,64,69],[752,6,2,55,62,67],[752,12,1,74,86],[758,6,2,55,62,67],[764,2,1,71,83],[764,4,2,55,62,67],[766,2,1,72,84],[768,6,1,83,95],[768,6,2,52,59,64],[774,6,1,79,91],[774,6,2,52,59,64],[780,4,1,74,86],[780,4,2,52,59,64],[784,6,2,57,64,69],[784,16,1,76,88],[790,6,2,57,64,69],[796,4,2,57,64,69],[800,6,2,57,64,69],[800,20,1,81],[806,6,2,57,64,69],[812,4,2,57,64,69],[816,6,2,57,64,69],[820,4,1,84],[822,6,2,57,64,69],[824,4,1,83],[828,4,1,77],[828,4,2,57,64,69],[832,6,2,50,57,62],[832,12,1,77],[838,6,2,50,57,62],[844,2,1,77],[844,4,2,50,57,62],[846,2,1,74],[848,6,2,50,57,62],[848,16,1,81],[854,6,2,50,57,62],[860,4,2,50,57,62],[864,6,1,69,81],[864,6,2,57,64,69],[870,6,1,76,88],[870,6,2,57,64,69],[876,4,1,67,79],[876,4,2,57,64,69],[880,6,2,55,62,67],[880,12,1,74,86],[886,6,2,55,62,67],[892,2,1,72,84],[892,4,2,55,62,67],[894,2,1,74,86],[896,6,1,79,91],[896,6,2,52,59,64],[902,6,1,71,83],[902,6,2,52,59,64],[908,4,1,72,84],[908,4,2,52,59,64],[912,6,2,57,64,69],[912,16,1,69,81],[918,6,2,57,64,69],[924,4,2,57,64,69],[928,6,1,67,81],[928,6,2,57,64,69],[934,6,1,76,88],[934,6,2,57,64,69],[940,4,1,67,79],[940,4,2,57,64,69],[944,6,2,55,62,67],[944,12,1,74,86],[950,6,2,55,62,67],[956,2,1,71,83],[956,4,2,55,62,67],[958,2,1,72,84],[960,6,1,83,95],[960,6,2,52,59,64],[966,6,1,79,91],[966,6,2,52,59,64],[972,4,1,74,86],[972,4,2,52,59,64],[976,6,2,57,64,69],[976,16,1,76,88],[982,6,2,57,64,69],[988,4,2,57,64,69],[992,6,1,69,81],[992,6,2,57,64,69],[998,6,1,76,88],[998,6,2,57,64,69],[1004,4,1,67,79],[1004,4,2,57,64,69],[1008,6,2,55,62,67],[1008,16,1,74,86],[1014,6,2,55,62,67],[1020,4,2,55,62,67],[1024,6,1,79,91],[1024,6,2,52,59,64],[1030,6,1,72,84],[1030,6,2,52,59,64],[1036,4,1,74,86],[1036,4,2,52,59,64],[1040,6,2,57,64,69],[1040,8,1,76,88],[1046,6,2,57,64,69],[1048,8,1,79,91],[1052,4,2,57,64,69],[1056,2,1,83,95],[1056,4,2,57,64,69],[1058,2,1,84,96],[1060,2,2,57,64,69],[1060,28,1,81,93],[1062,4,2,57,64,69],[1066,2,2,59],[1068,4,2,60],[1072,4,2,57,64,69],[1076,2,2,57,64,69],[1078,6,2,57,64,69],[1084,4,2,57,64,69],[1088,2,2,55,62,67],[1088,32,1,83,95],[1090,2,2,57],[1092,4,2,59],[1096,2,2,59,62,67],[1098,2,2,60],[1100,4,2,62],[1104,4,2,55,62,67],[1108,2,2,55,62,67],[1110,6,2,55,62,67],[1116,4,2,55,62,67],[1120,6,2,57,64,69],[1120,32,1,81,88],[1126,1,2,57,64,69],[1127,1,2,57,64,69],[1128,2,2,57,64,69],[1130,4,2,57,64,69],[1134,1,2,57,64,69],[1135,1,2,57,64,69],[1136,2,2,57,64,69],[1138,4,2,57,64,69],[1142,1,2,57,64,69],[1143,1,2,57,64,69],[1144,2,2,57,64,69],[1146,2,2,57,64,69],[1148,2,2,57,64,69],[1150,2,2,57,64,69],[1152,6,2,55,62,67],[1152,32,1,79,86],[1158,1,2,55,62,67],[1159,1,2,55,62,67],[1160,2,2,55,62,67],[1162,4,2,55,62,67],[1166,1,2,55,62,67],[1167,1,2,55,62,67],[1168,2,2,55,62,67],[1170,4,2,55,62,67],[1174,1,2,55,62,67],[1175,1,2,55,62,67],[1176,2,2,55,62,67],[1178,2,2,55,62,67],[1180,2,2,55,62,67],[1182,2,2,55,62,67],[1184,2,1,69],[1184,8,2,57,64],[1186,2,1,76],[1188,2,1,67],[1190,2,1,74],[1192,2,1,69],[1192,8,2,57,64],[1194,2,1,76],[1196,2,1,67],[1198,2,1,74],[1200,2,1,69],[1200,8,2,57,64],[1202,2,1,76],[1204,2,1,67],[1206,2,1,74],[1208,2,1,69],[1208,8,2,57,64],[1210,2,1,76],[1212,2,1,67],[1212,4,1,81],[1214,2,1,74],[1216,2,2,57,64],[1216,28,1,76,88],[1218,2,2,57,64],[1220,2,2,57,64],[1222,1,1,81],[1222,2,2,57,64],[1223,1,1,83],[1224,2,2,57,64],[1224,6,1,84],[1226,2,2,57,64],[1228,2,2,57,64],[1230,1,1,84],[1230,2,2,57,64],[1231,1,1,86],[1232,2,2,57,64],[1232,12,1,88],[1234,2,2,57,64],[1236,2,2,57,64],[1238,2,2,57,64],[1240,2,2,57,64],[1242,2,2,57,64],[1244,2,2,57,64],[1244,4,1,69,81],[1246,2,2,57,64],[1248,2,2,55,62],[1248,32,1,79,91],[1250,2,2,55,62],[1252,2,2,55,62],[1254,2,2,55,62],[1256,2,2,55,62],[1258,2,2,55,62],[1260,2,2,55,62],[1262,1,1,81],[1262,2,2,55,62],[1263,1,1,83],[1264,2,2,55,62],[1264,16,1,84],[1266,2,2,55,62],[1268,2,2,55,62],[1270,2,2,55,62],[1272,2,2,55,62],[1274,2,2,55,62],[1276,2,2,55,62],[1278,2,2,55,62],[1280,2,2,57,64],[1280,12,1,81,93],[1282,2,2,57,64],[1284,2,2,57,64],[1286,2,2,57,64],[1288,2,2,57,64],[1290,2,2,57,64],[1292,2,1,79,91],[1292,2,2,57,64],[1294,2,1,81,93],[1294,2,2,57,64],[1296,2,2,55,62],[1296,16,1,83,95],[1298,2,2,55,62],[1300,2,2,55,62],[1302,2,2,55,62],[1304,2,2,55,62],[1306,2,2,55,62],[1308,2,2,55,62],[1310,2,2,55,62],[1312,2,2,57,64],[1312,64,1,83,93],[1314,2,2,57,64],[1316,2,2,57,64],[1318,2,2,57,64],[1320,2,2,57,64],[1322,2,2,57,64],[1324,2,2,57,64],[1326,2,2,57,64],[1328,2,2,57,64],[1330,2,2,57,64],[1332,2,2,57,64],[1334,2,2,57,64],[1336,2,2,57,64],[1338,2,2,57,64],[1340,2,2,57,64],[1342,2,2,57,64],[1344,32,2,45,52,57]];
+
+/* ══ rendering ═══════════════════════════════════════════ */
+function stepsToOnsets(steps){let t=0;return steps.map(s=>{const o=t;t+=s.d;return o;});}
+function total(steps){return steps.reduce((a,s)=>a+s.d,0);}
+
+function countLabel(o){
+  const ob=((o%16)+16)%16;
+  if(Math.abs(ob-Math.round(ob))>1e-9) return '·';
+  const b=Math.floor(ob/4)+1, sub=Math.round(ob)%4;
+  return sub===0?String(b):['','e','&','a'][sub];
+}
+function buildGrid(steps,cls,drillIdx,rowKey){
+  const on=stepsToOnsets(steps), tot=total(steps);
+  const g=document.createElement('div'); g.className='grid';
+  g.style.gridTemplateColumns=`repeat(${Math.round(tot*2)},minmax(13px,1fr))`;
+  steps.forEach((s,i)=>{
+    const c=document.createElement('div');
+    c.className='cell '+(s.k?cls:'rest');
+    c.style.gridColumn=`span ${Math.max(1,Math.round(s.d*2))}`;
+    c.dataset.idx=`${drillIdx}-${rowKey}-${i}`;
+    const ob=((on[i]%16)+16)%16, whole=Math.abs(ob-Math.round(ob))<1e-9;
+    const ct=document.createElement('div');
+    ct.className='ct'+(whole&&Math.round(ob)%4===0?(Math.round(ob)===0?' one':' beat'):'');
+    ct.textContent=countLabel(on[i]);
+    c.append(ct);
+    if(s.k){
+      const n=document.createElement('div'); n.className='nn';
+      n.textContent=s.k.map(pretty).join(' ');
+      const f=document.createElement('div'); f.className='ff';
+      f.textContent=s.f?s.f.join(' '):'';
+      c.append(n,f);
+    }else{
+      const n=document.createElement('div');n.className='nn';n.style.color='var(--ink-3)';
+      n.textContent='—';c.append(n);
+    }
+    g.append(c);
+  });
+  return g;
+}
+
+function buildBeats(tot){
+  const b=document.createElement('div'); b.className='beats';
+  const lab=document.createElement('div'); lab.className='rowlab'; b.append(lab);
+  const bg=document.createElement('div'); bg.className='bgrid';
+  const beats=Math.round(tot/4);
+  bg.style.gridTemplateColumns=`repeat(${beats},1fr)`;
+  for(let i=0;i<beats;i++){
+    const s=document.createElement('span');
+    s.textContent=(i%4===0?`bar ${Math.floor(i/4)+1} · `:'')+(i%4+1);
+    bg.append(s);
+  }
+  b.append(bg); return b;
+}
+
+const WHITE=[0,2,4,5,7,9,11], BLACKAT={1:0,3:1,6:3,8:4,10:5};
+function buildKeyboard(rhSteps,lhSteps){
+  const used=new Map();
+  const gather=(steps,hand)=>{ if(!steps) return;
+    steps.forEach(s=>{ if(!s.k) return; s.k.forEach((n,j)=>{ if(!used.has(midi(n))) used.set(midi(n),{f:s.f?s.f[j]:'',hand}); }); }); };
+  gather(lhSteps,'lh'); gather(rhSteps,'rh');
+  if(!used.size) return null;
+  const ms=[...used.keys()];
+  let lo=Math.min(...ms), hi=Math.max(...ms);
+  lo=Math.floor(lo/12)*12; hi=Math.ceil((hi+1)/12)*12-1;
+  const wrap=document.createElement('div'); wrap.className='kbwrap';
+  const kb=document.createElement('div'); kb.className='kb';
+  const whites=[];
+  for(let m=lo;m<=hi;m++) if(WHITE.includes(m%12)) whites.push(m);
+  const wpct=100/whites.length;
+  whites.forEach((m,i)=>{
+    const u=used.get(m);
+    const d=document.createElement('div'); d.className='wk'+(u?' on'+(u.hand==='lh'?' lhk':''):'');
+    if(u&&u.f){const f=document.createElement('div');f.className='fg';f.textContent=u.f;d.append(f);}
+    if(m%12===0){const l=document.createElement('div');l.className='lbl';l.textContent='C'+(Math.floor(m/12)-1);d.append(l);}
+    kb.append(d);
+  });
+  for(let m=lo;m<=hi;m++){
+    if(WHITE.includes(m%12)) continue;
+    const below=whites.filter(w=>w<m).length;
+    const u=used.get(m);
+    const b=document.createElement('div');
+    b.className='bk'+(u?' on'+(u.hand==='lh'?' lhk':''):'');
+    b.style.left=(below*wpct)+'%';
+    if(u&&u.f){const f=document.createElement('div');f.className='fg';f.textContent=u.f;b.append(f);}
+    kb.append(b);
+  }
+  wrap.append(kb);
+  const key=document.createElement('div'); key.className='kbkey';
+  key.textContent='Every key this drill touches, with its finger number \u2014 red for the right hand, green for the left.';
+  wrap.append(key);
+  return wrap;
+}
+
+let liveTimers=[], liveBtn=null;
+function stopAll(){
+  stopFull();
+  liveTimers.forEach(t=>clearTimeout(t)); liveTimers=[];
+  document.querySelectorAll('.cell.lit').forEach(c=>c.classList.remove('lit'));
+  if(liveBtn){liveBtn.textContent='Play';liveBtn.classList.remove('on');liveBtn=null;}
+  if(ac){try{ac.close();}catch(e){} ac=null;}
+}
+
+function playDrill(d,i,btn){
+  const wasLive = liveBtn===btn;
+  stopAll(); if(wasLive) return;
+  liveBtn=btn; btn.textContent='Stop'; btn.classList.add('on');
+  const bpm=+document.getElementById('bpm').value;
+  const spb=60/bpm, sp16=spb/4;
+  const c=ctx(), t0=c.currentTime+.12;
+  let last=0;
+  [['rh',d.rh],['lh',d.lh]].forEach(([k,steps])=>{
+    if(!steps) return;
+    const on=stepsToOnsets(steps);
+    steps.forEach((s,si)=>{
+      const at=t0+on[si]*sp16, dur=s.d*sp16;
+      if(s.k) s.k.forEach(n=>ping(freq(n),at,dur, k==='lh'?.16:.2));
+      const el=document.querySelector(`[data-idx="${i}-${k}-${si}"]`);
+      if(el){
+        liveTimers.push(setTimeout(()=>el.classList.add('lit'),(on[si]*sp16)*1000+120));
+        liveTimers.push(setTimeout(()=>el.classList.remove('lit'),(on[si]*sp16+dur)*1000+120));
+      }
+      last=Math.max(last,on[si]*sp16+dur);
+    });
+  });
+  liveTimers.push(setTimeout(stopAll,last*1000+900));
+}
+
+/* ══ running order + whole-piece playback ════════════════ */
+const SECS=[
+ {id:'A',name:'Engine room',      bars:[1,8],  world:'theme'},
+ {id:'B',name:'Flute line',       bars:[9,12], world:'theme'},
+ {id:'C',name:'The theme',        bars:[13,20],world:'theme'},
+ {id:'D',name:'Theme in octaves', bars:[21,33],world:'theme'},
+ {id:'E',name:'The theme lets go',bars:[34,37],world:'new'},
+ {id:'F',name:'Coda',             bars:[38,43],world:'new'}];
+let ORDER=['A','C','B','D','E','F'];
+const $=id=>document.getElementById(id);
+const sec=id=>SECS.find(s=>s.id===id);
+const clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const mfreq=m=>440*Math.pow(2,(m-69)/12);
+
+/* -- chord naming, for the join readout -- */
+const PCN='C,C♯,D,D♯,E,F,F♯,G,G♯,A,A♯,B'.split(',');
+const CHORDS=[[[0,4,7],'major'],[[0,3,7],'minor'],[[0,3,7,10],'m7'],[[0,4,7,11],'maj7'],
+  [[0,4,7,10],'7'],[[0,7],'open 5th'],[[0,5,7],'sus4'],[[0,2,7],'sus2'],
+  [[0,4,7,9],'6'],[[0,3,7,9],'m6'],[[0,3,10],'m7 no 5th']];
+function chordName(pcs){
+  const set=[...new Set(pcs)].sort((a,b)=>a-b);
+  for(let r=0;r<12;r++){
+    const rel=[...new Set(set.map(p=>(p-r+12)%12))].sort((a,b)=>a-b);
+    for(const [t,lab] of CHORDS)
+      if(rel.length===t.length&&rel.every((v,k)=>v===t[k])) return PCN[r]+' '+lab;
+  }
+  return set.map(p=>PCN[p]).join('–');
+}
+function span(id){const s=sec(id);return[(s.bars[0]-1)*32,s.bars[1]*32];}
+function evs(id){const[a,b]=span(id);return FULL.filter(e=>e[0]>=a&&e[0]<b);}
+function opensOn(id){const e=evs(id),t=Math.min(...e.map(x=>x[0]));
+  return chordName(e.filter(x=>x[0]===t).flatMap(x=>x.slice(3)).map(m=>m%12));}
+function endsOn(id){const e=evs(id),t=Math.max(...e.map(x=>x[0]));
+  return chordName(e.filter(x=>x[0]<=t&&t<x[0]+x[1]).flatMap(x=>x.slice(3)).map(m=>m%12));}
+
+const JOINS={
+ 'A→B':'The written join. The intro chord settles onto the drone — safe, and a little inert.',
+ 'A→C':'<b>Stronger than the written join.</b> E minor seventh is the dominant, and C opens straight onto A with a rising sweep. The resolution does the work the printed order only implies.',
+ 'B→C':'The tightest joint in the piece — bar 12 is a ramp built to launch bar 13. Do not put anything between them if you can help it.',
+ 'C→B':'Harmonically fine. The problem is volume: bar 20 is a crescendo drum roll and B is a whisper. <b>Play bar 20 as a diminuendo instead</b> and the hush becomes deliberate rather than a mistake.',
+ 'B→D':'<b>Same root on both sides</b>, so the seam is invisible. But bar 12 ramps A3 up to F4 and bar 21 ramps A4 up to B5 — two staircases back to back. Played straight through it is a two-bar climb; if it feels like too much, thin bar 12 and let bar 21 do the lifting.',
+ 'C→D':'What the arrangement was built for: bar 20’s drum roll straight into the octaves.',
+ 'D→E':'The theme has finished. E is the comedown — do not pause, let it sag on its own.',
+ 'E→F':'The written ending. G falls to A and the coda takes over.',
+ 'D→F':'Skips the comedown entirely; the octaves crash into the coda. Abrupt, and it works if you want the piece four bars shorter.',
+ 'C→A':'Backwards through the written order — A’s ostinato returns as a wash after the theme. Unusual, but the dominant-to-tonic move is sound.',
+ 'A→D':'Straight from the intro into the octaves with no theme first. The tune arrives already at full size, which costs you the build.',
+ 'B→A':'The drone hands back to the ostinato. Static — both sides sit on the same harmony.',
+ 'F→A':'Ending into beginning. Only useful if you are looping the piece.'};
+
+function renderOrder(){
+  const row=$('orderRow'); row.innerHTML='';
+  ORDER.forEach((id,k)=>{
+    const s=sec(id), n=s.bars[1]-s.bars[0]+1;
+    const c=document.createElement('div');
+    c.className='chip'+(s.world==='new'?' newmat':'');
+    c.innerHTML=`<div class="chip-h"><span class="chip-l">${id}</span>
+        <button class="mv" data-k="${k}" data-d="-1" aria-label="Move ${id} earlier"${k===0?' disabled':''}>←</button>
+        <button class="mv" data-k="${k}" data-d="1" aria-label="Move ${id} later"${k===ORDER.length-1?' disabled':''}>→</button></div>
+      <div class="chip-n">${s.name}</div>
+      <div class="chip-b">bars ${s.bars[0]}–${s.bars[1]} · ${n} bars</div>
+      <div class="chip-w">${s.world==='new'?'new material':'the theme'}</div>`;
+    row.append(c);
+  });
+  row.querySelectorAll('.mv').forEach(b=>b.addEventListener('click',()=>{
+    const k=+b.dataset.k, d=+b.dataset.d, t=k+d;
+    if(t<0||t>=ORDER.length) return;
+    [ORDER[k],ORDER[t]]=[ORDER[t],ORDER[k]];
+    stopFull(); renderAll();
+  }));
+  document.querySelectorAll('.preset').forEach(p=>
+    p.classList.toggle('active',p.dataset.order===ORDER.join(',')));
+}
+
+function renderSeams(){
+  const box=$('seams'); box.innerHTML='';
+  for(let k=0;k<ORDER.length-1;k++){
+    const a=ORDER[k], b=ORDER[k+1], key=a+'→'+b;
+    const d=document.createElement('div'); d.className='seam';
+    d.innerHTML=`<div class="seam-j">${a} → ${b}</div>
+      <div class="seam-h"><b>${endsOn(a)}</b> into <b>${opensOn(b)}</b></div>
+      <div class="seam-t">${JOINS[key]||'Not a join the arrangement anticipates — listen to it before you commit. The chords on either side are shown to the left.'}</div>`;
+    box.append(d);
+  }
+}
+
+/* -- the rolled variant: same chords, staggered onsets, common release -- */
+const ROLLS=[
+ {a:224, b:256, drop:'all', add:[[55,0,24,2],[62,2,22,2],[67,4,20,2],[76,6,18,1],[83,8,16,1],[89,10,2,1],[88,12,12,1]]},
+ {a:512, b:544, drop:2, add:[[48,0,32,2],[55,2,30,2],[60,4,28,2]]},
+ {a:544, b:576, drop:2, add:[[55,0,32,2],[62,2,30,2],[67,4,28,2]]},
+ {a:576, b:608, drop:2, add:[[53,0,32,2],[57,2,30,2],[60,4,28,2]]},
+ {a:608, b:640, drop:2, add:[[52,0,32,2],[55,2,30,2],[59,4,28,2]]},
+ {a:1344,b:1376,drop:2, add:[[45,0,32,2],[52,3,29,2],[57,6,26,2]]}];
+let VARIANT='print', _rolled=null;
+function rolledScore(){
+  if(_rolled) return _rolled;
+  const out=FULL.filter(e=>!ROLLS.some(r=>e[0]>=r.a&&e[0]<r.b&&(r.drop==='all'||e[2]===r.drop)));
+  ROLLS.forEach(r=>r.add.forEach(([m,o,d,st])=>out.push([r.a+o,d,st,m])));
+  return _rolled=out.sort((p,q)=>p[0]-q[0]);
+}
+const srcScore=()=>VARIANT==='roll'?rolledScore():FULL;
+
+function buildTimeline(){
+  const src=srcScore(), ev=[], barMap=[]; let off=0;
+  ORDER.forEach(id=>{
+    const [a,b]=span(id);
+    src.forEach(e=>{ if(e[0]>=a&&e[0]<b) ev.push([e[0]-a+off, Math.min(e[1], b-e[0]), e[2], ...e.slice(3)]); });
+    for(let bar=sec(id).bars[0]; bar<=sec(id).bars[1]; bar++) barMap.push({bar,id});
+    off+=b-a;
+  });
+  ev.sort((p,q)=>p[0]-q[0]);
+  return {ev,len:off,barMap};
+}
+
+function paintTrack(tl){
+  const tr=$('fTrack'); tr.querySelectorAll('.pmark').forEach(n=>n.remove());
+  let acc=0;
+  ORDER.forEach((id,k)=>{
+    const [a,b]=span(id);
+    if(k>0){
+      const d=document.createElement('div');
+      d.className='pmark big'; d.style.left=(acc/tl.len*100)+'%';
+      d.innerHTML='<span>'+id+'</span>'; tr.append(d);
+    }
+    acc+=b-a;
+  });
+}
+
+let fullState=null;
+function stopFull(){
+  if(!fullState) return;
+  clearInterval(fullState.sched); cancelAnimationFrame(fullState.raf);
+  fullState=null;
+  const b=$('fullBtn'); if(b){b.textContent='Play this order';b.classList.remove('on');}
+  $('fBar').textContent='—'; $('fSec').textContent='ready';
+  $('fFill').style.width='0'; $('fHead').style.left='0';
+  if(ac){try{ac.close();}catch(e){} ac=null;}
+}
+
+function playFull(){
+  if(fullState){stopFull();return;}
+  stopAll();
+  const tl=buildTimeline(); paintTrack(tl);
+  const btn=$('fullBtn'); btn.textContent='Stop'; btn.classList.add('on');
+  const sp=(60/(+$('bpm').value))/8, c=ctx(), t0=c.currentTime+.2, dur=tl.len*sp;
+  $('fTime').textContent='0:00 / '+clock(dur);
+  let i=0;
+  const sched=setInterval(()=>{
+    if(!fullState) return;
+    const ahead=c.currentTime-t0+1.5;
+    while(i<tl.ev.length && tl.ev[i][0]*sp<ahead){
+      const e=tl.ev[i++], ms=e.slice(3);
+      const g=(e[2]===1?.17:.13)/Math.sqrt(ms.length);
+      ms.forEach(m=>ping(mfreq(m),t0+e[0]*sp,e[1]*sp,g));
+    }
+    if(i>=tl.ev.length && c.currentTime-t0>dur+1.2) stopFull();
+  },110);
+  const frame=()=>{
+    if(!fullState) return;
+    const el=Math.max(0,c.currentTime-t0), p=Math.min(1,el/dur);
+    const m=tl.barMap[Math.min(tl.barMap.length-1,Math.floor(el/sp/32))];
+    $('fBar').textContent=m.bar+' of 43';
+    $('fSec').textContent=m.id+' · '+sec(m.id).name;
+    $('fTime').textContent=clock(Math.min(el,dur))+' / '+clock(dur);
+    $('fFill').style.width=(p*100)+'%'; $('fHead').style.left=(p*100)+'%';
+    fullState.raf=requestAnimationFrame(frame);
+  };
+  fullState={sched,raf:0};
+  fullState.raf=requestAnimationFrame(frame);
+}
+
+function renderAll(){ renderOrder(); renderSeams(); paintTrack(buildTimeline()); }
+document.querySelectorAll('.preset').forEach(p=>p.addEventListener('click',()=>{
+  ORDER=p.dataset.order.split(','); stopFull(); renderAll();
+}));
+$('fullBtn').addEventListener('click',playFull);
+$('variant').querySelectorAll('.segb').forEach(b=>b.addEventListener('click',()=>{
+  if(VARIANT===b.dataset.v) return;
+  VARIANT=b.dataset.v; stopFull();
+  $('variant').querySelectorAll('.segb').forEach(x=>x.classList.toggle('active',x===b));
+}));
+renderAll();
+
+const host=document.getElementById('sections');
+let di=0;
+SECTIONS.forEach(sec=>{
+  const s=document.createElement('section'); s.className='sec'; s.id=sec.id;
+  s.innerHTML=`<div class="sec-head"><span class="sec-letter">${sec.letter}</span>
+    <h2>${sec.title}</h2><span class="sec-bars">${sec.bars}</span></div>
+    <p class="sec-note">${sec.note}</p>`;
+  sec.drills.forEach(d=>{
+    const idx=di++;
+    const card=document.createElement('div'); card.className='drill';
+    const hl=d.hand==='both'?'Both hands':d.hand==='rh'?'Right hand':'Left hand';
+    const top=document.createElement('div'); top.className='drill-top';
+    top.innerHTML=`<span class="hand ${d.hand}">${hl}</span>
+      <span class="drill-name">${d.name}</span><span class="drill-bars">${d.bars}</span>`;
+    const btn=document.createElement('button'); btn.className='play'; btn.textContent='Play';
+    btn.addEventListener('click',()=>playDrill(d,idx,btn));
+    top.append(btn); card.append(top);
+
+    const body=document.createElement('div'); body.className='drill-body';
+    const gw=document.createElement('div'); gw.className='gridwrap';
+    const tot=Math.max(d.rh?total(d.rh):0, d.lh?total(d.lh):0);
+    gw.append(buildBeats(tot));
+    if(d.rh){const r=document.createElement('div');r.className='staffrow';
+      r.innerHTML='<div class="rowlab">RH</div>';r.append(buildGrid(d.rh,'rh',idx,'rh'));gw.append(r);}
+    if(d.lh){const r=document.createElement('div');r.className='staffrow';
+      r.innerHTML='<div class="rowlab">LH</div>';r.append(buildGrid(d.lh,'lh',idx,'lh'));gw.append(r);}
+    body.append(gw);
+    const kb=buildKeyboard(d.rh,d.lh);
+    if(kb) body.append(kb);
+    card.append(body);
+    if(d.warn){const w=document.createElement('div');w.className='warn';
+      w.innerHTML='<b>Not playable as written.</b> '+d.warn;card.append(w);}
+    if(d.substitution){const u=document.createElement('div');u.className='sub';
+      u.innerHTML='<b>What changed here.</b> '+d.substitution;card.append(u);}
+    if(d.tip){const p=document.createElement('p');p.className='tip';p.innerHTML=d.tip;card.append(p);}
+    s.append(card);
+  });
+  host.append(s);
+});
+
+const bpmEl=document.getElementById('bpm'), out=document.getElementById('bpmOut');
+const setOut=()=>{const v=+bpmEl.value;out.textContent=`♩=${v}`+(v>=70?' (full)':` (${Math.round(v/70*100)}%)`);};
+bpmEl.addEventListener('input',()=>{setOut();stopAll();}); setOut();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stopAll();});
+</script>

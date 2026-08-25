@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Source sheet music (MXL, MIDI, PDF)
+**/sheets/
+
+
+# Python tooling
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
