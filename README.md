@@ -29,6 +29,17 @@ MIDI files, format 1, separate tracks for each hand:
 - Wukong/midi/wukong-white-keys-rolls.mid, with rolled chords
 - Wukong/midi/wukong-white-keys-acbd.mid, sections in A C B D E F order
 
+### Celestial Symphony, the 1986 original (Journey to the West)
+
+The score the Wukong arrangement is built from. Written as a piano duet for
+four hands; this version reduces it to one player, upper part to the right
+hand and lower to the left. 65 bars, 4/4, quarter note = 100. All 65 bars are
+drilled across 31 exercises, both hands on one grid. Twenty-eight B flats in
+bars 42 to 56 are lowered to A so the whole piece sits on white keys.
+
+Practice page:
+https://koaha.github.io/musesheet/Wukong/celestial-symphony-solo.html
+
 ## Repository layout
 
     index.html              library index, links to every page
