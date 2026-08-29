@@ -208,6 +208,10 @@ tbody tr:hover{background:var(--sunk)}
 .pbtn:hover{opacity:.87}
 .pbtn:focus-visible{outline:2px solid var(--rh);outline-offset:2px}
 .pbtn.on{background:var(--rh);color:#fff}
+.pbtn.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--rule-2);
+  padding:14px 22px}
+.pbtn.ghost:hover{background:var(--sunk);color:var(--ink)}
+.pbtn.ghost.on{background:var(--lh);color:#fff;border-color:var(--lh)}
 .pread{display:flex;gap:26px;flex-wrap:wrap;align-items:baseline}
 .pstat{display:flex;flex-direction:column;gap:2px}
 .pstat .k{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10px;letter-spacing:.15em;
@@ -338,6 +342,7 @@ footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--rule);
   <div class="player">
     <div class="ptop">
       <button class="pbtn" id="fullBtn">Play this order</button>
+      <button class="pbtn ghost" id="loopBtn" aria-pressed="false">Loop off</button>
       <div class="pread">
         <div class="pstat"><span class="k">Bar</span><span class="v" id="fBar">—</span></div>
         <div class="pstat"><span class="k">Section</span><span class="v sm" id="fSec">ready</span></div>
@@ -677,7 +682,7 @@ function paintTrack(tl){
   });
 }
 
-let fullState=null;
+let fullState=null, LOOP=false;
 function stopFull(){
   if(!fullState) return;
   clearInterval(fullState.sched); cancelAnimationFrame(fullState.raf);
@@ -695,24 +700,32 @@ function playFull(){
   const btn=$('fullBtn'); btn.textContent='Stop'; btn.classList.add('on');
   const sp=(60/(+$('bpm').value))/8, c=ctx(), t0=c.currentTime+.2, dur=tl.len*sp;
   $('fTime').textContent='0:00 / '+clock(dur);
-  let i=0;
+  let i=0, cycle=0;
   const sched=setInterval(()=>{
     if(!fullState) return;
     const ahead=c.currentTime-t0+1.5;
-    while(i<tl.ev.length && tl.ev[i][0]*sp<ahead){
+    if(tl.ev.length) for(;;){
+      if(i>=tl.ev.length){
+        if(!LOOP) break;
+        cycle++; i=0;                                  // seamless wrap back to the top
+      }
+      const at=(tl.ev[i][0]+cycle*tl.len)*sp;
+      if(at>=ahead) break;
       const e=tl.ev[i++], ms=e.slice(3);
       const g=(e[2]===1?.17:.13)/Math.sqrt(ms.length);
-      ms.forEach(m=>ping(mfreq(m),t0+e[0]*sp,e[1]*sp,g));
+      ms.forEach(m=>ping(mfreq(m),t0+at,e[1]*sp,g));
     }
-    if(i>=tl.ev.length && c.currentTime-t0>dur+1.2) stopFull();
+    if(!LOOP && i>=tl.ev.length && c.currentTime-t0>dur+1.2) stopFull();
   },110);
   const frame=()=>{
     if(!fullState) return;
-    const el=Math.max(0,c.currentTime-t0), p=Math.min(1,el/dur);
+    const elAll=Math.max(0,c.currentTime-t0);
+    const el=LOOP?elAll%dur:Math.min(elAll,dur), p=Math.min(1,el/dur);
     const m=tl.barMap[Math.min(tl.barMap.length-1,Math.floor(el/sp/32))];
     $('fBar').textContent=m.bar+' of 43';
-    $('fSec').textContent=m.id+' · '+sec(m.id).name;
-    $('fTime').textContent=clock(Math.min(el,dur))+' / '+clock(dur);
+    $('fSec').textContent=m.id+' · '+sec(m.id).name
+      +(LOOP&&elAll>=dur?' · pass '+(Math.floor(elAll/dur)+1):'');
+    $('fTime').textContent=clock(el)+' / '+clock(dur);
     $('fFill').style.width=(p*100)+'%'; $('fHead').style.left=(p*100)+'%';
     fullState.raf=requestAnimationFrame(frame);
   };
@@ -725,6 +738,13 @@ document.querySelectorAll('.preset').forEach(p=>p.addEventListener('click',()=>{
   ORDER=p.dataset.order.split(','); stopFull(); renderAll();
 }));
 $('fullBtn').addEventListener('click',playFull);
+$('loopBtn').addEventListener('click',()=>{
+  LOOP=!LOOP;
+  const b=$('loopBtn');
+  b.textContent=LOOP?'Loop on':'Loop off';
+  b.classList.toggle('on',LOOP);
+  b.setAttribute('aria-pressed',String(LOOP));
+});
 renderAll();
 
 const host=document.getElementById('sections');

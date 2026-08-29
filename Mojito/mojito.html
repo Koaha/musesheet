@@ -1,0 +1,797 @@
+<title>Mojito</title>
+<style>
+:root{
+  --ground:#e9ebe6; --paper:#f4f5f2; --sunk:#dfe2dc;
+  --ink:#14161a; --ink-2:#4a5150; --ink-3:#78807d;
+  --rule:#cdd2cb; --rule-2:#bcc3ba;
+  --rh:#a92f28; --rh-soft:#a92f2818;
+  --lh:#2f5a4c; --lh-soft:#2f5a4c18;
+  --gold:#836316; --gold-soft:#83631614;
+  --key-w:#fbfbf9; --key-b:#23262a; --key-edge:#b9beb7;
+  --shadow:0 1px 2px rgba(20,22,26,.07), 0 6px 22px rgba(20,22,26,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0f1013; --paper:#181a1e; --sunk:#121417;
+  --ink:#e7e4dc; --ink-2:#a3a8a3; --ink-3:#767c78;
+  --rule:#2b2f33; --rule-2:#3a3f43;
+  --rh:#e2695c; --rh-soft:#e2695c1f;
+  --lh:#6fae95; --lh-soft:#6fae951f;
+  --gold:#cfa44e; --gold-soft:#cfa44e1a;
+  --key-w:#d8d6cf; --key-b:#1b1e21; --key-edge:#41464a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 24px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  --ground:#0f1013; --paper:#181a1e; --sunk:#121417;
+  --ink:#e7e4dc; --ink-2:#a3a8a3; --ink-3:#767c78;
+  --rule:#2b2f33; --rule-2:#3a3f43;
+  --rh:#e2695c; --rh-soft:#e2695c1f;
+  --lh:#6fae95; --lh-soft:#6fae951f;
+  --gold:#cfa44e; --gold-soft:#cfa44e1a;
+  --key-w:#d8d6cf; --key-b:#1b1e21; --key-edge:#41464a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.62;margin:0;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px 96px}
+h1,h2,h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  text-wrap:balance;margin:0;line-height:1.22;font-weight:700}
+p{margin:0}
+a{color:var(--rh)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  font-variant-numeric:tabular-nums}
+
+/* ── masthead ───────────────────────────── */
+header.mast{padding:64px 0 34px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;letter-spacing:.19em;
+  text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-size:clamp(40px,7.4vw,72px);font-weight:900;letter-spacing:.04em;margin:14px 0 6px}
+.sub-en{font-family:system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:clamp(15px,2.2vw,19px);
+  color:var(--ink-2);font-weight:500;letter-spacing:.01em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.fact{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12px;letter-spacing:.03em;
+  border:1px solid var(--rule-2);border-radius:2px;padding:5px 10px;color:var(--ink-2);
+  background:var(--paper)}
+.fact b{color:var(--ink);font-weight:600}
+
+/* ── transport ──────────────────────────── */
+.transport{position:sticky;top:0;z-index:40;background:var(--ground);
+  border-bottom:1px solid var(--rule);margin-bottom:0;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:11px 0}
+.transport label{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+input[type=range]{accent-color:var(--rh);width:150px;vertical-align:middle}
+#bpmOut{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-weight:600;color:var(--ink);
+  min-width:66px;display:inline-block;font-size:13px}
+.navlinks{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.navlinks a{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12px;text-decoration:none;
+  color:var(--ink-2);padding:4px 8px;border-radius:2px}
+.navlinks a:hover{background:var(--sunk);color:var(--ink)}
+.navlinks a:focus-visible{outline:2px solid var(--rh);outline-offset:1px}
+
+/* ── prose ──────────────────────────────── */
+.prose{max-width:68ch}
+.prose p+p{margin-top:14px}
+h2{font-size:clamp(25px,3.6vw,33px);letter-spacing:.02em}
+h3{font-size:19px;letter-spacing:.01em;font-weight:700}
+.lede{font-size:18px;color:var(--ink-2);margin-top:18px;max-width:64ch}
+
+/* ── the three laws ─────────────────────── */
+.laws{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin:32px 0 8px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.law{background:var(--paper);padding:22px 20px}
+.law .n{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;letter-spacing:.16em;
+  color:var(--gold);font-weight:600;text-transform:uppercase}
+.law h3{margin:9px 0 8px;font-size:17px}
+.law p{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+
+/* ── sections ───────────────────────────── */
+section.sec{padding-top:60px;scroll-margin-top:60px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:8px}
+.sec-letter{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12px;font-weight:600;
+  letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.sec-bars{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12px;color:var(--ink-3);
+  margin-left:auto;letter-spacing:.04em}
+.sec-note{font-size:15.5px;color:var(--ink-2);margin:16px 0 4px;max-width:66ch}
+
+/* ── drill card ─────────────────────────── */
+.drill{background:var(--paper);border:1px solid var(--rule);margin-top:22px;
+  box-shadow:var(--shadow);overflow:hidden}
+.drill-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--sunk)}
+.hand{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.13em;text-transform:uppercase;padding:3px 8px;border-radius:2px;
+  white-space:nowrap}
+.hand.rh{color:var(--rh);background:var(--rh-soft);border:1px solid var(--rh)}
+.hand.lh{color:var(--lh);background:var(--lh-soft);border:1px solid var(--lh)}
+.hand.both{color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold)}
+.drill-name{font-weight:600;font-size:15.5px}
+.drill-bars{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;color:var(--ink-3)}
+.play{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;
+  font-weight:600;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;
+  background:var(--ink);color:var(--ground);border:0;padding:7px 15px;border-radius:2px}
+.play:hover{opacity:.86}
+.play:focus-visible{outline:2px solid var(--rh);outline-offset:2px}
+.play.on{background:var(--rh);color:#fff}
+.drill-body{padding:18px}
+.tip{font-size:14.5px;color:var(--ink-2);line-height:1.55;padding:0 18px 18px;
+  max-width:70ch}
+.tip b{color:var(--ink);font-weight:600}
+.warn{border-left:3px solid var(--gold);background:var(--gold-soft);
+  padding:12px 14px;margin:0 18px 18px;font-size:14px;color:var(--ink-2);line-height:1.55}
+.warn b{color:var(--gold);font-weight:600;letter-spacing:.02em}
+
+/* ── beat grid ──────────────────────────── */
+.gridwrap{overflow-x:auto;padding-bottom:4px}
+.staffrow{display:flex;align-items:stretch;gap:0;min-width:640px;margin-bottom:3px}
+.rowlab{flex:0 0 30px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10px;font-weight:600;
+  letter-spacing:.1em;color:var(--ink-3);display:flex;align-items:center;
+  justify-content:flex-end;padding-right:9px}
+.grid{flex:1;display:grid;gap:2px}
+.cell{border-radius:2px;padding:4px 3px 4px;text-align:center;min-height:58px;
+  display:flex;flex-direction:column;justify-content:center;gap:2px;
+  border:1px solid transparent;transition:transform .09s ease}
+.cell.rh{background:var(--rh-soft);border-color:var(--rh)}
+.cell.lh{background:var(--lh-soft);border-color:var(--lh)}
+.cell.rest{background:transparent;border-color:var(--rule);border-style:dashed}
+.cell.lit{transform:translateY(-2px)}
+.cell.rh.lit{background:var(--rh);border-color:var(--rh)}
+.cell.lh.lit{background:var(--lh);border-color:var(--lh)}
+.cell.lit .nn,.cell.lit .ff{color:#fff}
+.ct{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:9px;font-weight:600;line-height:1;
+  color:var(--ink-3);letter-spacing:.05em;opacity:.8}
+.ct.beat{color:var(--ink-2);font-weight:700;opacity:1}
+.ct.one{color:var(--gold);font-weight:700;opacity:1;font-size:10px}
+.cell.lit .ct{color:rgba(255,255,255,.8)}
+.nn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;font-weight:600;
+  line-height:1.28;color:var(--ink);letter-spacing:-.01em}
+.ff{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10px;font-weight:600;
+  line-height:1.2;letter-spacing:.06em}
+.cell.rh .ff{color:var(--rh)}
+.cell.lh .ff{color:var(--lh)}
+.beats{display:flex;min-width:640px;margin-bottom:5px}
+.beats .rowlab{flex:0 0 30px}
+.beats .bgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.beats span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10px;color:var(--ink-3);
+  letter-spacing:.14em;border-left:1px solid var(--rule-2);padding-left:5px}
+.barsep{width:1px;background:var(--ink-3);margin:0 3px;flex:0 0 1px}
+
+/* ── keyboard ───────────────────────────── */
+.kbwrap{margin-top:16px;overflow-x:auto}
+.kb{position:relative;display:flex;min-width:280px;height:104px;user-select:none}
+.wk{position:relative;flex:1 0 30px;background:var(--key-w);border:1px solid var(--key-edge);
+  border-radius:0 0 3px 3px;margin-right:-1px}
+.wk .lbl{position:absolute;bottom:4px;left:0;right:0;text-align:center;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:9px;color:var(--ink-3)}
+.bk{position:absolute;top:0;width:22px;height:62px;background:var(--key-b);
+  border-radius:0 0 3px 3px;z-index:2;transform:translateX(-50%)}
+.wk.on{background:var(--rh);border-color:var(--rh)}
+.wk.on.lhk{background:var(--lh);border-color:var(--lh)}
+.bk.on{background:var(--rh)}
+.bk.on.lhk{background:var(--lh)}
+.fg{position:absolute;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-weight:600;
+  font-size:12px;color:#fff;left:50%;transform:translateX(-50%)}
+.wk .fg{bottom:19px}
+.bk .fg{bottom:6px;font-size:11px}
+.kbkey{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10.5px;color:var(--ink-3);
+  margin-top:9px;letter-spacing:.03em}
+
+/* ── ladder table ───────────────────────── */
+table{border-collapse:collapse;width:100%;margin-top:20px;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600;border-bottom:1px solid var(--ink-3)}
+td.mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:var(--sunk)}
+.tblwrap{overflow-x:auto}
+
+.sub{border-left:3px solid var(--lh);background:var(--lh-soft);
+  padding:12px 14px;margin:0 18px 18px;font-size:14px;color:var(--ink-2);line-height:1.55}
+.sub b{color:var(--lh);font-weight:600}
+.changed{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:22px}
+.chg{background:var(--paper);padding:15px 18px;display:grid;
+  grid-template-columns:78px 1fr;gap:16px;align-items:baseline}
+.chg .b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;font-weight:600;
+  color:var(--gold);letter-spacing:.06em}
+.chg .d{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+.chg .d b{color:var(--ink);font-weight:600}
+@media(max-width:560px){.chg{grid-template-columns:1fr;gap:5px}}
+.player{background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow);
+  margin-top:24px;padding:26px 24px;display:grid;gap:20px}
+.ptop{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.pbtn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:13px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;cursor:pointer;background:var(--ink);color:var(--ground);
+  border:0;padding:15px 30px;border-radius:2px;flex:0 0 auto}
+.pbtn:hover{opacity:.87}
+.pbtn:focus-visible{outline:2px solid var(--rh);outline-offset:2px}
+.pbtn.on{background:var(--rh);color:#fff}
+.pbtn.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--rule-2);
+  padding:14px 22px}
+.pbtn.ghost:hover{background:var(--sunk);color:var(--ink)}
+.pbtn.ghost.on{background:var(--lh);color:#fff;border-color:var(--lh)}
+.pread{display:flex;gap:26px;flex-wrap:wrap;align-items:baseline}
+.pstat{display:flex;flex-direction:column;gap:2px}
+.pstat .k{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.pstat .v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:20px;font-weight:600;
+  color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.pstat .v.sm{font-size:15px;font-weight:500;color:var(--ink-2)}
+.ptrack{position:relative;height:34px;background:var(--sunk);border:1px solid var(--rule);
+  border-radius:2px;overflow:hidden}
+.pfill{position:absolute;inset:0 auto 0 0;width:0;background:var(--rh);opacity:.22}
+.pmark{position:absolute;top:0;bottom:0;width:1px;background:var(--rule-2)}
+.pmark.big{background:var(--ink-3)}
+.pmark span{position:absolute;top:3px;left:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  font-size:9px;color:var(--ink-3);letter-spacing:.06em;white-space:nowrap}
+.phead{position:absolute;top:0;bottom:0;width:2px;background:var(--rh);left:0}
+.pnote{font-size:14.5px;color:var(--ink-2);line-height:1.55;max-width:70ch}
+.pnote b{color:var(--ink);font-weight:600}
+.order{display:flex;gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin-top:24px;flex-wrap:wrap}
+.chip{background:var(--paper);padding:14px 15px;flex:1 1 152px;display:grid;gap:4px;min-width:0}
+.chip.newmat{background:var(--gold-soft)}
+.chip-h{display:flex;align-items:center;gap:6px}
+.chip-l{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:23px;font-weight:600;color:var(--rh);line-height:1}
+.chip.newmat .chip-l{color:var(--gold)}
+.mv{margin-left:auto;background:transparent;border:1px solid var(--rule-2);color:var(--ink-2);
+  font-size:12px;line-height:1;cursor:pointer;border-radius:2px;padding:4px 7px}
+.mv+.mv{margin-left:0}
+.mv:hover:not(:disabled){background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.mv:disabled{opacity:.3;cursor:default}
+.mv:focus-visible{outline:2px solid var(--rh);outline-offset:1px}
+.chip-n{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.chip-b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;color:var(--ink-3);letter-spacing:.03em}
+.chip-w{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.presetrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.preset{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;cursor:pointer;background:transparent;color:var(--ink-2);
+  border:1px solid var(--rule-2);padding:7px 13px;border-radius:2px}
+.preset:hover{background:var(--sunk);color:var(--ink)}
+.preset.active{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.preset:focus-visible{outline:2px solid var(--rh);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--rule-2);border-radius:2px;overflow:hidden;flex:0 0 auto}
+.segb{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;cursor:pointer;background:transparent;color:var(--ink-2);
+  border:0;padding:11px 15px;white-space:nowrap}
+.segb+.segb{border-left:1px solid var(--rule-2)}
+.segb:hover{background:var(--sunk);color:var(--ink)}
+.segb.active{background:var(--lh);color:#fff}
+.segb:focus-visible{outline:2px solid var(--rh);outline-offset:-3px}
+.seams{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:24px}
+.seam{background:var(--paper);padding:14px 17px;display:grid;
+  grid-template-columns:62px 200px 1fr;gap:16px;align-items:baseline}
+.seam-j{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:14px;font-weight:600;color:var(--ink)}
+.seam-h{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;color:var(--ink-3);letter-spacing:.02em}
+.seam-h b{color:var(--lh);font-weight:600}
+.seam-t{font-size:14px;color:var(--ink-2);line-height:1.5}
+.seam-t b{color:var(--ink);font-weight:600}
+@media(max-width:660px){.seam{grid-template-columns:1fr;gap:4px}}
+footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--rule);
+  font-size:13.5px;color:var(--ink-3);max-width:68ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="eyebrow">Jay Chou &middot; piano &middot; 89 bars</div>
+  <h1>Mojito</h1>
+  <div class="sub-en">Key by key, both hands, in the original key of A minor</div>
+  <div class="facts">
+    <span class="fact"><b>4/4</b> throughout</span>
+    <span class="fact"><b>&#9833;=115</b></span>
+    <span class="fact">A minor &middot; <b>2 black keys</b></span>
+    <span class="fact"><b>89</b> bars &middot; 69 unique</span>
+    <span class="fact"><b>40</b> drills &middot; every bar</span>
+    <span class="fact">Works <b>offline</b></span>
+  </div>
+</header>
+
+<div class="transport">
+  <label for="bpm">Tempo</label>
+  <input id="bpm" type="range" min="45" max="125" value="75" step="2">
+  <span id="bpmOut" class="mono">&#9833;=75</span>
+  <nav class="navlinks">
+    <a href="#whole">Play</a><a href="#a">A &middot; Intro</a><a href="#b">B &middot; Verse</a>
+    <a href="#c">C &middot; Verse 2</a><a href="#d">D &middot; Chorus</a><a href="#e">E &middot; Turn</a>
+    <a href="#f">F &middot; Verse</a><a href="#g">G &middot; Chorus</a><a href="#h">H &middot; Break</a>
+    <a href="#i">I &middot; End</a><a href="#changed">Notes</a><a href="#plan">Plan</a>
+  </nav>
+</div>
+
+<div class="prose">
+  <p class="lede">This one is <b>not</b> transposed. Unlike the other two pages in this library, Mojito is already in A minor and needs only two black keys, so it is written here exactly as scored. Every drill shows both hands on one grid, with the count on every attack.</p>
+  <p style="margin-top:14px;font-size:15px;color:var(--ink-2);max-width:64ch">Read the counts down the column: <b class="mono" style="color:var(--gold)">1</b> is the downbeat of a bar, <b class="mono">2 3 4</b> are the other beats, and <span class="mono">e &amp; a</span> are the sixteenths in between. Any two cells sharing a column are struck at the same instant.</p>
+</div>
+
+<div class="laws">
+  <div class="law">
+    <div class="n">Law one</div>
+    <h3>Two black keys, and one of them matters</h3>
+    <p>Of 1,121 notes, only 52 are black. Thirty-one are <b class="mono">G&#9839;</b> and fourteen are <b class="mono">C&#9839;</b>. The G&#9839; is the leading tone in every E chord &mdash; it is what makes the progression pull home. Learn those two keys and the piece is otherwise white.</p>
+  </div>
+  <div class="law">
+    <div class="n">Law two</div>
+    <h3>Four chords, over and over</h3>
+    <p>The bass walks the same short cycle for most of the song: <b class="mono">A &middot; D &middot; C &middot; E</b>, sometimes ending on B instead of E. Once your ear catches the cycle you can predict where nearly every bar is going, and the left hand stops being something you read.</p>
+  </div>
+  <div class="law">
+    <div class="n">Law three</div>
+    <h3>Only 69 bars are new</h3>
+    <p>Twenty of the 89 bars are note-for-note repeats of a bar you have already played, and the second chorus is nine-twelfths identical to the first. Learn the chorus properly and a quarter of the song comes free.</p>
+  </div>
+</div>
+
+<section class="sec" id="whole">
+  <div class="sec-head">
+    <span class="sec-letter">Start here</span>
+    <h2>Running order</h2>
+    <span class="sec-bars">all 43 bars, your sequence</span>
+  </div>
+  <p class="sec-note">Hear the whole thing before you learn any of it. The drills further down teach the sections in printed order; what you <em>play</em> is a separate decision. Move the blocks below and the whole piece plays back in that sequence — every bar kept, nothing dropped, just resequenced. Sections A–D are the Journey to the West theme; E and F are where the arrangement leaves it.</p>
+  <div class="order" id="orderRow"></div>
+  <div class="presetrow">
+    <button class="preset" data-order="A,B,C,D,E,F">As written</button>
+    <button class="preset" data-order="A,C,B,D,E,F">Yours · A C B D</button>
+  </div>
+  <h3 style="margin-top:36px">What happens at each join</h3>
+  <div class="seams" id="seams"></div>
+  <div class="player">
+    <div class="ptop">
+      <button class="pbtn" id="fullBtn">Play this order</button>
+      <button class="pbtn ghost" id="loopBtn" aria-pressed="false">Loop off</button>
+      <div class="pread">
+        <div class="pstat"><span class="k">Bar</span><span class="v" id="fBar">—</span></div>
+        <div class="pstat"><span class="k">Section</span><span class="v sm" id="fSec">ready</span></div>
+        <div class="pstat"><span class="k">Time</span><span class="v sm" id="fTime">0:00 / 0:00</span></div>
+      </div>
+    </div>
+    <div class="ptrack" id="fTrack"><div class="pfill" id="fFill"></div><div class="phead" id="fHead"></div></div>
+    <p class="pnote">Playback follows the tempo at the top of the page. Switch between <b>as printed</b> and <b>with rolls</b> to hear the difference the spread chords make: bar 8 becomes a single roll instead of seven hits, the four held bass chords in bars 17–20 spread bottom to top, and the last chord of the piece opens out slowly. Everything else is identical, so the comparison is clean. Both settings play the voices no pair of hands can reach in bars 5–7 and 39–40 — a synthesiser has no hands.</p>
+  </div>
+</section>
+
+<div id="sections"></div>
+
+<section class="sec" id="changed">
+  <div class="sec-head">
+    <span class="sec-letter">Honesty</span>
+    <h2>What this page does and does not do</h2>
+    <span class="sec-bars">read before you start</span>
+  </div>
+  <p class="sec-note">Built from the MuseScore file in your repository. The notes and rhythms are exactly as scored &mdash; nothing transposed, nothing simplified. Three things are worth knowing.</p>
+  <div class="changed">
+    <div class="chg"><div class="b">Original key</div><div class="d">The other two pages in this library flatten every black key. <b>This one does not.</b> Doing it would mean turning G&#9839; into G, which changes every E major chord into E minor and removes the pull the whole progression is built on. In a song like this that is not a simplification, it is a different song. The two black keys are worth learning.</div></div>
+    <div class="chg"><div class="b">Bar 44</div><div class="d">The one awkward bar: a chromatic fill using <b>all five black keys</b> &mdash; A&#9839;, C&#9839;, D&#9839;, F&#9839; and G&#9839; &mdash; with sixteen left-hand attacks. It is the only bar in the piece like this. Give it its own practice slot and do not let it hold up the rest.</div></div>
+    <div class="chg"><div class="b">The fingerings</div><div class="d">Derived from each passage&rsquo;s hand position rather than checked bar by bar. Where a hand stays inside five notes they are reliable. Where the hand shifts, the drill says so and the numbers are a starting point &mdash; trust your own hand over them.</div></div>
+  </div>
+</section>
+
+<section class="sec" id="plan">
+  <div class="sec-head">
+    <span class="sec-letter">Practice</span>
+    <h2>Where to start</h2>
+    <span class="sec-bars">89 bars, 69 of them new</span>
+  </div>
+  <p class="sec-note">Do not start at bar 1. Learn the chorus first, because most of it comes back later untouched, then fill in around it. The fill at bar 44 is the only thing here that needs real technical work.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Order</th><th>Section</th><th>Bars</th><th>Why here</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td>D &middot; Chorus</td><td class="mono">25&ndash;36</td><td>Comes back at 61&ndash;72 nine-twelfths unchanged. Best value in the piece.</td></tr>
+      <tr><td class="mono">2</td><td>A &middot; Intro</td><td class="mono">1&ndash;8</td><td>Sets the groove. Short, and it has to be even.</td></tr>
+      <tr><td class="mono">3</td><td>B and C &middot; Verse</td><td class="mono">9&ndash;24</td><td>The tune. Section F then repeats most of it.</td></tr>
+      <tr><td class="mono">4</td><td>Bar 44 alone</td><td class="mono">44</td><td>The chromatic fill. Slowly, on its own, hands separately.</td></tr>
+      <tr><td class="mono">5</td><td>H &middot; Break and last chorus</td><td class="mono">73&ndash;84</td><td>The only other genuinely new writing.</td></tr>
+      <tr><td class="mono">6</td><td>E, F, G, I</td><td class="mono">37&ndash;43, 45&ndash;72, 85&ndash;89</td><td>Mostly repeats and links. Read them, drill only what surprises you.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin-top:38px">Feel</h3>
+  <p class="sec-note">This is a Latin groove, not a straight-eighths pop song. The left hand is the rhythm section: keep it light and absolutely in time, and quieter than you think it should be. If the bass gets heavy the whole thing turns into a march.</p>
+  <h3 style="margin-top:30px">Pedal</h3>
+  <p class="sec-note">Sparingly. Change on every bass note, which is roughly once a bar through the verses, and lift almost completely in the busier bars. Too much pedal is what makes this song sound muddy; the groove needs air between the notes.</p>
+</section>
+
+<footer>
+  Built from <code>Mojito/sheets/Mojito_.mscz</code> in this repository &mdash; 89 bars, one piano part on two staves, 4/4, quarter note = 115, in A minor.
+  Bar numbers, pitches and rhythms come straight from that file. The section boundaries, fingerings, practice order and the advice above are mine, and any of them is fair to change.
+  This page is fully self-contained: no fonts, scripts or audio load from the network, so it works with the wifi off.
+</footer>
+
+</div>
+
+<script>
+/* ══ note utilities ══════════════════════════════════════ */
+const STEP={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function midi(n){
+  const m=n.match(/^([A-G])(b{1,2}|#{1,2}|)(-?\d)$/); if(!m) return 60;
+  let v=STEP[m[1]]+(m[3]*1+1)*12;
+  for(const c of m[2]) v+= c==='b'?-1:1;
+  return v;
+}
+const freq=n=>440*Math.pow(2,(midi(n)-69)/12);
+const pretty=n=>n.replace(/bb/,'𝄫').replace(/b/,'♭').replace(/#/,'♯');
+
+/* ══ audio ═══════════════════════════════════════════════ */
+let ac=null;
+function ctx(){ if(!ac){ ac=new (window.AudioContext||window.webkitAudioContext)();
+  ac.master=ac.createGain(); ac.master.gain.value=.55; ac.master.connect(ac.destination); } return ac; }
+function ping(f,t,dur,gain){
+  const c=ctx();
+  const o=c.createOscillator(), o2=c.createOscillator(), g=c.createGain();
+  o.type='triangle'; o.frequency.value=f;
+  o2.type='sine'; o2.frequency.value=f*2; 
+  const g2=c.createGain(); g2.gain.value=.18; o2.connect(g2); g2.connect(g);
+  o.connect(g); g.connect(c.master);
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(gain,t+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(dur,.14)+.5);
+  o.start(t); o2.start(t); o.stop(t+dur+.6); o2.stop(t+dur+.6);
+}
+
+/* ══ data ════════════════════════════════════════════════
+   step = {k:[notes], f:[fingers], d:duration in 16ths}  ·  k:null = rest
+   ═══════════════════════════════════════════════════════ */
+const SECTIONS=[{"id":"a","letter":"Section A","title":"Intro","bars":"bars 1–8","note":"Eight bars that set the groove up before anything else happens. The left hand walks a bass line under a repeating right-hand figure. Get this even and the rest of the song rides on it.","drills":[{"name":"Bars 1–4","bars":"bars 1–4","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>E4 F4 A4 B4 C5 D5 E5 F5 G5 A5</b>; left hand covers <b>D2 E2 G2 A2 D3 E3 G#3 A3 B3</b>. Black keys here: <b>G#3</b>.","rh":[{"k":null,"d":10},{"k":["E4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["C5"],"d":2,"f":[3]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["E5"],"d":2,"f":[4]},{"k":["E5"],"d":2,"f":[4]},{"k":["D5"],"d":4,"f":[3]},{"k":["C5"],"d":2,"f":[3]},{"k":["B4"],"d":2,"f":[2]},{"k":["C5"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[3]},{"k":["E4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["E4"],"d":4,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["C5"],"d":2,"f":[3]},{"k":["E5"],"d":2,"f":[4]},{"k":["C5","A5"],"d":2,"f":[1,5]},{"k":["A5"],"d":2,"f":[5]},{"k":["A5"],"d":2,"f":[5]},{"k":["A5"],"d":4,"f":[5]},{"k":["G5"],"d":2,"f":[5]},{"k":["F5"],"d":2,"f":[4]},{"k":["E5"],"d":2,"f":[4]}],"lh":[{"k":null,"d":16},{"k":["D3"],"d":6,"f":[3]},{"k":["D3"],"d":2,"f":[3]},{"k":["E3"],"d":4,"f":[2]},{"k":["E2"],"d":4,"f":[4]},{"k":["A2"],"d":2,"f":[4]},{"k":["G#3"],"d":2,"f":[2]},{"k":["A3"],"d":2,"f":[2]},{"k":["B3"],"d":2,"f":[1]},{"k":["A2"],"d":4,"f":[4]},{"k":["E2"],"d":4,"f":[4]},{"k":["D2"],"d":6,"f":[5]},{"k":["D2"],"d":2,"f":[5]},{"k":["G2"],"d":4,"f":[4]},{"k":["G2"],"d":4,"f":[4]}]},{"name":"Bars 5–6","bars":"bars 5–6","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>D4 E4 F4 G4 G#4 D5 E5 F5</b>; left hand covers <b>C2 E2 B2 C3 E3 A3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":null,"d":2},{"k":["E4"],"d":2,"f":[2]},{"k":["G4"],"d":2,"f":[3]},{"k":["D4"],"d":4,"f":[1]},{"k":["E5"],"d":2,"f":[4]},{"k":["E5"],"d":2,"f":[4]},{"k":["E5"],"d":2,"f":[4]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":4,"f":[4]},{"k":["F5"],"d":4,"f":[5]},{"k":["G#4","E5"],"d":2,"f":[1,5]},{"k":["G#4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[4]}],"lh":[{"k":["C2"],"d":6,"f":[5]},{"k":["C2"],"d":2,"f":[5]},{"k":["C2"],"d":4,"f":[5]},{"k":["C3"],"d":2,"f":[3]},{"k":["C2"],"d":2,"f":[5]},{"k":["B2"],"d":4,"f":[3]},{"k":["A3"],"d":2,"f":[1]},{"k":["B2"],"d":2,"f":[3]},{"k":["E3"],"d":4,"f":[2]},{"k":["E2"],"d":4,"f":[4]}]},{"name":"Bars 7–8","bars":"bars 7–8","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>E4 G4 A4 B4 C5 D5 E5</b>; left hand covers <b>C2 D2 D#2 F2 G2 A2</b>. Black keys here: <b>D#2</b>.","rh":[{"k":["E4","D5"],"d":2,"f":[1,5]},{"k":["C5"],"d":4,"f":[4]},{"k":["G4","E5"],"d":2,"f":[1,5]},{"k":["G4","E5"],"d":2,"f":[1,5]},{"k":["A4"],"d":2,"f":[2]},{"k":["B4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]},{"k":["A4","C5"],"d":2,"f":[1,5]},{"k":["B4"],"d":2,"f":[3]},{"k":["D5"],"d":2,"f":[4]},{"k":["C5"],"d":2,"f":[4]},{"k":["C5"],"d":2,"f":[4]},{"k":["B4"],"d":2,"f":[3]},{"k":["A4"],"d":2,"f":[2]},{"k":["B4"],"d":2,"f":[3]}],"lh":[{"k":["A2"],"d":6,"f":[1]},{"k":["G2"],"d":2,"f":[2]},{"k":["G2"],"d":4,"f":[2]},{"k":["G2"],"d":4,"f":[2]},{"k":["F2"],"d":6,"f":[3]},{"k":["C2"],"d":2,"f":[5]},{"k":["C2"],"d":4,"f":[5]},{"k":["C2"],"d":2,"f":[5]},{"k":["D2"],"d":1,"f":[4]},{"k":["D#2"],"d":1,"f":[3]}]}]},{"id":"b","letter":"Section B","title":"Verse","bars":"bars 9–16","note":"The tune arrives over a four-chord cycle that repeats for most of the song. Once you can hear the cycle you can predict almost every bar ahead of you.","drills":[{"name":"Bars 9–10","bars":"bars 9–10","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>E4 F4 A4 B4 C5 D5 E5 G#5 A5 E6</b>; left hand covers <b>D2 E2 D3 E3</b>. Black keys here: <b>G#5</b>.","rh":[{"k":null,"d":2},{"k":["E5","A5","E6"],"d":2,"f":[1,3,5]},{"k":["E5","A5","E6"],"d":2,"f":[1,3,5]},{"k":["E5","A5","E6"],"d":2,"f":[1,3,5]},{"k":["E5","G#5","E6"],"d":2,"f":[1,3,5]},{"k":["E4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["C5"],"d":2,"f":[3]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[3]},{"k":["D5"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[3]},{"k":["B4"],"d":2,"f":[2]},{"k":["A4"],"d":2,"f":[2]},{"k":["B4"],"d":2,"f":[2]}],"lh":[{"k":null,"d":2},{"k":["E2"],"d":2,"f":[4]},{"k":["E2"],"d":2,"f":[4]},{"k":["E2"],"d":2,"f":[4]},{"k":["E2"],"d":8,"f":[4]},{"k":["D2"],"d":6,"f":[5]},{"k":["D3"],"d":2,"f":[3]},{"k":["E2"],"d":4,"f":[4]},{"k":["E3"],"d":2,"f":[2]},{"k":["E2"],"d":2,"f":[4]}]},{"name":"Bars 11–12","bars":"bars 11–12","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>E4 F4 A4 B4 C5 D5 E5</b>; left hand covers <b>D2 E2 A2 D3 E3 A3</b>. Every note in this passage is a white key.","rh":[{"k":["E4","C5"],"d":2,"f":[1,5]},{"k":["A4"],"d":8,"f":[2]},{"k":["E4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["C5"],"d":2,"f":[4]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[4]},{"k":["C5"],"d":2,"f":[4]},{"k":["D5"],"d":2,"f":[4]},{"k":["C5"],"d":2,"f":[4]},{"k":["B4"],"d":2,"f":[3]},{"k":["A4"],"d":2,"f":[2]},{"k":["B4"],"d":2,"f":[3]}],"lh":[{"k":["A2"],"d":6,"f":[3]},{"k":["A3"],"d":2,"f":[1]},{"k":["A3"],"d":2,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A3"],"d":2,"f":[1]},{"k":["A2"],"d":2,"f":[3]},{"k":["D2"],"d":6,"f":[5]},{"k":["D3"],"d":2,"f":[3]},{"k":["E2"],"d":4,"f":[4]},{"k":["E3"],"d":2,"f":[2]},{"k":["E2"],"d":2,"f":[4]}]},{"name":"Bars 13–14","bars":"bars 13–14","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>G4 A4 B4 C#5 C5 D5 E5 F5 G5</b>; left hand covers <b>D2 G2 A2 D3 E3 G3 A3</b>. Black keys here: <b>C#5</b>.","rh":[{"k":["A4","C5"],"d":10,"f":[1,5]},{"k":["A4"],"d":2,"f":[2]},{"k":["C#5"],"d":2,"f":[3]},{"k":["E5"],"d":2,"f":[4]},{"k":["A4","G5"],"d":2,"f":[1,5]},{"k":["F5"],"d":8,"f":[4]},{"k":["G4"],"d":2,"f":[1]},{"k":["B4"],"d":2,"f":[2]},{"k":["D5"],"d":2,"f":[4]}],"lh":[{"k":["A2"],"d":6,"f":[4]},{"k":["A3"],"d":2,"f":[1]},{"k":["A3"],"d":2,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A3"],"d":2,"f":[1]},{"k":["A2"],"d":2,"f":[4]},{"k":["D2"],"d":6,"f":[5]},{"k":["D3"],"d":2,"f":[3]},{"k":["G2"],"d":4,"f":[4]},{"k":["G3"],"d":2,"f":[2]},{"k":["G2"],"d":2,"f":[4]}]},{"name":"Bars 15–16","bars":"bars 15–16","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>F4 G4 A4 B4 C5 D5 E5 F5</b>; left hand covers <b>C2 F2 B2 C3 F3 A3</b>. Every note in this passage is a white key.","rh":[{"k":["G4","F5"],"d":2,"f":[1,5]},{"k":["E5"],"d":8,"f":[4]},{"k":["F4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["C5"],"d":2,"f":[3]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[4]},{"k":["D5"],"d":2,"f":[4]},{"k":["E5"],"d":2,"f":[4]},{"k":["D5"],"d":2,"f":[4]},{"k":["C5"],"d":2,"f":[3]},{"k":["B4"],"d":2,"f":[3]},{"k":["A4"],"d":2,"f":[2]}],"lh":[{"k":["C2"],"d":6,"f":[5]},{"k":["C3"],"d":2,"f":[3]},{"k":["F2"],"d":4,"f":[4]},{"k":["F3"],"d":2,"f":[2]},{"k":["F2"],"d":2,"f":[4]},{"k":["B2"],"d":6,"f":[3]},{"k":["A3"],"d":2,"f":[1]},{"k":["A3"],"d":4,"f":[1]},{"k":["F3"],"d":2,"f":[2]},{"k":["B2"],"d":2,"f":[3]}]}]},{"id":"c","letter":"Section C","title":"Verse, second half","bars":"bars 17–24","note":"Same cycle, busier right hand. Bar 17 is the densest bar in this half of the song, so give it its own practice slot rather than trying to carry it in a run.","drills":[{"name":"Bars 17–18","bars":"bars 17–18","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>E4 F4 A4 B4 C5 D5 E5 F5 G#5 A5 E6 F6</b>; left hand covers <b>D2 E2 D3 E3</b>. Black keys here: <b>G#5</b>.","rh":[{"k":["B4"],"d":2,"f":[2]},{"k":["E5","G#5","E6"],"d":2,"f":[1,3,5]},{"k":["E5","G#5","E6"],"d":2,"f":[1,3,5]},{"k":["F5","A5","F6"],"d":2,"f":[1,3,5]},{"k":["E5","G#5","E6"],"d":2,"f":[1,3,5]},{"k":["E4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["C5"],"d":2,"f":[2]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[2]},{"k":["D5"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[2]},{"k":["B4"],"d":2,"f":[2]},{"k":["A4"],"d":2,"f":[2]},{"k":["B4"],"d":2,"f":[2]}],"lh":[{"k":["E2"],"d":2,"f":[4]},{"k":["E2","E3"],"d":2,"f":[4,2]},{"k":["E2","E3"],"d":2,"f":[4,2]},{"k":["E2","E3"],"d":2,"f":[4,2]},{"k":["E2","E3"],"d":4,"f":[4,2]},{"k":["E3"],"d":2,"f":[2]},{"k":["E2"],"d":2,"f":[4]},{"k":["D2"],"d":6,"f":[5]},{"k":["D3"],"d":2,"f":[3]},{"k":["E2"],"d":4,"f":[4]},{"k":["E3"],"d":2,"f":[2]},{"k":["E2"],"d":2,"f":[4]}]},{"name":"Bars 19–20","bars":"bars 19–20","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>E4 F4 G#4 A4 B4 C5 D5 E5</b>; left hand covers <b>D2 E2 A2 D3 E3 A3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":["C5"],"d":2,"f":[4]},{"k":["A4"],"d":8,"f":[3]},{"k":["E4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[4]},{"k":["C5"],"d":2,"f":[4]},{"k":["D5"],"d":2,"f":[4]},{"k":["G#4","C5"],"d":2,"f":[1,5]},{"k":["B4"],"d":2,"f":[3]},{"k":["A4"],"d":2,"f":[3]},{"k":["B4"],"d":2,"f":[3]}],"lh":[{"k":["A2"],"d":6,"f":[3]},{"k":["A3"],"d":4,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A3"],"d":2,"f":[1]},{"k":["A2"],"d":2,"f":[3]},{"k":["D2"],"d":6,"f":[5]},{"k":["D3"],"d":2,"f":[3]},{"k":["E2"],"d":4,"f":[4]},{"k":["E3"],"d":2,"f":[2]},{"k":["E2"],"d":2,"f":[4]}]},{"name":"Bars 21–22","bars":"bars 21–22","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>G4 A4 B4 C#5 C5 D5 E5 F5 G5</b>; left hand covers <b>D2 G2 A2 D3 E3 G3 A3</b>. Black keys here: <b>C#5</b>.","rh":[{"k":["A4","C5"],"d":10,"f":[1,5]},{"k":["A4"],"d":2,"f":[2]},{"k":["C#5"],"d":2,"f":[3]},{"k":["E5"],"d":2,"f":[4]},{"k":["A4","G5"],"d":2,"f":[1,5]},{"k":["F5"],"d":8,"f":[4]},{"k":["G4"],"d":2,"f":[1]},{"k":["B4"],"d":2,"f":[2]},{"k":["D5"],"d":2,"f":[4]}],"lh":[{"k":["A2"],"d":6,"f":[4]},{"k":["A3"],"d":4,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A3"],"d":2,"f":[1]},{"k":["A2"],"d":2,"f":[4]},{"k":["D2"],"d":8,"f":[5]},{"k":["G3"],"d":4,"f":[2]},{"k":["D3"],"d":2,"f":[3]},{"k":["G2"],"d":2,"f":[4]}]},{"name":"Bars 23–24","bars":"bars 23–24","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>F4 G4 G#4 A4 B4 C5 D5 E5 F5</b>; left hand covers <b>C2 E2 F2 B2 C3 E3 F3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":["G4","F5"],"d":2,"f":[1,5]},{"k":["E5"],"d":8,"f":[4]},{"k":["F4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["C5"],"d":2,"f":[4]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[4]},{"k":["D5"],"d":2,"f":[4]},{"k":["E5"],"d":2,"f":[4]},{"k":["G#4","D5"],"d":2,"f":[1,5]},{"k":["C5"],"d":2,"f":[4]},{"k":["B4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]}],"lh":[{"k":["C2"],"d":6,"f":[5]},{"k":["C3"],"d":2,"f":[2]},{"k":["F2"],"d":4,"f":[4]},{"k":["F3"],"d":2,"f":[1]},{"k":["F2"],"d":2,"f":[4]},{"k":["B2"],"d":6,"f":[3]},{"k":["B2"],"d":2,"f":[3]},{"k":["E3"],"d":4,"f":[2]},{"k":["E2"],"d":4,"f":[4]}]}]},{"id":"d","letter":"Section D","title":"Chorus","bars":"bars 25–36","note":"Twelve bars, and the part worth getting right first because it comes back almost unchanged later. Learn it once, get it twice.","drills":[{"name":"Bars 25–26","bars":"bars 25–26","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>G#4 A4 B4 C5 D5</b>; left hand covers <b>E2 F2 G2 A2 B2 E3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":["A4"],"d":10,"f":[2]},{"k":["C5"],"d":2,"f":[4]},{"k":["C5"],"d":2,"f":[4]},{"k":["C5"],"d":2,"f":[4]},{"k":["G#4","B4"],"d":2,"f":[1,3]},{"k":["B4"],"d":4,"f":[3]},{"k":["B4"],"d":2,"f":[3]},{"k":["D5"],"d":2,"f":[5]},{"k":["D5"],"d":2,"f":[5]},{"k":["C5"],"d":2,"f":[4]},{"k":["B4"],"d":2,"f":[3]}],"lh":[{"k":["A2"],"d":6,"f":[3]},{"k":["A2"],"d":2,"f":[3]},{"k":["A2"],"d":2,"f":[3]},{"k":["G2"],"d":2,"f":[3]},{"k":["F2"],"d":4,"f":[4]},{"k":["E2"],"d":6,"f":[5]},{"k":["B2"],"d":2,"f":[2]},{"k":["E3"],"d":4,"f":[1]},{"k":["B2"],"d":2,"f":[2]},{"k":["E2"],"d":2,"f":[5]}]},{"name":"Bars 27–30","bars":"bars 27–30","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>G#4 A4 B4 C#5 C5 D5 E5 F5 G5 A5</b>; left hand covers <b>D2 E2 G2 A2 B2 D3 E3 G3 A3</b>. Black keys here: <b>C#5 G#4</b>.","rh":[{"k":["C5"],"d":2,"f":[2]},{"k":["A4"],"d":8,"f":[1]},{"k":["C5"],"d":2,"f":[2]},{"k":["C5"],"d":2,"f":[2]},{"k":["C5"],"d":2,"f":[2]},{"k":["G#4","B4"],"d":2,"f":[1,5]},{"k":["B4"],"d":4,"f":[2]},{"k":["B4"],"d":2,"f":[2]},{"k":["D5"],"d":2,"f":[3]},{"k":["D5"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[2]},{"k":["F5"],"d":2,"f":[4]},{"k":["C5","E5"],"d":10,"f":[1,5]},{"k":["A4"],"d":2,"f":[1]},{"k":["C#5"],"d":2,"f":[3]},{"k":["E5"],"d":2,"f":[4]},{"k":["A4","G5"],"d":2,"f":[1,5]},{"k":["F5"],"d":8,"f":[4]},{"k":["A5"],"d":2,"f":[5]},{"k":["G5"],"d":2,"f":[5]},{"k":["F5"],"d":2,"f":[4]}],"lh":[{"k":["A2"],"d":6,"f":[4]},{"k":["E3"],"d":2,"f":[2]},{"k":["A3"],"d":4,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A2"],"d":2,"f":[4]},{"k":["E2"],"d":6,"f":[4]},{"k":["B2"],"d":2,"f":[3]},{"k":["E3"],"d":4,"f":[2]},{"k":["B2"],"d":2,"f":[3]},{"k":["E2"],"d":2,"f":[4]},{"k":["A2"],"d":6,"f":[4]},{"k":["E3"],"d":2,"f":[2]},{"k":["A3"],"d":4,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A2"],"d":2,"f":[4]},{"k":["D2"],"d":6,"f":[5]},{"k":["D3"],"d":2,"f":[2]},{"k":["G2"],"d":4,"f":[4]},{"k":["G3"],"d":2,"f":[2]},{"k":["G2"],"d":2,"f":[4]}]},{"name":"Bars 31–32","bars":"bars 31–32","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>F4 G4 G#4 A4 B4 C5 D5 E5 F5</b>; left hand covers <b>C2 E2 F2 B2 C3 E3 F3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":["G4","F5"],"d":2,"f":[1,5]},{"k":["E5"],"d":8,"f":[4]},{"k":["F4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["E5"],"d":2,"f":[4]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[4]},{"k":["F5"],"d":2,"f":[5]},{"k":["E5"],"d":2,"f":[4]},{"k":["G#4","D5"],"d":2,"f":[1,5]},{"k":["C5"],"d":2,"f":[4]},{"k":["B4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]}],"lh":[{"k":["C2"],"d":6,"f":[5]},{"k":["C3"],"d":2,"f":[2]},{"k":["F2"],"d":4,"f":[4]},{"k":["F3"],"d":2,"f":[1]},{"k":["F2"],"d":2,"f":[4]},{"k":["B2"],"d":6,"f":[3]},{"k":["B2"],"d":2,"f":[3]},{"k":["E3"],"d":4,"f":[2]},{"k":["E2"],"d":4,"f":[4]}]},{"name":"Bars 33–36","bars":"bars 33–36","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>F4 G4 G#4 A4 B4 C#5 C5 D5 E5 F5 G5 A5</b>; left hand covers <b>C2 D2 F2 G2 A2 B2 C3 D3 E3 F3 G3 A3</b>. Black keys here: <b>C#5 G#4</b>.","rh":[{"k":["A4"],"d":10,"f":[2]},{"k":["A4"],"d":2,"f":[2]},{"k":["C#5"],"d":2,"f":[3]},{"k":["E5"],"d":2,"f":[4]},{"k":["A4","G5"],"d":2,"f":[1,5]},{"k":["F5"],"d":8,"f":[4]},{"k":["A5"],"d":2,"f":[5]},{"k":["G5"],"d":2,"f":[5]},{"k":["F5"],"d":2,"f":[4]},{"k":["G4","F5"],"d":2,"f":[1,5]},{"k":["E5"],"d":8,"f":[4]},{"k":["F4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["E5"],"d":2,"f":[4]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[4]},{"k":["F5"],"d":2,"f":[4]},{"k":["E5"],"d":2,"f":[4]},{"k":["G#4","D5"],"d":2,"f":[1,5]},{"k":["C5"],"d":2,"f":[3]},{"k":["B4"],"d":2,"f":[2]},{"k":["C5"],"d":2,"f":[3]}],"lh":[{"k":["A2"],"d":6,"f":[4]},{"k":["E3"],"d":2,"f":[2]},{"k":["A3"],"d":4,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A2"],"d":2,"f":[4]},{"k":["D2"],"d":6,"f":[5]},{"k":["D3"],"d":2,"f":[2]},{"k":["G2"],"d":4,"f":[4]},{"k":["G3"],"d":2,"f":[1]},{"k":["G2"],"d":2,"f":[4]},{"k":["C2"],"d":6,"f":[5]},{"k":["C3"],"d":2,"f":[3]},{"k":["F2"],"d":4,"f":[4]},{"k":["F3"],"d":2,"f":[2]},{"k":["F2"],"d":2,"f":[4]},{"k":["B2"],"d":8,"f":[3]},{"k":["E3"],"d":8,"f":[2]}]}]},{"id":"e","letter":"Section E","title":"Turnaround","bars":"bars 37–44","note":"The link back into the second verse. Bar 44 is the one genuinely awkward bar in the piece - a chromatic fill that uses every black key there is. Everything else here is straightforward.","drills":[{"name":"Bars 37–38","bars":"bars 37–38","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>E4 G#4 A4 B4 C5 D5</b>; left hand covers <b>A2 E3 A3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":["A4"],"d":4,"f":[3]},{"k":["E4","A4","C5"],"d":2,"f":[1,3,5]},{"k":["E4","A4","C5"],"d":2,"f":[1,3,5]},{"k":["A4","C5"],"d":2,"f":[1,5]},{"k":["A4"],"d":2,"f":[3]},{"k":["B4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]},{"k":["D5"],"d":2,"f":[5]},{"k":["C5"],"d":1,"f":[4]},{"k":["D5"],"d":1,"f":[5]},{"k":["C5"],"d":2,"f":[4]},{"k":["B4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]},{"k":["E4"],"d":2,"f":[1]},{"k":["C5"],"d":2,"f":[4]},{"k":["G#4","B4"],"d":2,"f":[1,5]}],"lh":[{"k":["A2","A3"],"d":4,"f":[5,3]},{"k":["A2","A3"],"d":2,"f":[5,3]},{"k":["A2","A3"],"d":2,"f":[5,3]},{"k":["A2","A3"],"d":8,"f":[5,3]},{"k":["A2"],"d":6,"f":[5]},{"k":["A3"],"d":4,"f":[3]},{"k":["E3"],"d":2,"f":[4]},{"k":["A3"],"d":2,"f":[3]},{"k":["A2"],"d":2,"f":[5]}]},{"name":"Bars 39–40","bars":"bars 39–40","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>E4 G#4 A4 B4 C5 D5 F5</b>; left hand covers <b>E2 B2 E3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":["G#4","B4"],"d":10,"f":[1,5]},{"k":["G#4"],"d":2,"f":[2]},{"k":["A4"],"d":2,"f":[2]},{"k":["B4"],"d":2,"f":[3]},{"k":["D5"],"d":2,"f":[4]},{"k":["C5"],"d":2,"f":[4]},{"k":["B4"],"d":2,"f":[3]},{"k":["E4"],"d":2,"f":[1]},{"k":["G#4"],"d":2,"f":[2]},{"k":["B4"],"d":2,"f":[3]},{"k":["F5"],"d":2,"f":[5]},{"k":["D5"],"d":2,"f":[4]}],"lh":[{"k":["E2"],"d":6,"f":[5]},{"k":["E3"],"d":4,"f":[3]},{"k":["B2"],"d":2,"f":[4]},{"k":["E3"],"d":2,"f":[3]},{"k":["B2"],"d":2,"f":[4]},{"k":["E2"],"d":6,"f":[5]},{"k":["E3"],"d":2,"f":[3]},{"k":["E3"],"d":2,"f":[3]},{"k":["B2"],"d":2,"f":[4]},{"k":["E3"],"d":2,"f":[3]},{"k":["E2"],"d":2,"f":[5]}]},{"name":"Bars 41–42","bars":"bars 41–42","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>D4 E4 F4 A4 B4 E5 F5</b>; left hand covers <b>D2 A2 D3 E3 A3</b>. Every note in this passage is a white key.","rh":[{"k":["E5"],"d":1,"f":[4]},{"k":["F5"],"d":1,"f":[5]},{"k":["E5"],"d":8,"f":[4]},{"k":["F4"],"d":2,"f":[2]},{"k":["D4"],"d":2,"f":[1]},{"k":["E4"],"d":2,"f":[2]},{"k":["F4"],"d":2,"f":[2]},{"k":["D4"],"d":2,"f":[1]},{"k":["F4"],"d":2,"f":[2]},{"k":["B4"],"d":4,"f":[4]},{"k":["A4"],"d":2,"f":[3]},{"k":["D4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[3]}],"lh":[{"k":["A2"],"d":6,"f":[4]},{"k":["A3"],"d":4,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A3"],"d":2,"f":[1]},{"k":["A2"],"d":2,"f":[4]},{"k":["D2"],"d":6,"f":[5]},{"k":["D3"],"d":4,"f":[3]},{"k":["A2"],"d":2,"f":[4]},{"k":["D3"],"d":2,"f":[3]},{"k":["D2"],"d":2,"f":[5]}]},{"name":"Bars 43–44","bars":"bars 43–44","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>D4 E4 F4 F#4 G4 G#4 A4 B4 C5</b>; left hand covers <b>A#1 A1 B1 C2 C#2 D2 D#2 E2 A2 A#2 B2 C3 C#3 D3 D#3 E3 A3</b>. Black keys here: <b>A#1 A#2 C#2 C#3 D#2 D#3 F#4 G#4</b>.","rh":[{"k":null,"d":2},{"k":["C5"],"d":4,"f":[5]},{"k":["B4"],"d":4,"f":[4]},{"k":["A4"],"d":6,"f":[4]},{"k":null,"d":2},{"k":["E4"],"d":2,"f":[2]},{"k":["F4"],"d":2,"f":[2]},{"k":["E4"],"d":2,"f":[2]},{"k":["D4"],"d":1,"f":[1]},{"k":["E4"],"d":1,"f":[2]},{"k":["F4"],"d":1,"f":[2]},{"k":["F#4"],"d":1,"f":[2]},{"k":["G4"],"d":1,"f":[3]},{"k":["G#4"],"d":1,"f":[4]},{"k":["A4"],"d":2,"f":[4]}],"lh":[{"k":["A2"],"d":6,"f":[3]},{"k":["A3"],"d":4,"f":[1]},{"k":["E3"],"d":2,"f":[1]},{"k":["A3"],"d":2,"f":[1]},{"k":["A2"],"d":2,"f":[3]},{"k":["E2","E3"],"d":8,"f":[5,1]},{"k":["D#2","D#3"],"d":1,"f":[5,1]},{"k":["D2","D3"],"d":1,"f":[5,1]},{"k":["C#2","C#3"],"d":1,"f":[5,1]},{"k":["C2","C3"],"d":1,"f":[5,1]},{"k":["B1","B2"],"d":1,"f":[5,1]},{"k":["A#1","A#2"],"d":1,"f":[5,1]},{"k":["A1","A2"],"d":2,"f":[5,1]}]}]},{"id":"f","letter":"Section F","title":"Verse again","bars":"bars 45–60","note":"Sixteen bars, and only six of them are new - the rest repeat bars you already know from B and C. Play through it and mark the ones that surprise you; those are the only ones to drill.","drills":[{"name":"Bars 45–46","bars":"bars 45–46","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>D4 E4 A4</b>; left hand covers <b>A1 D2 A2 D3 E3 A3</b>. Every note in this passage is a white key.","rh":[{"k":["A4"],"d":14,"f":[3]},{"k":["E4"],"d":1,"f":[2]},{"k":["D4"],"d":1,"f":[1]},{"k":["E4"],"d":2,"f":[2]},{"k":["E4"],"d":2,"f":[2]},{"k":["E4"],"d":2,"f":[2]},{"k":["E4"],"d":1,"f":[2]},{"k":["D4"],"d":1,"f":[1]},{"k":["E4"],"d":1,"f":[2]},{"k":["D4"],"d":1,"f":[1]},{"k":["E4"],"d":2,"f":[2]},{"k":["E4"],"d":2,"f":[2]},{"k":["E4"],"d":2,"f":[2]}],"lh":[{"k":["A1","A2"],"d":6,"f":[5,1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A3"],"d":3,"f":[1]},{"k":["E3"],"d":1,"f":[2]},{"k":["E3"],"d":4,"f":[2]},{"k":["D2","D3"],"d":6,"f":[5,1]},{"k":["D2","D3"],"d":6,"f":[5,1]},{"k":["D2","D3"],"d":4,"f":[5,1]}]},{"name":"Bars 47–48","bars":"bars 47–48","hand":"both","tip":"Both hands stay in one position throughout. Set the right hand on <b>D4 E4</b> and the left on <b>D2 A2 D3 A3</b>, then play without moving either. Every note in this passage is a white key.","rh":[{"k":null,"d":2},{"k":["E4"],"d":2,"f":[2]},{"k":["E4"],"d":4,"f":[2]},{"k":["E4"],"d":1,"f":[2]},{"k":["E4"],"d":1,"f":[2]},{"k":["E4"],"d":2,"f":[2]},{"k":["E4"],"d":1,"f":[2]},{"k":["E4"],"d":2,"f":[2]},{"k":["E4"],"d":1,"f":[2]},{"k":["D4"],"d":2,"f":[1]},{"k":["E4"],"d":2,"f":[2]},{"k":["E4"],"d":2,"f":[2]},{"k":["E4"],"d":1,"f":[2]},{"k":["D4"],"d":1,"f":[1]},{"k":["E4"],"d":1,"f":[2]},{"k":["D4"],"d":1,"f":[1]},{"k":["E4"],"d":2,"f":[2]},{"k":["E4"],"d":2,"f":[2]},{"k":["E4"],"d":2,"f":[2]}],"lh":[{"k":["A2","A3"],"d":6,"f":[4,2]},{"k":["A2","A3"],"d":6,"f":[4,2]},{"k":["A2","A3"],"d":4,"f":[4,2]},{"k":["D2","D3"],"d":6,"f":[5,3]},{"k":["D2","D3"],"d":6,"f":[5,3]},{"k":["D2","D3"],"d":4,"f":[5,3]}]},{"name":"Bars 49–50","bars":"bars 49–50","hand":"both","tip":"Both hands stay in one position throughout. Set the right hand on <b>C#4 D4 E4 F4</b> and the left on <b>D2 G2 A2 G3 A3</b>, then play without moving either. Black keys here: <b>C#4</b>.","rh":[{"k":null,"d":2},{"k":["E4"],"d":1,"f":[3]},{"k":["D4"],"d":1,"f":[2]},{"k":["E4"],"d":1,"f":[3]},{"k":["D4"],"d":1,"f":[2]},{"k":["E4"],"d":1,"f":[3]},{"k":["D4"],"d":1,"f":[2]},{"k":["C#4","E4"],"d":2,"f":[1,3]},{"k":["C#4","E4"],"d":2,"f":[1,3]},{"k":["C#4","E4"],"d":4,"f":[1,3]},{"k":null,"d":2},{"k":["F4"],"d":2,"f":[4]},{"k":["F4"],"d":2,"f":[4]},{"k":["D4"],"d":2,"f":[2]},{"k":["F4"],"d":2,"f":[4]},{"k":["D4"],"d":2,"f":[2]},{"k":["F4"],"d":2,"f":[4]},{"k":["E4"],"d":2,"f":[3]}],"lh":[{"k":["A2","A3"],"d":6,"f":[3,1]},{"k":["A2","A3"],"d":6,"f":[3,1]},{"k":["A2","A3"],"d":4,"f":[3,1]},{"k":["D2"],"d":6,"f":[5]},{"k":["D2"],"d":2,"f":[5]},{"k":["G2"],"d":4,"f":[4]},{"k":["G3"],"d":2,"f":[2]},{"k":["G2"],"d":2,"f":[4]}]},{"name":"Bars 51–52","bars":"bars 51–52","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>C4 D4 E4</b>; left hand covers <b>B1 C2 F2 B2 C3 F3</b>. Every note in this passage is a white key.","rh":[{"k":null,"d":2},{"k":["E4"],"d":2,"f":[3]},{"k":["E4"],"d":2,"f":[3]},{"k":["C4"],"d":2,"f":[1]},{"k":["E4"],"d":2,"f":[3]},{"k":["C4"],"d":2,"f":[1]},{"k":["E4"],"d":2,"f":[3]},{"k":["D4"],"d":2,"f":[2]},{"k":null,"d":2},{"k":["D4"],"d":1,"f":[2]},{"k":["C4"],"d":1,"f":[1]},{"k":["D4"],"d":2,"f":[2]},{"k":["D4"],"d":1,"f":[2]},{"k":["C4"],"d":1,"f":[1]},{"k":["D4"],"d":2,"f":[2]},{"k":["D4"],"d":1,"f":[2]},{"k":["C4"],"d":1,"f":[1]},{"k":["D4"],"d":2,"f":[2]},{"k":["E4"],"d":2,"f":[3]}],"lh":[{"k":["C2","C3"],"d":6,"f":[5,1]},{"k":["C2"],"d":2,"f":[4]},{"k":["F2"],"d":4,"f":[3]},{"k":["F3"],"d":2,"f":[1]},{"k":["F2"],"d":2,"f":[3]},{"k":["B1","B2"],"d":6,"f":[5,1]},{"k":["B1","B2"],"d":6,"f":[5,1]},{"k":["B1","B2"],"d":4,"f":[5,1]}]},{"name":"Bars 53–54","bars":"bars 53–54","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>E4 F4 A4 B4 C5 D5 E5</b>; left hand covers <b>D2 E2 D3 E3</b>. Every note in this passage is a white key.","rh":[{"k":["E4"],"d":2,"f":[1]},{"k":["E4"],"d":2,"f":[1]},{"k":["E4"],"d":6,"f":[1]},{"k":["E5"],"d":2,"f":[5]},{"k":["E5"],"d":2,"f":[5]},{"k":["E5"],"d":2,"f":[5]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[4]},{"k":["C5"],"d":2,"f":[4]},{"k":["D5"],"d":2,"f":[4]},{"k":["C5"],"d":2,"f":[4]},{"k":["B4"],"d":2,"f":[3]},{"k":["A4"],"d":2,"f":[2]},{"k":["B4"],"d":2,"f":[3]}],"lh":[{"k":null,"d":2},{"k":["E2","E3"],"d":2,"f":[4,2]},{"k":["E2","E3"],"d":2,"f":[4,2]},{"k":["E2","E3"],"d":2,"f":[4,2]},{"k":["E2","E3"],"d":8,"f":[4,2]},{"k":["D2"],"d":6,"f":[5]},{"k":["D3"],"d":2,"f":[3]},{"k":["E2"],"d":4,"f":[4]},{"k":["E3"],"d":2,"f":[2]},{"k":["E2"],"d":2,"f":[4]}]},{"name":"Bars 55–56","bars":"bars 55–56","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>E4 F4 G#4 A4 B4 C5 D5 E5</b>; left hand covers <b>D2 E2 A2 D3 E3 A3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":["C5"],"d":2,"f":[4]},{"k":["A4"],"d":8,"f":[3]},{"k":["E4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[4]},{"k":["C5"],"d":2,"f":[4]},{"k":["D5"],"d":2,"f":[4]},{"k":["G#4","C5"],"d":2,"f":[1,5]},{"k":["B4"],"d":2,"f":[3]},{"k":["A4"],"d":2,"f":[3]},{"k":["B4"],"d":2,"f":[3]}],"lh":[{"k":["A2"],"d":6,"f":[3]},{"k":["A3"],"d":4,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A3"],"d":2,"f":[1]},{"k":["A2"],"d":2,"f":[3]},{"k":["D2"],"d":6,"f":[5]},{"k":["D3"],"d":2,"f":[3]},{"k":["E2"],"d":4,"f":[4]},{"k":["E3"],"d":2,"f":[2]},{"k":["E2"],"d":2,"f":[4]}]},{"name":"Bars 57–58","bars":"bars 57–58","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>G4 A4 B4 C#5 C5 D5 E5 F5 G5</b>; left hand covers <b>D2 G2 A2 D3 E3 G3 A3</b>. Black keys here: <b>C#5</b>.","rh":[{"k":["A4","C5"],"d":10,"f":[1,5]},{"k":["A4"],"d":2,"f":[2]},{"k":["C#5"],"d":2,"f":[3]},{"k":["E5"],"d":2,"f":[4]},{"k":["A4","G5"],"d":2,"f":[1,5]},{"k":["F5"],"d":8,"f":[4]},{"k":["G4"],"d":2,"f":[1]},{"k":["B4"],"d":2,"f":[2]},{"k":["D5"],"d":2,"f":[4]}],"lh":[{"k":["A2"],"d":6,"f":[4]},{"k":["A3"],"d":4,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A3"],"d":2,"f":[1]},{"k":["A2"],"d":2,"f":[4]},{"k":["D2"],"d":6,"f":[5]},{"k":["D3"],"d":2,"f":[3]},{"k":["G2"],"d":4,"f":[4]},{"k":["G3"],"d":2,"f":[2]},{"k":["G2"],"d":2,"f":[4]}]},{"name":"Bars 59–60","bars":"bars 59–60","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>F4 G4 G#4 A4 B4 C5 D5 E5 F5</b>; left hand covers <b>C2 E2 F2 B2 C3 E3 F3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":["G4","F5"],"d":2,"f":[1,5]},{"k":["E5"],"d":8,"f":[4]},{"k":["F4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["C5"],"d":2,"f":[4]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[4]},{"k":["D5"],"d":2,"f":[4]},{"k":["E5"],"d":2,"f":[4]},{"k":["G#4","D5"],"d":2,"f":[1,5]},{"k":["C5"],"d":2,"f":[4]},{"k":["B4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]}],"lh":[{"k":["C2"],"d":6,"f":[5]},{"k":["C3"],"d":2,"f":[2]},{"k":["F2"],"d":4,"f":[4]},{"k":["F3"],"d":2,"f":[1]},{"k":["F2"],"d":2,"f":[4]},{"k":["B2"],"d":6,"f":[3]},{"k":["B2"],"d":2,"f":[3]},{"k":["E3"],"d":4,"f":[2]},{"k":["E2"],"d":4,"f":[4]}]}]},{"id":"g","letter":"Section G","title":"Chorus again","bars":"bars 61–72","note":"Nine of these twelve bars are identical to the first chorus. Read it once against section D, find the three that differ, and practise only those.","drills":[{"name":"Bars 61–64","bars":"bars 61–64","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>G#4 A4 B4 C5 D5 F5</b>; left hand covers <b>E2 G2 A2 B2 E3 A3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":["A4"],"d":10,"f":[2]},{"k":["C5"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[3]},{"k":["G#4","B4"],"d":2,"f":[1,5]},{"k":["B4"],"d":4,"f":[3]},{"k":["B4"],"d":2,"f":[3]},{"k":["D5"],"d":2,"f":[4]},{"k":["D5"],"d":2,"f":[4]},{"k":["C5"],"d":2,"f":[3]},{"k":["B4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[3]},{"k":["A4"],"d":8,"f":[2]},{"k":["C5"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[3]},{"k":["G#4","B4"],"d":2,"f":[1,5]},{"k":["B4"],"d":4,"f":[3]},{"k":["B4"],"d":2,"f":[3]},{"k":["D5"],"d":2,"f":[4]},{"k":["D5"],"d":2,"f":[4]},{"k":["C5"],"d":2,"f":[3]},{"k":["F5"],"d":2,"f":[5]}],"lh":[{"k":["A2"],"d":6,"f":[3]},{"k":["E3"],"d":2,"f":[2]},{"k":["A2"],"d":2,"f":[3]},{"k":["G2"],"d":6,"f":[4]},{"k":["E2"],"d":6,"f":[5]},{"k":["B2"],"d":2,"f":[3]},{"k":["E3"],"d":4,"f":[2]},{"k":["B2"],"d":2,"f":[3]},{"k":["E2"],"d":2,"f":[5]},{"k":["A2"],"d":6,"f":[3]},{"k":["E3"],"d":2,"f":[2]},{"k":["A3"],"d":4,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A2"],"d":2,"f":[3]},{"k":["E2"],"d":6,"f":[5]},{"k":["B2"],"d":2,"f":[3]},{"k":["E3"],"d":4,"f":[2]},{"k":["B2"],"d":2,"f":[3]},{"k":["E2"],"d":2,"f":[5]}]},{"name":"Bars 65–66","bars":"bars 65–66","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>A4 C#5 C5 E5 F5 G5 A5</b>; left hand covers <b>D2 G2 A2 D3 E3 G3 A3</b>. Black keys here: <b>C#5</b>.","rh":[{"k":["C5","E5"],"d":10,"f":[1,5]},{"k":["A4"],"d":2,"f":[1]},{"k":["C#5"],"d":2,"f":[2]},{"k":["E5"],"d":2,"f":[3]},{"k":["A4","G5"],"d":2,"f":[1,5]},{"k":["F5"],"d":8,"f":[4]},{"k":["A5"],"d":2,"f":[5]},{"k":["G5"],"d":2,"f":[4]},{"k":["F5"],"d":2,"f":[4]}],"lh":[{"k":["A2"],"d":6,"f":[4]},{"k":["E3"],"d":2,"f":[2]},{"k":["A3"],"d":4,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A2"],"d":2,"f":[4]},{"k":["D2"],"d":6,"f":[5]},{"k":["D3"],"d":2,"f":[3]},{"k":["G2"],"d":4,"f":[4]},{"k":["G3"],"d":2,"f":[2]},{"k":["G2"],"d":2,"f":[4]}]},{"name":"Bars 67–68","bars":"bars 67–68","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>F4 G4 G#4 A4 B4 C5 D5 E5 F5</b>; left hand covers <b>C2 E2 F2 B2 C3 E3 F3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":["G4","F5"],"d":2,"f":[1,5]},{"k":["E5"],"d":8,"f":[4]},{"k":["F4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["E5"],"d":2,"f":[4]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[4]},{"k":["F5"],"d":2,"f":[5]},{"k":["E5"],"d":2,"f":[4]},{"k":["G#4","D5"],"d":2,"f":[1,5]},{"k":["C5"],"d":2,"f":[4]},{"k":["B4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]}],"lh":[{"k":["C2"],"d":6,"f":[5]},{"k":["C3"],"d":2,"f":[2]},{"k":["F2"],"d":4,"f":[4]},{"k":["F3"],"d":2,"f":[1]},{"k":["F2"],"d":2,"f":[4]},{"k":["B2"],"d":6,"f":[3]},{"k":["B2"],"d":2,"f":[3]},{"k":["E3"],"d":4,"f":[2]},{"k":["E2"],"d":4,"f":[4]}]},{"name":"Bars 69–70","bars":"bars 69–70","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>A4 C#5 E5 F5 G5 A5</b>; left hand covers <b>D2 G2 A2 D3 E3 G3 A3</b>. Black keys here: <b>C#5</b>.","rh":[{"k":["A4"],"d":10,"f":[1]},{"k":["A4"],"d":2,"f":[1]},{"k":["C#5"],"d":2,"f":[2]},{"k":["E5"],"d":2,"f":[3]},{"k":["A4","G5"],"d":2,"f":[1,5]},{"k":["F5"],"d":8,"f":[3]},{"k":["A5"],"d":2,"f":[5]},{"k":["G5"],"d":2,"f":[4]},{"k":["F5"],"d":2,"f":[3]}],"lh":[{"k":["A2","A3"],"d":6,"f":[5,1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A3"],"d":4,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A2"],"d":2,"f":[4]},{"k":["D2"],"d":6,"f":[5]},{"k":["D3"],"d":2,"f":[3]},{"k":["G2"],"d":4,"f":[4]},{"k":["G3"],"d":2,"f":[2]},{"k":["G2"],"d":2,"f":[4]}]},{"name":"Bars 71–72","bars":"bars 71–72","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>F4 G4 G#4 A4 B4 C5 D5 E5 F5</b>; left hand covers <b>C2 E2 F2 B2 C3 E3 F3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":["G4","F5"],"d":2,"f":[1,5]},{"k":["E5"],"d":8,"f":[4]},{"k":["F4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["E5"],"d":2,"f":[4]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[4]},{"k":["F5"],"d":2,"f":[5]},{"k":["E5"],"d":2,"f":[4]},{"k":["G#4","D5"],"d":2,"f":[1,5]},{"k":["C5"],"d":2,"f":[4]},{"k":["B4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]}],"lh":[{"k":["C2"],"d":6,"f":[5]},{"k":["C3"],"d":2,"f":[2]},{"k":["F2"],"d":4,"f":[4]},{"k":["F3"],"d":2,"f":[1]},{"k":["F2"],"d":2,"f":[4]},{"k":["B2"],"d":8,"f":[3]},{"k":["E2","E3"],"d":8,"f":[5,1]}]}]},{"id":"h","letter":"Section H","title":"Break and last chorus","bars":"bars 73–84","note":"The texture flips: in bars 73 and 75 the right hand holds while the left hand does all the moving. Then the last chorus, which is new writing rather than a repeat.","drills":[{"name":"Bars 73–76","bars":"bars 73–76","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>E4 G#4 A4 B4 C5 D5</b>; left hand covers <b>E2 A2 B2 E3 A3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":["A4"],"d":16,"f":[3]},{"k":null,"d":2},{"k":["E4"],"d":2,"f":[1]},{"k":["C5"],"d":2,"f":[4]},{"k":["G#4","B4"],"d":8,"f":[1,5]},{"k":["A4"],"d":1,"f":[3]},{"k":["G#4"],"d":1,"f":[2]},{"k":["A4"],"d":16,"f":[3]},{"k":null,"d":2},{"k":["E4"],"d":2,"f":[1]},{"k":["G#4"],"d":2,"f":[2]},{"k":["D5"],"d":4,"f":[5]},{"k":["B4"],"d":4,"f":[3]},{"k":["C5"],"d":2,"f":[4]}],"lh":[{"k":null,"d":2},{"k":["A2","A3"],"d":2,"f":[4,1]},{"k":["A2","A3"],"d":2,"f":[4,1]},{"k":["A2","A3"],"d":2,"f":[4,1]},{"k":["A2","A3"],"d":2,"f":[4,1]},{"k":["E3"],"d":2,"f":[2]},{"k":["E3"],"d":2,"f":[2]},{"k":["A2"],"d":2,"f":[4]},{"k":["E2"],"d":4,"f":[5]},{"k":["E3"],"d":2,"f":[2]},{"k":["B2"],"d":4,"f":[3]},{"k":["E3"],"d":2,"f":[2]},{"k":["B2"],"d":2,"f":[3]},{"k":["E2"],"d":2,"f":[5]},{"k":["A2"],"d":4,"f":[4]},{"k":["A3"],"d":2,"f":[1]},{"k":["E3"],"d":4,"f":[2]},{"k":["A3"],"d":2,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A2"],"d":2,"f":[4]},{"k":["E2"],"d":4,"f":[5]},{"k":["E3"],"d":2,"f":[2]},{"k":["B2"],"d":4,"f":[3]},{"k":["E3"],"d":2,"f":[2]},{"k":["B2"],"d":2,"f":[3]},{"k":["E2"],"d":2,"f":[5]}]},{"name":"Bars 77–78","bars":"bars 77–78","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>A4 C#5 E5 F5 G5 A5</b>; left hand covers <b>D2 G2 A2 D3 E3 G3 A3</b>. Black keys here: <b>C#5</b>.","rh":[{"k":null,"d":2},{"k":["A4"],"d":8,"f":[1]},{"k":["A4"],"d":2,"f":[1]},{"k":["C#5"],"d":2,"f":[2]},{"k":["E5"],"d":2,"f":[3]},{"k":["A4","G5"],"d":2,"f":[1,5]},{"k":["F5"],"d":8,"f":[3]},{"k":["A5"],"d":2,"f":[5]},{"k":["G5"],"d":2,"f":[4]},{"k":["F5"],"d":2,"f":[3]}],"lh":[{"k":["A2"],"d":4,"f":[4]},{"k":["A3"],"d":2,"f":[1]},{"k":["E3"],"d":4,"f":[2]},{"k":["A3"],"d":2,"f":[1]},{"k":["E3"],"d":2,"f":[2]},{"k":["A2"],"d":2,"f":[4]},{"k":["D2"],"d":4,"f":[5]},{"k":["D3"],"d":2,"f":[3]},{"k":["A2"],"d":2,"f":[4]},{"k":["G2"],"d":4,"f":[4]},{"k":["G3"],"d":2,"f":[2]},{"k":["G2"],"d":2,"f":[4]}]},{"name":"Bars 79–80","bars":"bars 79–80","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>F4 G4 G#4 A4 B4 C5 D5 E5 F5</b>; left hand covers <b>C2 E2 F2 G2 B2 C3 E3 F3 A3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":["G4","F5"],"d":2,"f":[1,5]},{"k":["E5"],"d":8,"f":[4]},{"k":["F4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["E5"],"d":2,"f":[4]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[4]},{"k":["F5"],"d":2,"f":[5]},{"k":["E5"],"d":2,"f":[4]},{"k":["G#4","D5"],"d":2,"f":[1,5]},{"k":["C5"],"d":2,"f":[4]},{"k":["B4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]}],"lh":[{"k":["C2"],"d":4,"f":[5]},{"k":["C3"],"d":2,"f":[2]},{"k":["G2"],"d":2,"f":[4]},{"k":["F2"],"d":4,"f":[4]},{"k":["F3"],"d":2,"f":[2]},{"k":["F2"],"d":2,"f":[4]},{"k":["B2"],"d":4,"f":[3]},{"k":["A3"],"d":2,"f":[1]},{"k":["F3"],"d":2,"f":[2]},{"k":["E3"],"d":4,"f":[2]},{"k":["E2"],"d":4,"f":[4]}]},{"name":"Bars 81–82","bars":"bars 81–82","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>A4 C#5 E5 F5 G5 A5</b>; left hand covers <b>D2 G2 A2 D3 G3 A3</b>. Black keys here: <b>C#5</b>.","rh":[{"k":["A4"],"d":10,"f":[1]},{"k":["A4"],"d":2,"f":[1]},{"k":["C#5"],"d":2,"f":[2]},{"k":["E5"],"d":2,"f":[3]},{"k":["A4","G5"],"d":2,"f":[1,5]},{"k":["F5"],"d":8,"f":[3]},{"k":["A5"],"d":2,"f":[5]},{"k":["G5"],"d":2,"f":[4]},{"k":["F5"],"d":2,"f":[3]}],"lh":[{"k":["A2"],"d":4,"f":[3]},{"k":["A3"],"d":2,"f":[1]},{"k":["A2"],"d":6,"f":[3]},{"k":["A3"],"d":2,"f":[1]},{"k":["A2"],"d":2,"f":[3]},{"k":["D2"],"d":4,"f":[5]},{"k":["D3"],"d":2,"f":[3]},{"k":["A2"],"d":2,"f":[3]},{"k":["G2"],"d":4,"f":[4]},{"k":["G3"],"d":2,"f":[2]},{"k":["G2"],"d":2,"f":[4]}]},{"name":"Bars 83–84","bars":"bars 83–84","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>F4 G4 G#4 A4 B4 C5 D5 E5 F5</b>; left hand covers <b>C2 E2 F2 G2 B2 C3 E3 F3</b>. Black keys here: <b>G#4</b>.","rh":[{"k":["G4","F5"],"d":2,"f":[1,5]},{"k":["E5"],"d":8,"f":[4]},{"k":["F4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[2]},{"k":["E5"],"d":2,"f":[4]},{"k":["F4","E5"],"d":2,"f":[1,5]},{"k":["D5"],"d":2,"f":[4]},{"k":["F5"],"d":2,"f":[5]},{"k":["E5"],"d":2,"f":[4]},{"k":["G#4","D5"],"d":2,"f":[1,5]},{"k":["C5"],"d":2,"f":[4]},{"k":["B4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]}],"lh":[{"k":["C2"],"d":4,"f":[5]},{"k":["C3"],"d":2,"f":[2]},{"k":["G2"],"d":2,"f":[3]},{"k":["F2"],"d":4,"f":[4]},{"k":["F3"],"d":2,"f":[1]},{"k":["F2"],"d":2,"f":[4]},{"k":["B2"],"d":8,"f":[3]},{"k":["E2","E3"],"d":8,"f":[5,1]}]}]},{"id":"i","letter":"Section I","title":"Ending","bars":"bars 85–89","note":"Five bars to finish. Both hands get busier than anywhere else in the song, then it stops.","drills":[{"name":"Bars 85–86","bars":"bars 85–86","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>A4 C5 D5 E5 F5 G#5 A5 B5 C6</b>; left hand covers <b>E2 A2 E3 A3</b>. Black keys here: <b>G#5</b>.","rh":[{"k":["A4"],"d":2,"f":[1]},{"k":["C5"],"d":2,"f":[2]},{"k":["E5"],"d":2,"f":[2]},{"k":["F5"],"d":4,"f":[3]},{"k":["E5"],"d":2,"f":[2]},{"k":["D5"],"d":2,"f":[2]},{"k":["C5"],"d":2,"f":[2]},{"k":["C5"],"d":2,"f":[2]},{"k":["E5"],"d":2,"f":[2]},{"k":["A5"],"d":2,"f":[4]},{"k":["G#5"],"d":4,"f":[4]},{"k":["B5"],"d":2,"f":[4]},{"k":["C6"],"d":2,"f":[5]},{"k":["B5"],"d":2,"f":[4]}],"lh":[{"k":["A2","A3"],"d":6,"f":[4,2]},{"k":["A2","A3"],"d":4,"f":[4,2]},{"k":["A2","A3"],"d":4,"f":[4,2]},{"k":["A2","A3"],"d":2,"f":[4,2]},{"k":["A2","A3"],"d":2,"f":[4,2]},{"k":["E2","E3"],"d":4,"f":[5,3]},{"k":["E2","E3"],"d":4,"f":[5,3]},{"k":["E2","E3"],"d":4,"f":[5,3]},{"k":["E2","E3"],"d":2,"f":[5,3]}]},{"name":"Bars 87–88","bars":"bars 87–88","hand":"both","tip":"The hand moves during these bars, so the fingering below is a starting point rather than a rule. Right hand covers <b>C5 D5 E5 F#5 G#5 A5 C6</b>; left hand covers <b>D2 E2 A2 D3 E3 A3</b>. Black keys here: <b>F#5 G#5</b>.","rh":[{"k":["C6"],"d":2,"f":[5]},{"k":["A5"],"d":2,"f":[4]},{"k":["E5"],"d":2,"f":[2]},{"k":["D5","F#5"],"d":4,"f":[1,5]},{"k":["E5","G#5"],"d":4,"f":[1,5]},{"k":["C5","A5"],"d":2,"f":[1,5]},{"k":["C5","A5"],"d":4,"f":[1,5]},{"k":["C5","A5"],"d":2,"f":[1,5]},{"k":["C5","A5"],"d":2,"f":[1,5]},{"k":["C5","A5"],"d":2,"f":[1,5]},{"k":["C5","A5"],"d":6,"f":[1,5]}],"lh":[{"k":["A2","A3"],"d":4,"f":[5,1]},{"k":["E2","E3"],"d":2,"f":[5,1]},{"k":["D2","D3"],"d":4,"f":[5,1]},{"k":["E2","E3"],"d":4,"f":[5,1]},{"k":["A2","A3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":4,"f":[5,1]},{"k":["A2","A3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":6,"f":[5,1]}]},{"name":"Bars 89","bars":"bar 89","hand":"both","tip":"Both hands stay in one position throughout. Set the right hand on <b>C5 A5</b> and the left on <b>A2 A3</b>, then play without moving either. Every note in this passage is a white key.","rh":[{"k":["C5","A5"],"d":16,"f":[1,2]}],"lh":[{"k":["A2","A3"],"d":16,"f":[5,4]}]}]}];
+
+const FULL=[[20,4,1,64],[24,4,1,69],[28,4,1,72],[32,4,1,65,76],[32,12,2,50],[36,4,1,76],[40,4,1,76],[44,4,1,74],[44,4,2,50],[48,8,2,52],[52,4,1,72],[56,4,1,71],[56,8,2,40],[60,4,1,72],[64,4,1,72],[64,4,2,45],[68,4,1,64],[68,4,2,56],[72,4,1,69],[72,4,2,57],[76,4,1,64],[76,4,2,59],[80,8,2,45],[84,4,1,69],[88,4,1,72],[88,8,2,40],[92,4,1,76],[96,4,1,72,81],[96,12,2,38],[100,4,1,81],[104,4,1,81],[108,4,1,81],[108,4,2,38],[112,8,2,43],[116,4,1,79],[120,4,1,77],[120,8,2,43],[124,4,1,76],[128,12,2,36],[132,4,1,64],[136,4,1,67],[140,4,1,62],[140,4,2,36],[144,8,2,36],[148,4,1,76],[152,4,1,76],[152,4,2,48],[156,4,1,76],[156,4,2,36],[160,4,1,65,76],[160,8,2,47],[164,8,1,74],[168,4,2,57],[172,4,1,77],[172,4,2,47],[176,8,2,52],[180,4,1,68,76],[184,4,1,68,76],[184,8,2,40],[188,4,1,74],[192,4,1,64,74],[192,12,2,45],[196,8,1,72],[204,4,1,67,76],[204,4,2,43],[208,4,1,67,76],[208,8,2,43],[212,4,1,69],[216,4,1,71],[216,8,2,43],[220,4,1,72],[224,4,1,69,72],[224,12,2,41],[228,4,1,71],[232,4,1,74],[236,4,1,72],[236,4,2,36],[240,4,1,72],[240,8,2,36],[244,4,1,71],[248,4,1,69],[248,4,2,36],[252,4,1,71],[252,2,2,38],[254,2,2,39],[260,4,1,76,81,88],[260,4,2,40],[264,4,1,76,81,88],[264,4,2,40],[268,4,1,76,81,88],[268,4,2,40],[272,4,1,76,80,88],[272,16,2,40],[276,4,1,64],[280,4,1,69],[284,4,1,72],[288,4,1,65,76],[288,12,2,38],[292,4,1,74],[296,4,1,72],[300,4,1,74],[300,4,2,50],[304,4,1,72],[304,8,2,40],[308,4,1,71],[312,4,1,69],[312,4,2,52],[316,4,1,71],[316,4,2,40],[320,4,1,64,72],[320,12,2,45],[324,12,1,69],[332,4,2,57],[336,4,2,57],[340,4,1,64],[340,4,2,52],[344,4,1,69],[344,4,2,57],[348,4,1,72],[348,4,2,45],[352,4,1,65,76],[352,12,2,38],[356,4,1,74],[360,4,1,72],[364,4,1,74],[364,4,2,50],[368,4,1,72],[368,8,2,40],[372,4,1,71],[376,4,1,69],[376,4,2,52],[380,4,1,71],[380,4,2,40],[384,16,1,69,72],[384,12,2,45],[396,4,2,57],[400,4,2,57],[404,4,1,69],[404,4,2,52],[408,4,1,73],[408,4,2,57],[412,4,1,76],[412,4,2,45],[416,4,1,69,79],[416,12,2,38],[420,12,1,77],[428,4,2,50],[432,8,2,43],[436,4,1,67],[440,4,1,71],[440,4,2,55],[444,4,1,74],[444,4,2,43],[448,4,1,67,77],[448,12,2,36],[452,12,1,76],[460,4,2,48],[464,8,2,41],[468,4,1,65],[472,4,1,69],[472,4,2,53],[476,4,1,72],[476,4,2,41],[480,4,1,65,76],[480,12,2,47],[484,4,1,74],[488,4,1,74],[492,4,1,76],[492,4,2,57],[496,4,1,74],[496,8,2,57],[500,4,1,72],[504,4,1,71],[504,4,2,53],[508,4,1,69],[508,4,2,47],[512,16,1,71],[512,4,2,40],[516,4,1,76,80,88],[516,4,2,40,52],[520,4,1,76,80,88],[520,4,2,40,52],[524,4,1,77,81,89],[524,4,2,40,52],[528,16,1,76,80,88],[528,8,2,40,52],[532,4,1,64],[536,4,1,69],[536,4,2,52],[540,4,1,72],[540,4,2,40],[544,4,1,65,76],[544,12,2,38],[548,4,1,74],[552,4,1,72],[556,4,1,74],[556,4,2,50],[560,4,1,72],[560,8,2,40],[564,4,1,71],[568,4,1,69],[568,4,2,52],[572,4,1,71],[572,4,2,40],[576,4,1,72],[576,12,2,45],[580,16,1,69],[588,8,2,57],[596,4,1,64],[596,4,2,52],[600,4,1,69],[600,4,2,57],[604,4,1,72],[604,4,2,45],[608,4,1,65,76],[608,12,2,38],[612,4,1,74],[616,4,1,72],[620,4,1,74],[620,4,2,50],[624,4,1,68,72],[624,8,2,40],[628,4,1,71],[632,4,1,69],[632,4,2,52],[636,4,1,71],[636,4,2,40],[640,16,1,69,72],[640,12,2,45],[652,8,2,57],[660,4,1,69],[660,4,2,52],[664,4,1,73],[664,4,2,57],[668,4,1,76],[668,4,2,45],[672,4,1,69,79],[672,16,2,38],[676,16,1,77],[688,8,2,55],[692,4,1,67],[696,4,1,71],[696,4,2,50],[700,4,1,74],[700,4,2,43],[704,4,1,67,77],[704,12,2,36],[708,16,1,76],[716,4,2,48],[720,8,2,41],[724,4,1,65],[728,4,1,69],[728,4,2,53],[732,4,1,72],[732,4,2,41],[736,4,1,65,76],[736,12,2,47],[740,4,1,74],[744,4,1,74],[748,4,1,76],[748,4,2,47],[752,4,1,68,74],[752,8,2,52],[756,4,1,72],[760,4,1,71],[760,8,2,40],[764,4,1,72],[768,16,1,69],[768,12,2,45],[780,4,2,45],[784,4,2,45],[788,4,1,72],[788,4,2,43],[792,4,1,72],[792,8,2,41],[796,4,1,72],[800,4,1,68,71],[800,12,2,40],[804,8,1,71],[812,4,1,71],[812,4,2,47],[816,4,1,74],[816,8,2,52],[820,4,1,74],[824,4,1,72],[824,4,2,47],[828,4,1,71],[828,4,2,40],[832,4,1,72],[832,12,2,45],[836,16,1,69],[844,4,2,52],[848,8,2,57],[852,4,1,72],[856,4,1,72],[856,4,2,52],[860,4,1,72],[860,4,2,45],[864,4,1,68,71],[864,12,2,40],[868,8,1,71],[876,4,1,71],[876,4,2,47],[880,4,1,74],[880,8,2,52],[884,4,1,74],[888,4,1,72],[888,4,2,47],[892,4,1,77],[892,4,2,40],[896,16,1,72,76],[896,12,2,45],[908,4,2,52],[912,8,2,57],[916,4,1,69],[920,4,1,73],[920,4,2,52],[924,4,1,76],[924,4,2,45],[928,4,1,69,79],[928,12,2,38],[932,16,1,77],[940,4,2,50],[944,8,2,43],[948,4,1,81],[952,4,1,79],[952,4,2,55],[956,4,1,77],[956,4,2,43],[960,4,1,67,77],[960,12,2,36],[964,16,1,76],[972,4,2,48],[976,8,2,41],[980,4,1,65],[984,4,1,69],[984,4,2,53],[988,4,1,76],[988,4,2,41],[992,4,1,65,76],[992,12,2,47],[996,4,1,74],[1000,4,1,77],[1004,4,1,76],[1004,4,2,47],[1008,4,1,68,74],[1008,8,2,52],[1012,4,1,72],[1016,4,1,71],[1016,8,2,40],[1020,4,1,72],[1024,16,1,69],[1024,12,2,45],[1036,4,2,52],[1040,8,2,57],[1044,4,1,69],[1048,4,1,73],[1048,4,2,52],[1052,4,1,76],[1052,4,2,45],[1056,4,1,69,79],[1056,12,2,38],[1060,16,1,77],[1068,4,2,50],[1072,8,2,43],[1076,4,1,81],[1080,4,1,79],[1080,4,2,55],[1084,4,1,77],[1084,4,2,43],[1088,4,1,67,77],[1088,12,2,36],[1092,16,1,76],[1100,4,2,48],[1104,8,2,41],[1108,4,1,65],[1112,4,1,69],[1112,4,2,53],[1116,4,1,76],[1116,4,2,41],[1120,4,1,65,76],[1120,16,2,47],[1124,4,1,74],[1128,4,1,77],[1132,4,1,76],[1136,4,1,68,74],[1136,16,2,52],[1140,4,1,72],[1144,4,1,71],[1148,4,1,72],[1152,16,1,69],[1152,8,2,45,57],[1160,4,1,64,69,72],[1160,4,2,45,57],[1164,4,1,64,69,72],[1164,4,2,45,57],[1168,16,1,69,72],[1168,16,2,45,57],[1172,4,1,69],[1176,4,1,71],[1180,4,1,72],[1184,4,1,74],[1184,12,2,45],[1188,2,1,72],[1190,2,1,74],[1192,4,1,72],[1196,4,1,71],[1196,8,2,57],[1200,4,1,72],[1204,4,1,64],[1204,4,2,52],[1208,4,1,72],[1208,4,2,57],[1212,4,1,68,71],[1212,4,2,45],[1216,16,1,68,71],[1216,12,2,40],[1228,8,2,52],[1236,4,1,68],[1236,4,2,47],[1240,4,1,69],[1240,4,2,52],[1244,4,1,71],[1244,4,2,47],[1248,4,1,74],[1248,12,2,40],[1252,4,1,72],[1256,4,1,71],[1260,4,1,64],[1260,4,2,52],[1264,4,1,68],[1264,4,2,52],[1268,4,1,71],[1268,4,2,47],[1272,4,1,77],[1272,4,2,52],[1276,4,1,74],[1276,4,2,40],[1280,2,1,76],[1280,12,2,45],[1282,2,1,77],[1284,16,1,76],[1292,8,2,57],[1300,4,1,65],[1300,4,2,52],[1304,4,1,62],[1304,4,2,57],[1308,4,1,64],[1308,4,2,45],[1312,4,1,65],[1312,12,2,38],[1316,4,1,62],[1320,4,1,65],[1324,8,1,71],[1324,8,2,50],[1332,4,1,69],[1332,4,2,45],[1336,4,1,62],[1336,4,2,50],[1340,4,1,69],[1340,4,2,38],[1344,12,2,45],[1348,8,1,72],[1356,8,1,71],[1356,8,2,57],[1364,12,1,69],[1364,4,2,52],[1368,4,2,57],[1372,4,2,45],[1376,16,2,40,52],[1380,4,1,64],[1384,4,1,65],[1388,4,1,64],[1392,2,1,62],[1392,2,2,39,51],[1394,2,1,64],[1394,2,2,38,50],[1396,2,1,65],[1396,2,2,37,49],[1398,2,1,66],[1398,2,2,36,48],[1400,2,1,67],[1400,2,2,35,47],[1402,2,1,68],[1402,2,2,34,46],[1404,4,1,69],[1404,4,2,33,45],[1408,28,1,69],[1408,12,2,33,45],[1420,4,2,52],[1424,6,2,57],[1430,2,2,52],[1432,8,2,52],[1436,2,1,64],[1438,2,1,62],[1440,4,1,64],[1440,12,2,38,50],[1444,4,1,64],[1448,4,1,64],[1452,2,1,64],[1452,12,2,38,50],[1454,2,1,62],[1456,2,1,64],[1458,2,1,62],[1460,4,1,64],[1464,4,1,64],[1464,8,2,38,50],[1468,4,1,64],[1472,12,2,45,57],[1476,4,1,64],[1480,4,1,64],[1484,12,2,45,57],[1488,2,1,64],[1490,2,1,64],[1492,4,1,64],[1496,2,1,64],[1496,8,2,45,57],[1498,4,1,64],[1502,2,1,64],[1504,4,1,62],[1504,12,2,38,50],[1508,4,1,64],[1512,4,1,64],[1516,2,1,64],[1516,12,2,38,50],[1518,2,1,62],[1520,2,1,64],[1522,2,1,62],[1524,4,1,64],[1528,4,1,64],[1528,8,2,38,50],[1532,4,1,64],[1536,12,2,45,57],[1540,2,1,64],[1542,2,1,62],[1544,2,1,64],[1546,2,1,62],[1548,2,1,64],[1548,12,2,45,57],[1550,2,1,62],[1552,4,1,61,64],[1556,4,1,61,64],[1560,8,1,61,64],[1560,8,2,45,57],[1568,12,2,38],[1572,4,1,65],[1576,4,1,65],[1580,4,1,62],[1580,4,2,38],[1584,4,1,65],[1584,8,2,43],[1588,4,1,62],[1592,4,1,65],[1592,4,2,55],[1596,4,1,64],[1596,4,2,43],[1600,12,2,36,48],[1604,4,1,64],[1608,4,1,64],[1612,4,1,60],[1612,4,2,36],[1616,4,1,64],[1616,8,2,41],[1620,4,1,60],[1624,4,1,64],[1624,4,2,53],[1628,4,1,62],[1628,4,2,41],[1632,12,2,35,47],[1636,2,1,62],[1638,2,1,60],[1640,4,1,62],[1644,2,1,62],[1644,12,2,35,47],[1646,2,1,60],[1648,4,1,62],[1652,2,1,62],[1654,2,1,60],[1656,4,1,62],[1656,8,2,35,47],[1660,4,1,64],[1664,4,1,64],[1668,4,1,64],[1668,4,2,40,52],[1672,8,1,64],[1672,4,2,40,52],[1676,4,2,40,52],[1680,16,2,40,52],[1684,4,1,76],[1688,4,1,76],[1692,4,1,76],[1696,4,1,65,76],[1696,12,2,38],[1700,4,1,74],[1704,4,1,72],[1708,4,1,74],[1708,4,2,50],[1712,4,1,72],[1712,8,2,40],[1716,4,1,71],[1720,4,1,69],[1720,4,2,52],[1724,4,1,71],[1724,4,2,40],[1728,4,1,72],[1728,12,2,45],[1732,16,1,69],[1740,8,2,57],[1748,4,1,64],[1748,4,2,52],[1752,4,1,69],[1752,4,2,57],[1756,4,1,72],[1756,4,2,45],[1760,4,1,65,76],[1760,12,2,38],[1764,4,1,74],[1768,4,1,72],[1772,4,1,74],[1772,4,2,50],[1776,4,1,68,72],[1776,8,2,40],[1780,4,1,71],[1784,4,1,69],[1784,4,2,52],[1788,4,1,71],[1788,4,2,40],[1792,16,1,69,72],[1792,12,2,45],[1804,8,2,57],[1812,4,1,69],[1812,4,2,52],[1816,4,1,73],[1816,4,2,57],[1820,4,1,76],[1820,4,2,45],[1824,4,1,69,79],[1824,12,2,38],[1828,16,1,77],[1836,4,2,50],[1840,8,2,43],[1844,4,1,67],[1848,4,1,71],[1848,4,2,55],[1852,4,1,74],[1852,4,2,43],[1856,4,1,67,77],[1856,12,2,36],[1860,16,1,76],[1868,4,2,48],[1872,8,2,41],[1876,4,1,65],[1880,4,1,69],[1880,4,2,53],[1884,4,1,72],[1884,4,2,41],[1888,4,1,65,76],[1888,12,2,47],[1892,4,1,74],[1896,4,1,74],[1900,4,1,76],[1900,4,2,47],[1904,4,1,68,74],[1904,8,2,52],[1908,4,1,72],[1912,4,1,71],[1912,8,2,40],[1916,4,1,72],[1920,16,1,69],[1920,12,2,45],[1932,4,2,52],[1936,4,2,45],[1940,4,1,72],[1940,12,2,43],[1944,4,1,72],[1948,4,1,72],[1952,4,1,68,71],[1952,12,2,40],[1956,8,1,71],[1964,4,1,71],[1964,4,2,47],[1968,4,1,74],[1968,8,2,52],[1972,4,1,74],[1976,4,1,72],[1976,4,2,47],[1980,4,1,71],[1980,4,2,40],[1984,4,1,72],[1984,12,2,45],[1988,16,1,69],[1996,4,2,52],[2000,8,2,57],[2004,4,1,72],[2008,4,1,72],[2008,4,2,52],[2012,4,1,72],[2012,4,2,45],[2016,4,1,68,71],[2016,12,2,40],[2020,8,1,71],[2028,4,1,71],[2028,4,2,47],[2032,4,1,74],[2032,8,2,52],[2036,4,1,74],[2040,4,1,72],[2040,4,2,47],[2044,4,1,77],[2044,4,2,40],[2048,16,1,72,76],[2048,12,2,45],[2060,4,2,52],[2064,8,2,57],[2068,4,1,69],[2072,4,1,73],[2072,4,2,52],[2076,4,1,76],[2076,4,2,45],[2080,4,1,69,79],[2080,12,2,38],[2084,16,1,77],[2092,4,2,50],[2096,8,2,43],[2100,4,1,81],[2104,4,1,79],[2104,4,2,55],[2108,4,1,77],[2108,4,2,43],[2112,4,1,67,77],[2112,12,2,36],[2116,16,1,76],[2124,4,2,48],[2128,8,2,41],[2132,4,1,65],[2136,4,1,69],[2136,4,2,53],[2140,4,1,76],[2140,4,2,41],[2144,4,1,65,76],[2144,12,2,47],[2148,4,1,74],[2152,4,1,77],[2156,4,1,76],[2156,4,2,47],[2160,4,1,68,74],[2160,8,2,52],[2164,4,1,72],[2168,4,1,71],[2168,8,2,40],[2172,4,1,72],[2176,16,1,69],[2176,12,2,45,57],[2188,4,2,52],[2192,8,2,57],[2196,4,1,69],[2200,4,1,73],[2200,4,2,52],[2204,4,1,76],[2204,4,2,45],[2208,4,1,69,79],[2208,12,2,38],[2212,16,1,77],[2220,4,2,50],[2224,8,2,43],[2228,4,1,81],[2232,4,1,79],[2232,4,2,55],[2236,4,1,77],[2236,4,2,43],[2240,4,1,67,77],[2240,12,2,36],[2244,16,1,76],[2252,4,2,48],[2256,8,2,41],[2260,4,1,65],[2264,4,1,69],[2264,4,2,53],[2268,4,1,76],[2268,4,2,41],[2272,4,1,65,76],[2272,16,2,47],[2276,4,1,74],[2280,4,1,77],[2284,4,1,76],[2288,4,1,68,74],[2288,16,2,40,52],[2292,4,1,72],[2296,4,1,71],[2300,4,1,72],[2304,32,1,69],[2308,4,2,45,57],[2312,4,2,45,57],[2316,4,2,45,57],[2320,4,2,45,57],[2324,4,2,52],[2328,4,2,52],[2332,4,2,45],[2336,8,2,40],[2340,4,1,64],[2344,4,1,72],[2344,4,2,52],[2348,16,1,68,71],[2348,8,2,47],[2356,4,2,52],[2360,4,2,47],[2364,2,1,69],[2364,4,2,40],[2366,2,1,68],[2368,32,1,69],[2368,8,2,45],[2376,4,2,57],[2380,8,2,52],[2388,4,2,57],[2392,4,2,52],[2396,4,2,45],[2400,8,2,40],[2404,4,1,64],[2408,4,1,68],[2408,4,2,52],[2412,8,1,74],[2412,8,2,47],[2420,8,1,71],[2420,4,2,52],[2424,4,2,47],[2428,4,1,72],[2428,4,2,40],[2432,8,2,45],[2436,16,1,69],[2440,4,2,57],[2444,8,2,52],[2452,4,1,69],[2452,4,2,57],[2456,4,1,73],[2456,4,2,52],[2460,4,1,76],[2460,4,2,45],[2464,4,1,69,79],[2464,8,2,38],[2468,12,1,77],[2472,4,2,50],[2476,4,2,45],[2480,8,2,43],[2484,4,1,81],[2488,4,1,79],[2488,4,2,55],[2492,4,1,77],[2492,4,2,43],[2496,4,1,67,77],[2496,8,2,36],[2500,12,1,76],[2504,4,2,48],[2508,4,2,43],[2512,8,2,41],[2516,4,1,65],[2520,4,1,69],[2520,4,2,53],[2524,4,1,76],[2524,4,2,41],[2528,4,1,65,76],[2528,8,2,47],[2532,4,1,74],[2536,4,1,77],[2536,4,2,57],[2540,4,1,76],[2540,4,2,53],[2544,4,1,68,74],[2544,8,2,52],[2548,4,1,72],[2552,4,1,71],[2552,8,2,40],[2556,4,1,72],[2560,16,1,69],[2560,8,2,45],[2568,4,2,57],[2572,12,2,45],[2580,4,1,69],[2584,4,1,73],[2584,4,2,57],[2588,4,1,76],[2588,4,2,45],[2592,4,1,69,79],[2592,8,2,38],[2596,16,1,77],[2600,4,2,50],[2604,4,2,45],[2608,8,2,43],[2612,4,1,81],[2616,4,1,79],[2616,4,2,55],[2620,4,1,77],[2620,4,2,43],[2624,4,1,67,77],[2624,8,2,36],[2628,16,1,76],[2632,4,2,48],[2636,4,2,43],[2640,8,2,41],[2644,4,1,65],[2648,4,1,69],[2648,4,2,53],[2652,4,1,76],[2652,4,2,41],[2656,4,1,65,76],[2656,16,2,47],[2660,4,1,74],[2664,4,1,77],[2668,4,1,76],[2672,4,1,68,74],[2672,16,2,40,52],[2676,4,1,72],[2680,4,1,71],[2684,4,1,72],[2688,4,1,69],[2688,12,2,45,57],[2692,4,1,72],[2696,4,1,76],[2700,8,1,77],[2700,8,2,45,57],[2708,4,1,76],[2708,8,2,45,57],[2712,4,1,74],[2716,4,1,72],[2716,4,2,45,57],[2720,4,1,72],[2720,4,2,45,57],[2724,4,1,76],[2724,8,2,40,52],[2728,4,1,81],[2732,8,1,80],[2732,8,2,40,52],[2740,4,1,83],[2740,8,2,40,52],[2744,4,1,84],[2748,4,1,83],[2748,4,2,40,52],[2752,4,1,84],[2752,8,2,45,57],[2756,4,1,81],[2760,4,1,76],[2760,4,2,40,52],[2764,8,1,74,78],[2764,8,2,38,50],[2772,8,1,76,80],[2772,8,2,40,52],[2780,4,1,72,81],[2780,4,2,45,57],[2784,8,1,72,81],[2784,8,2,45,57],[2792,4,1,72,81],[2792,4,2,45,57],[2796,4,1,72,81],[2796,4,2,45,57],[2800,4,1,72,81],[2800,4,2,45,57],[2804,12,1,72,81],[2804,12,2,45,57],[2816,32,1,72,81],[2816,32,2,45,57]];
+
+/* ══ rendering ═══════════════════════════════════════════ */
+function stepsToOnsets(steps){let t=0;return steps.map(s=>{const o=t;t+=s.d;return o;});}
+function total(steps){return steps.reduce((a,s)=>a+s.d,0);}
+
+function countLabel(o){
+  const ob=((o%16)+16)%16;
+  if(Math.abs(ob-Math.round(ob))>1e-9) return '·';
+  const b=Math.floor(ob/4)+1, sub=Math.round(ob)%4;
+  return sub===0?String(b):['','e','&','a'][sub];
+}
+function buildGrid(steps,cls,drillIdx,rowKey){
+  const on=stepsToOnsets(steps), tot=total(steps);
+  const g=document.createElement('div'); g.className='grid';
+  g.style.gridTemplateColumns=`repeat(${Math.round(tot*2)},minmax(13px,1fr))`;
+  steps.forEach((s,i)=>{
+    const c=document.createElement('div');
+    c.className='cell '+(s.k?cls:'rest');
+    c.style.gridColumn=`span ${Math.max(1,Math.round(s.d*2))}`;
+    c.dataset.idx=`${drillIdx}-${rowKey}-${i}`;
+    const ob=((on[i]%16)+16)%16, whole=Math.abs(ob-Math.round(ob))<1e-9;
+    const ct=document.createElement('div');
+    ct.className='ct'+(whole&&Math.round(ob)%4===0?(Math.round(ob)===0?' one':' beat'):'');
+    ct.textContent=countLabel(on[i]);
+    c.append(ct);
+    if(s.k){
+      const n=document.createElement('div'); n.className='nn';
+      n.textContent=s.k.map(pretty).join(' ');
+      const f=document.createElement('div'); f.className='ff';
+      f.textContent=s.f?s.f.join(' '):'';
+      c.append(n,f);
+    }else{
+      const n=document.createElement('div');n.className='nn';n.style.color='var(--ink-3)';
+      n.textContent='—';c.append(n);
+    }
+    g.append(c);
+  });
+  return g;
+}
+
+function buildBeats(tot){
+  const b=document.createElement('div'); b.className='beats';
+  const lab=document.createElement('div'); lab.className='rowlab'; b.append(lab);
+  const bg=document.createElement('div'); bg.className='bgrid';
+  const beats=Math.round(tot/4);
+  bg.style.gridTemplateColumns=`repeat(${beats},1fr)`;
+  for(let i=0;i<beats;i++){
+    const s=document.createElement('span');
+    s.textContent=(i%4===0?`bar ${Math.floor(i/4)+1} · `:'')+(i%4+1);
+    bg.append(s);
+  }
+  b.append(bg); return b;
+}
+
+const WHITE=[0,2,4,5,7,9,11], BLACKAT={1:0,3:1,6:3,8:4,10:5};
+function buildKeyboard(rhSteps,lhSteps){
+  const used=new Map();
+  const gather=(steps,hand)=>{ if(!steps) return;
+    steps.forEach(s=>{ if(!s.k) return; s.k.forEach((n,j)=>{ if(!used.has(midi(n))) used.set(midi(n),{f:s.f?s.f[j]:'',hand}); }); }); };
+  gather(lhSteps,'lh'); gather(rhSteps,'rh');
+  if(!used.size) return null;
+  const ms=[...used.keys()];
+  let lo=Math.min(...ms), hi=Math.max(...ms);
+  lo=Math.floor(lo/12)*12; hi=Math.ceil((hi+1)/12)*12-1;
+  const wrap=document.createElement('div'); wrap.className='kbwrap';
+  const kb=document.createElement('div'); kb.className='kb';
+  const whites=[];
+  for(let m=lo;m<=hi;m++) if(WHITE.includes(m%12)) whites.push(m);
+  const wpct=100/whites.length;
+  whites.forEach((m,i)=>{
+    const u=used.get(m);
+    const d=document.createElement('div'); d.className='wk'+(u?' on'+(u.hand==='lh'?' lhk':''):'');
+    if(u&&u.f){const f=document.createElement('div');f.className='fg';f.textContent=u.f;d.append(f);}
+    if(m%12===0){const l=document.createElement('div');l.className='lbl';l.textContent='C'+(Math.floor(m/12)-1);d.append(l);}
+    kb.append(d);
+  });
+  for(let m=lo;m<=hi;m++){
+    if(WHITE.includes(m%12)) continue;
+    const below=whites.filter(w=>w<m).length;
+    const u=used.get(m);
+    const b=document.createElement('div');
+    b.className='bk'+(u?' on'+(u.hand==='lh'?' lhk':''):'');
+    b.style.left=(below*wpct)+'%';
+    if(u&&u.f){const f=document.createElement('div');f.className='fg';f.textContent=u.f;b.append(f);}
+    kb.append(b);
+  }
+  wrap.append(kb);
+  const key=document.createElement('div'); key.className='kbkey';
+  key.textContent='Every key this drill touches, with its finger number \u2014 red for the right hand, green for the left.';
+  wrap.append(key);
+  return wrap;
+}
+
+let liveTimers=[], liveBtn=null;
+function stopAll(){
+  stopFull();
+  liveTimers.forEach(t=>clearTimeout(t)); liveTimers=[];
+  document.querySelectorAll('.cell.lit').forEach(c=>c.classList.remove('lit'));
+  if(liveBtn){liveBtn.textContent='Play';liveBtn.classList.remove('on');liveBtn=null;}
+  if(ac){try{ac.close();}catch(e){} ac=null;}
+}
+
+function playDrill(d,i,btn){
+  const wasLive = liveBtn===btn;
+  stopAll(); if(wasLive) return;
+  liveBtn=btn; btn.textContent='Stop'; btn.classList.add('on');
+  const bpm=+document.getElementById('bpm').value;
+  const spb=60/bpm, sp16=spb/4;
+  const c=ctx(), t0=c.currentTime+.12;
+  let last=0;
+  [['rh',d.rh],['lh',d.lh]].forEach(([k,steps])=>{
+    if(!steps) return;
+    const on=stepsToOnsets(steps);
+    steps.forEach((s,si)=>{
+      const at=t0+on[si]*sp16, dur=s.d*sp16;
+      if(s.k) s.k.forEach(n=>ping(freq(n),at,dur, k==='lh'?.16:.2));
+      const el=document.querySelector(`[data-idx="${i}-${k}-${si}"]`);
+      if(el){
+        liveTimers.push(setTimeout(()=>el.classList.add('lit'),(on[si]*sp16)*1000+120));
+        liveTimers.push(setTimeout(()=>el.classList.remove('lit'),(on[si]*sp16+dur)*1000+120));
+      }
+      last=Math.max(last,on[si]*sp16+dur);
+    });
+  });
+  liveTimers.push(setTimeout(stopAll,last*1000+900));
+}
+
+/* ══ running order + whole-piece playback ════════════════ */
+const SECS=[
+ {id:'A',name:'Intro',                 bars:[1,8],  tag:'groove'},
+ {id:'B',name:'Verse',                 bars:[9,16], tag:'tune'},
+ {id:'C',name:'Verse, second half',    bars:[17,24],tag:'tune'},
+ {id:'D',name:'Chorus',                bars:[25,36],tag:'chorus'},
+ {id:'E',name:'Turnaround',            bars:[37,44],tag:'link'},
+ {id:'F',name:'Verse again',           bars:[45,60],tag:'repeat'},
+ {id:'G',name:'Chorus again',          bars:[61,72],tag:'repeat'},
+ {id:'H',name:'Break and last chorus', bars:[73,84],tag:'new'},
+ {id:'I',name:'Ending',                bars:[85,89],tag:'close'}];
+let ORDER=['A','B','C','D','E','F','G','H','I'];
+const $=id=>document.getElementById(id);
+const sec=id=>SECS.find(s=>s.id===id);
+const clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const mfreq=m=>440*Math.pow(2,(m-69)/12);
+
+/* -- chord naming, for the join readout -- */
+const PCN='C,C♯,D,D♯,E,F,F♯,G,G♯,A,A♯,B'.split(',');
+const CHORDS=[[[0,4,7],'major'],[[0,3,7],'minor'],[[0,3,7,10],'m7'],[[0,4,7,11],'maj7'],
+  [[0,4,7,10],'7'],[[0,7],'open 5th'],[[0,5,7],'sus4'],[[0,2,7],'sus2'],
+  [[0,4,7,9],'6'],[[0,3,7,9],'m6'],[[0,3,10],'m7 no 5th']];
+function chordName(pcs){
+  const set=[...new Set(pcs)].sort((a,b)=>a-b);
+  for(let r=0;r<12;r++){
+    const rel=[...new Set(set.map(p=>(p-r+12)%12))].sort((a,b)=>a-b);
+    for(const [t,lab] of CHORDS)
+      if(rel.length===t.length&&rel.every((v,k)=>v===t[k])) return PCN[r]+' '+lab;
+  }
+  return set.map(p=>PCN[p]).join('–');
+}
+function span(id){const s=sec(id);return[(s.bars[0]-1)*32,s.bars[1]*32];}
+function evs(id){const[a,b]=span(id);return FULL.filter(e=>e[0]>=a&&e[0]<b);}
+function opensOn(id){const e=evs(id),t=Math.min(...e.map(x=>x[0]));
+  return chordName(e.filter(x=>x[0]===t).flatMap(x=>x.slice(3)).map(m=>m%12));}
+function endsOn(id){const e=evs(id),t=Math.max(...e.map(x=>x[0]));
+  return chordName(e.filter(x=>x[0]<=t&&t<x[0]+x[1]).flatMap(x=>x.slice(3)).map(m=>m%12));}
+
+const JOINS={};
+
+function renderOrder(){
+  const row=$('orderRow'); row.innerHTML='';
+  ORDER.forEach((id,k)=>{
+    const s=sec(id), n=s.bars[1]-s.bars[0]+1;
+    const c=document.createElement('div');
+    c.className='chip';
+    c.innerHTML=`<div class="chip-h"><span class="chip-l">${id}</span>
+        <button class="mv" data-k="${k}" data-d="-1" aria-label="Move ${id} earlier"${k===0?' disabled':''}>←</button>
+        <button class="mv" data-k="${k}" data-d="1" aria-label="Move ${id} later"${k===ORDER.length-1?' disabled':''}>→</button></div>
+      <div class="chip-n">${s.name}</div>
+      <div class="chip-b">bars ${s.bars[0]}–${s.bars[1]} · ${n} bars</div>
+      <div class="chip-w">${s.tag}</div>`;
+    row.append(c);
+  });
+  row.querySelectorAll('.mv').forEach(b=>b.addEventListener('click',()=>{
+    const k=+b.dataset.k, d=+b.dataset.d, t=k+d;
+    if(t<0||t>=ORDER.length) return;
+    [ORDER[k],ORDER[t]]=[ORDER[t],ORDER[k]];
+    stopFull(); renderAll();
+  }));
+  document.querySelectorAll('.preset').forEach(p=>
+    p.classList.toggle('active',p.dataset.order===ORDER.join(',')));
+}
+
+function renderSeams(){
+  const box=$('seams'); box.innerHTML='';
+  for(let k=0;k<ORDER.length-1;k++){
+    const a=ORDER[k], b=ORDER[k+1], key=a+'→'+b;
+    const d=document.createElement('div'); d.className='seam';
+    d.innerHTML=`<div class="seam-j">${a} → ${b}</div>
+      <div class="seam-h"><b>${endsOn(a)}</b> into <b>${opensOn(b)}</b></div>
+      <div class="seam-t">${JOINS[key]||'Not a join the arrangement anticipates — listen to it before you commit. The chords on either side are shown to the left.'}</div>`;
+    box.append(d);
+  }
+}
+
+/* -- the rolled variant: same chords, staggered onsets, common release -- */
+const ROLLS=[];
+const _UNUSED=[
+ {a:224, b:256, drop:'all', add:[[55,0,24,2],[62,2,22,2],[67,4,20,2],[76,6,18,1],[83,8,16,1],[89,10,2,1],[88,12,12,1]]},
+ {a:512, b:544, drop:2, add:[[48,0,32,2],[55,2,30,2],[60,4,28,2]]},
+ {a:544, b:576, drop:2, add:[[55,0,32,2],[62,2,30,2],[67,4,28,2]]},
+ {a:576, b:608, drop:2, add:[[53,0,32,2],[57,2,30,2],[60,4,28,2]]},
+ {a:608, b:640, drop:2, add:[[52,0,32,2],[55,2,30,2],[59,4,28,2]]},
+ {a:1344,b:1376,drop:2, add:[[45,0,32,2],[52,3,29,2],[57,6,26,2]]}];
+let VARIANT='print', _rolled=null;
+function rolledScore(){
+  if(_rolled) return _rolled;
+  const out=FULL.filter(e=>!ROLLS.some(r=>e[0]>=r.a&&e[0]<r.b&&(r.drop==='all'||e[2]===r.drop)));
+  ROLLS.forEach(r=>r.add.forEach(([m,o,d,st])=>out.push([r.a+o,d,st,m])));
+  return _rolled=out.sort((p,q)=>p[0]-q[0]);
+}
+const srcScore=()=>VARIANT==='roll'?rolledScore():FULL;
+
+function buildTimeline(){
+  const src=srcScore(), ev=[], barMap=[]; let off=0;
+  ORDER.forEach(id=>{
+    const [a,b]=span(id);
+    src.forEach(e=>{ if(e[0]>=a&&e[0]<b) ev.push([e[0]-a+off, Math.min(e[1], b-e[0]), e[2], ...e.slice(3)]); });
+    for(let bar=sec(id).bars[0]; bar<=sec(id).bars[1]; bar++) barMap.push({bar,id});
+    off+=b-a;
+  });
+  ev.sort((p,q)=>p[0]-q[0]);
+  return {ev,len:off,barMap};
+}
+
+function paintTrack(tl){
+  const tr=$('fTrack'); tr.querySelectorAll('.pmark').forEach(n=>n.remove());
+  let acc=0;
+  ORDER.forEach((id,k)=>{
+    const [a,b]=span(id);
+    if(k>0){
+      const d=document.createElement('div');
+      d.className='pmark big'; d.style.left=(acc/tl.len*100)+'%';
+      d.innerHTML='<span>'+id+'</span>'; tr.append(d);
+    }
+    acc+=b-a;
+  });
+}
+
+let fullState=null, LOOP=false;
+function stopFull(){
+  if(!fullState) return;
+  clearInterval(fullState.sched); cancelAnimationFrame(fullState.raf);
+  fullState=null;
+  const b=$('fullBtn'); if(b){b.textContent='Play this order';b.classList.remove('on');}
+  $('fBar').textContent='—'; $('fSec').textContent='ready';
+  $('fFill').style.width='0'; $('fHead').style.left='0';
+  if(ac){try{ac.close();}catch(e){} ac=null;}
+}
+
+function playFull(){
+  if(fullState){stopFull();return;}
+  stopAll();
+  const tl=buildTimeline(); paintTrack(tl);
+  const btn=$('fullBtn'); btn.textContent='Stop'; btn.classList.add('on');
+  const sp=(60/(+$('bpm').value))/8, c=ctx(), t0=c.currentTime+.2, dur=tl.len*sp;
+  $('fTime').textContent='0:00 / '+clock(dur);
+  let i=0, cycle=0;
+  const sched=setInterval(()=>{
+    if(!fullState) return;
+    const ahead=c.currentTime-t0+1.5;
+    if(tl.ev.length) for(;;){
+      if(i>=tl.ev.length){
+        if(!LOOP) break;
+        cycle++; i=0;                                  // seamless wrap back to the top
+      }
+      const at=(tl.ev[i][0]+cycle*tl.len)*sp;
+      if(at>=ahead) break;
+      const e=tl.ev[i++], ms=e.slice(3);
+      const g=(e[2]===1?.17:.13)/Math.sqrt(ms.length);
+      ms.forEach(m=>ping(mfreq(m),t0+at,e[1]*sp,g));
+    }
+    if(!LOOP && i>=tl.ev.length && c.currentTime-t0>dur+1.2) stopFull();
+  },110);
+  const frame=()=>{
+    if(!fullState) return;
+    const elAll=Math.max(0,c.currentTime-t0);
+    const el=LOOP?elAll%dur:Math.min(elAll,dur), p=Math.min(1,el/dur);
+    const m=tl.barMap[Math.min(tl.barMap.length-1,Math.floor(el/sp/32))];
+    $('fBar').textContent=m.bar+' of 43';
+    $('fSec').textContent=m.id+' · '+sec(m.id).name
+      +(LOOP&&elAll>=dur?' · pass '+(Math.floor(elAll/dur)+1):'');
+    $('fTime').textContent=clock(el)+' / '+clock(dur);
+    $('fFill').style.width=(p*100)+'%'; $('fHead').style.left=(p*100)+'%';
+    fullState.raf=requestAnimationFrame(frame);
+  };
+  fullState={sched,raf:0};
+  fullState.raf=requestAnimationFrame(frame);
+}
+
+function renderAll(){ renderOrder(); renderSeams(); paintTrack(buildTimeline()); }
+document.querySelectorAll('.preset').forEach(p=>p.addEventListener('click',()=>{
+  ORDER=p.dataset.order.split(','); stopFull(); renderAll();
+}));
+$('fullBtn').addEventListener('click',playFull);
+$('loopBtn').addEventListener('click',()=>{
+  LOOP=!LOOP;
+  const b=$('loopBtn');
+  b.textContent=LOOP?'Loop on':'Loop off';
+  b.classList.toggle('on',LOOP);
+  b.setAttribute('aria-pressed',String(LOOP));
+});
+renderAll();
+
+const host=document.getElementById('sections');
+let di=0;
+SECTIONS.forEach(sec=>{
+  const s=document.createElement('section'); s.className='sec'; s.id=sec.id;
+  s.innerHTML=`<div class="sec-head"><span class="sec-letter">${sec.letter}</span>
+    <h2>${sec.title}</h2><span class="sec-bars">${sec.bars}</span></div>
+    <p class="sec-note">${sec.note}</p>`;
+  sec.drills.forEach(d=>{
+    const idx=di++;
+    const card=document.createElement('div'); card.className='drill';
+    const hl=d.hand==='both'?'Both hands':d.hand==='rh'?'Right hand':'Left hand';
+    const top=document.createElement('div'); top.className='drill-top';
+    top.innerHTML=`<span class="hand ${d.hand}">${hl}</span>
+      <span class="drill-name">${d.name}</span><span class="drill-bars">${d.bars}</span>`;
+    const btn=document.createElement('button'); btn.className='play'; btn.textContent='Play';
+    btn.addEventListener('click',()=>playDrill(d,idx,btn));
+    top.append(btn); card.append(top);
+
+    const body=document.createElement('div'); body.className='drill-body';
+    const gw=document.createElement('div'); gw.className='gridwrap';
+    const tot=Math.max(d.rh?total(d.rh):0, d.lh?total(d.lh):0);
+    gw.append(buildBeats(tot));
+    if(d.rh){const r=document.createElement('div');r.className='staffrow';
+      r.innerHTML='<div class="rowlab">RH</div>';r.append(buildGrid(d.rh,'rh',idx,'rh'));gw.append(r);}
+    if(d.lh){const r=document.createElement('div');r.className='staffrow';
+      r.innerHTML='<div class="rowlab">LH</div>';r.append(buildGrid(d.lh,'lh',idx,'lh'));gw.append(r);}
+    body.append(gw);
+    const kb=buildKeyboard(d.rh,d.lh);
+    if(kb) body.append(kb);
+    card.append(body);
+    if(d.warn){const w=document.createElement('div');w.className='warn';
+      w.innerHTML='<b>Not playable as written.</b> '+d.warn;card.append(w);}
+    if(d.substitution){const u=document.createElement('div');u.className='sub';
+      u.innerHTML='<b>What changed here.</b> '+d.substitution;card.append(u);}
+    if(d.tip){const p=document.createElement('p');p.className='tip';p.innerHTML=d.tip;card.append(p);}
+    s.append(card);
+  });
+  host.append(s);
+});
+
+const bpmEl=document.getElementById('bpm'), out=document.getElementById('bpmOut');
+const setOut=()=>{const v=+bpmEl.value;out.textContent=`♩=${v}`+(v>=115?' (full)':` (${Math.round(v/115*100)}%)`);};
+bpmEl.addEventListener('input',()=>{setOut();stopAll();}); setOut();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stopAll();});
+</script>

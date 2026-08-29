@@ -40,6 +40,75 @@ bars 42 to 56 are lowered to A so the whole piece sits on white keys.
 Practice page:
 https://koaha.github.io/musesheet/Wukong/celestial-symphony-solo.html
 
+### Mojito (Jay Chou)
+
+Kept in the original key rather than transposed. 89 bars, 4/4, quarter note
+= 115, in A minor. Only 52 of its 1121 notes are black keys, almost all G
+sharp and C sharp. All 89 bars are drilled across 40 exercises, both hands
+on one grid.
+
+Practice page:
+https://koaha.github.io/musesheet/Mojito/mojito.html
+
+### Tron Legacy, main theme (arr. Patrik Pietschmann)
+
+Kept in the original key of G minor. 97 bars, 4/4, quarter note = 105.
+Advanced. The left hand does not play until bar 29, so the first 28 bars are
+one hand alone. Bars 47 to 60 are the difficulty of the piece. Needs a full
+88-key piano: the bass reaches A sharp 0 in bar 94. All 97 bars are drilled
+across 38 exercises, both hands on one grid.
+
+Practice page:
+https://koaha.github.io/musesheet/Tron%20Legacy/tron-legacy.html
+
+### Interstellar, main theme (Hans Zimmer)
+
+The only piece here needing no compromise: 2086 notes, every one a white
+key, in the original key exactly as scored. 156 bars, 3/4, quarter note =
+100. One long crescendo from three notes a bar to twelve. All 156 bars are
+drilled across 55 exercises, both hands on one grid.
+
+Practice page:
+https://koaha.github.io/musesheet/Interstellar/interstellar.html
+
+### Hitman Ostinato (accompaniment study)
+
+Not the Hitman theme and not built from a human arrangement. The source file
+was auto-transcribed from audio: every note in it is a sixteenth, it uses 6
+of 12 pitch classes, and it never plays a G. That transcription caught the
+harmony and the accompaniment figure but no melody, so this page is a
+playable reduction of the backing rather than the tune. Useful as a
+left-hand and evenness study. 46 bars, 4/4, quarter note = 102, D minor.
+Bars 43 to 46 are written rather than transcribed, because the source sits
+on one chord and never resolves.
+
+Practice page:
+https://koaha.github.io/musesheet/Hitman%20Legacy/hitman-ostinato.html
+
+### Legacy Drive (original arrangement)
+
+The same four chords the Hitman transcription recovered, but at four times
+the harmonic pace: one chord per bar instead of one every four to six, 132
+beats per minute instead of 102, and 32 bars instead of 46. The left hand
+plays a 3-3-2 push which is what creates the forward motion. No melody, by
+choice. No hand ever spans more than a tenth.
+
+Practice page:
+https://koaha.github.io/musesheet/Hitman%20Legacy/legacy-drive.html
+
+### Ye Qu (Jay Chou)
+
+Built on the fullest of the three versions in the folder: the complete solo
+piano arrangement in the original key of A flat major / F minor. 81 bars
+including a pickup, 4/4, quarter note = 86, four flats. Advanced, and dense
+throughout. The melody is marked in gold on the page, identified by aligning
+this score bar by bar against the vocal staff of the separate
+voice-and-accompaniment version. The simplified version transposed to G
+major was not used.
+
+Practice page:
+https://koaha.github.io/musesheet/Ye%20Qu/ye-qu.html
+
 ## Repository layout
 
     index.html              library index, links to every page

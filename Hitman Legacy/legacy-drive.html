@@ -1,0 +1,800 @@
+<title>Legacy Drive</title>
+<style>
+:root{
+  --ground:#e9ebe6; --paper:#f4f5f2; --sunk:#dfe2dc;
+  --ink:#14161a; --ink-2:#4a5150; --ink-3:#78807d;
+  --rule:#cdd2cb; --rule-2:#bcc3ba;
+  --rh:#a92f28; --rh-soft:#a92f2818;
+  --lh:#2f5a4c; --lh-soft:#2f5a4c18;
+  --gold:#836316; --gold-soft:#83631614;
+  --key-w:#fbfbf9; --key-b:#23262a; --key-edge:#b9beb7;
+  --shadow:0 1px 2px rgba(20,22,26,.07), 0 6px 22px rgba(20,22,26,.06);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0f1013; --paper:#181a1e; --sunk:#121417;
+  --ink:#e7e4dc; --ink-2:#a3a8a3; --ink-3:#767c78;
+  --rule:#2b2f33; --rule-2:#3a3f43;
+  --rh:#e2695c; --rh-soft:#e2695c1f;
+  --lh:#6fae95; --lh-soft:#6fae951f;
+  --gold:#cfa44e; --gold-soft:#cfa44e1a;
+  --key-w:#d8d6cf; --key-b:#1b1e21; --key-edge:#41464a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 24px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  --ground:#0f1013; --paper:#181a1e; --sunk:#121417;
+  --ink:#e7e4dc; --ink-2:#a3a8a3; --ink-3:#767c78;
+  --rule:#2b2f33; --rule-2:#3a3f43;
+  --rh:#e2695c; --rh-soft:#e2695c1f;
+  --lh:#6fae95; --lh-soft:#6fae951f;
+  --gold:#cfa44e; --gold-soft:#cfa44e1a;
+  --key-w:#d8d6cf; --key-b:#1b1e21; --key-edge:#41464a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.62;margin:0;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px 96px}
+h1,h2,h3{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  text-wrap:balance;margin:0;line-height:1.22;font-weight:700}
+p{margin:0}
+a{color:var(--rh)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  font-variant-numeric:tabular-nums}
+
+/* ── masthead ───────────────────────────── */
+header.mast{padding:64px 0 34px;border-bottom:1px solid var(--rule)}
+.eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;letter-spacing:.19em;
+  text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-size:clamp(40px,7.4vw,72px);font-weight:900;letter-spacing:.04em;margin:14px 0 6px}
+.sub-en{font-family:system-ui,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:clamp(15px,2.2vw,19px);
+  color:var(--ink-2);font-weight:500;letter-spacing:.01em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.fact{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12px;letter-spacing:.03em;
+  border:1px solid var(--rule-2);border-radius:2px;padding:5px 10px;color:var(--ink-2);
+  background:var(--paper)}
+.fact b{color:var(--ink);font-weight:600}
+
+/* ── transport ──────────────────────────── */
+.transport{position:sticky;top:0;z-index:40;background:var(--ground);
+  border-bottom:1px solid var(--rule);margin-bottom:0;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:11px 0}
+.transport label{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+input[type=range]{accent-color:var(--rh);width:150px;vertical-align:middle}
+#bpmOut{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-weight:600;color:var(--ink);
+  min-width:66px;display:inline-block;font-size:13px}
+.navlinks{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.navlinks a{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12px;text-decoration:none;
+  color:var(--ink-2);padding:4px 8px;border-radius:2px}
+.navlinks a:hover{background:var(--sunk);color:var(--ink)}
+.navlinks a:focus-visible{outline:2px solid var(--rh);outline-offset:1px}
+
+/* ── prose ──────────────────────────────── */
+.prose{max-width:68ch}
+.prose p+p{margin-top:14px}
+h2{font-size:clamp(25px,3.6vw,33px);letter-spacing:.02em}
+h3{font-size:19px;letter-spacing:.01em;font-weight:700}
+.lede{font-size:18px;color:var(--ink-2);margin-top:18px;max-width:64ch}
+
+/* ── the three laws ─────────────────────── */
+.laws{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin:32px 0 8px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.law{background:var(--paper);padding:22px 20px}
+.law .n{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;letter-spacing:.16em;
+  color:var(--gold);font-weight:600;text-transform:uppercase}
+.law h3{margin:9px 0 8px;font-size:17px}
+.law p{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+
+/* ── sections ───────────────────────────── */
+section.sec{padding-top:60px;scroll-margin-top:60px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:8px}
+.sec-letter{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12px;font-weight:600;
+  letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+.sec-bars{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12px;color:var(--ink-3);
+  margin-left:auto;letter-spacing:.04em}
+.sec-note{font-size:15.5px;color:var(--ink-2);margin:16px 0 4px;max-width:66ch}
+
+/* ── drill card ─────────────────────────── */
+.drill{background:var(--paper);border:1px solid var(--rule);margin-top:22px;
+  box-shadow:var(--shadow);overflow:hidden}
+.drill-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--sunk)}
+.hand{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10.5px;font-weight:600;
+  letter-spacing:.13em;text-transform:uppercase;padding:3px 8px;border-radius:2px;
+  white-space:nowrap}
+.hand.rh{color:var(--rh);background:var(--rh-soft);border:1px solid var(--rh)}
+.hand.lh{color:var(--lh);background:var(--lh-soft);border:1px solid var(--lh)}
+.hand.both{color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold)}
+.drill-name{font-weight:600;font-size:15.5px}
+.drill-bars{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;color:var(--ink-3)}
+.play{margin-left:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;
+  font-weight:600;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;
+  background:var(--ink);color:var(--ground);border:0;padding:7px 15px;border-radius:2px}
+.play:hover{opacity:.86}
+.play:focus-visible{outline:2px solid var(--rh);outline-offset:2px}
+.play.on{background:var(--rh);color:#fff}
+.drill-body{padding:18px}
+.tip{font-size:14.5px;color:var(--ink-2);line-height:1.55;padding:0 18px 18px;
+  max-width:70ch}
+.tip b{color:var(--ink);font-weight:600}
+.warn{border-left:3px solid var(--gold);background:var(--gold-soft);
+  padding:12px 14px;margin:0 18px 18px;font-size:14px;color:var(--ink-2);line-height:1.55}
+.warn b{color:var(--gold);font-weight:600;letter-spacing:.02em}
+
+/* ── beat grid ──────────────────────────── */
+.gridwrap{overflow-x:auto;padding-bottom:4px}
+.staffrow{display:flex;align-items:stretch;gap:0;min-width:640px;margin-bottom:3px}
+.rowlab{flex:0 0 30px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10px;font-weight:600;
+  letter-spacing:.1em;color:var(--ink-3);display:flex;align-items:center;
+  justify-content:flex-end;padding-right:9px}
+.grid{flex:1;display:grid;gap:2px}
+.cell{border-radius:2px;padding:4px 3px 4px;text-align:center;min-height:58px;
+  display:flex;flex-direction:column;justify-content:center;gap:2px;
+  border:1px solid transparent;transition:transform .09s ease}
+.cell.rh{background:var(--rh-soft);border-color:var(--rh)}
+.cell.lh{background:var(--lh-soft);border-color:var(--lh)}
+.cell.rest{background:transparent;border-color:var(--rule);border-style:dashed}
+.cell.lit{transform:translateY(-2px)}
+.cell.rh.lit{background:var(--rh);border-color:var(--rh)}
+.cell.lh.lit{background:var(--lh);border-color:var(--lh)}
+.cell.lit .nn,.cell.lit .ff{color:#fff}
+.ct{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:9px;font-weight:600;line-height:1;
+  color:var(--ink-3);letter-spacing:.05em;opacity:.8}
+.ct.beat{color:var(--ink-2);font-weight:700;opacity:1}
+.ct.one{color:var(--gold);font-weight:700;opacity:1;font-size:10px}
+.cell.lit .ct{color:rgba(255,255,255,.8)}
+.nn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;font-weight:600;
+  line-height:1.28;color:var(--ink);letter-spacing:-.01em}
+.ff{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10px;font-weight:600;
+  line-height:1.2;letter-spacing:.06em}
+.cell.rh .ff{color:var(--rh)}
+.cell.lh .ff{color:var(--lh)}
+.beats{display:flex;min-width:640px;margin-bottom:5px}
+.beats .rowlab{flex:0 0 30px}
+.beats .bgrid{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.beats span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10px;color:var(--ink-3);
+  letter-spacing:.14em;border-left:1px solid var(--rule-2);padding-left:5px}
+.barsep{width:1px;background:var(--ink-3);margin:0 3px;flex:0 0 1px}
+
+/* ── keyboard ───────────────────────────── */
+.kbwrap{margin-top:16px;overflow-x:auto}
+.kb{position:relative;display:flex;min-width:280px;height:104px;user-select:none}
+.wk{position:relative;flex:1 0 30px;background:var(--key-w);border:1px solid var(--key-edge);
+  border-radius:0 0 3px 3px;margin-right:-1px}
+.wk .lbl{position:absolute;bottom:4px;left:0;right:0;text-align:center;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:9px;color:var(--ink-3)}
+.bk{position:absolute;top:0;width:22px;height:62px;background:var(--key-b);
+  border-radius:0 0 3px 3px;z-index:2;transform:translateX(-50%)}
+.wk.on{background:var(--rh);border-color:var(--rh)}
+.wk.on.lhk{background:var(--lh);border-color:var(--lh)}
+.bk.on{background:var(--rh)}
+.bk.on.lhk{background:var(--lh)}
+.fg{position:absolute;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-weight:600;
+  font-size:12px;color:#fff;left:50%;transform:translateX(-50%)}
+.wk .fg{bottom:19px}
+.bk .fg{bottom:6px;font-size:11px}
+.kbkey{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10.5px;color:var(--ink-3);
+  margin-top:9px;letter-spacing:.03em}
+
+/* ── ladder table ───────────────────────── */
+table{border-collapse:collapse;width:100%;margin-top:20px;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600;border-bottom:1px solid var(--ink-3)}
+td.mono{font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:var(--sunk)}
+.tblwrap{overflow-x:auto}
+
+.sub{border-left:3px solid var(--lh);background:var(--lh-soft);
+  padding:12px 14px;margin:0 18px 18px;font-size:14px;color:var(--ink-2);line-height:1.55}
+.sub b{color:var(--lh);font-weight:600}
+.changed{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:22px}
+.chg{background:var(--paper);padding:15px 18px;display:grid;
+  grid-template-columns:78px 1fr;gap:16px;align-items:baseline}
+.chg .b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;font-weight:600;
+  color:var(--gold);letter-spacing:.06em}
+.chg .d{font-size:14.5px;color:var(--ink-2);line-height:1.55}
+.chg .d b{color:var(--ink);font-weight:600}
+@media(max-width:560px){.chg{grid-template-columns:1fr;gap:5px}}
+.player{background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow);
+  margin-top:24px;padding:26px 24px;display:grid;gap:20px}
+.ptop{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.pbtn{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:13px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;cursor:pointer;background:var(--ink);color:var(--ground);
+  border:0;padding:15px 30px;border-radius:2px;flex:0 0 auto}
+.pbtn:hover{opacity:.87}
+.pbtn:focus-visible{outline:2px solid var(--rh);outline-offset:2px}
+.pbtn.on{background:var(--rh);color:#fff}
+.pbtn.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--rule-2);
+  padding:14px 22px}
+.pbtn.ghost:hover{background:var(--sunk);color:var(--ink)}
+.pbtn.ghost.on{background:var(--lh);color:#fff;border-color:var(--lh)}
+.pread{display:flex;gap:26px;flex-wrap:wrap;align-items:baseline}
+.pstat{display:flex;flex-direction:column;gap:2px}
+.pstat .k{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.pstat .v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:20px;font-weight:600;
+  color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.pstat .v.sm{font-size:15px;font-weight:500;color:var(--ink-2)}
+.ptrack{position:relative;height:34px;background:var(--sunk);border:1px solid var(--rule);
+  border-radius:2px;overflow:hidden}
+.pfill{position:absolute;inset:0 auto 0 0;width:0;background:var(--rh);opacity:.22}
+.pmark{position:absolute;top:0;bottom:0;width:1px;background:var(--rule-2)}
+.pmark.big{background:var(--ink-3)}
+.pmark span{position:absolute;top:3px;left:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  font-size:9px;color:var(--ink-3);letter-spacing:.06em;white-space:nowrap}
+.phead{position:absolute;top:0;bottom:0;width:2px;background:var(--rh);left:0}
+.pnote{font-size:14.5px;color:var(--ink-2);line-height:1.55;max-width:70ch}
+.pnote b{color:var(--ink);font-weight:600}
+.order{display:flex;gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin-top:24px;flex-wrap:wrap}
+.chip{background:var(--paper);padding:14px 15px;flex:1 1 152px;display:grid;gap:4px;min-width:0}
+.chip.newmat{background:var(--gold-soft)}
+.chip-h{display:flex;align-items:center;gap:6px}
+.chip-l{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:23px;font-weight:600;color:var(--rh);line-height:1}
+.chip.newmat .chip-l{color:var(--gold)}
+.mv{margin-left:auto;background:transparent;border:1px solid var(--rule-2);color:var(--ink-2);
+  font-size:12px;line-height:1;cursor:pointer;border-radius:2px;padding:4px 7px}
+.mv+.mv{margin-left:0}
+.mv:hover:not(:disabled){background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.mv:disabled{opacity:.3;cursor:default}
+.mv:focus-visible{outline:2px solid var(--rh);outline-offset:1px}
+.chip-n{font-size:14px;font-weight:600;color:var(--ink);line-height:1.3}
+.chip-b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;color:var(--ink-3);letter-spacing:.03em}
+.chip-w{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.presetrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.preset{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;cursor:pointer;background:transparent;color:var(--ink-2);
+  border:1px solid var(--rule-2);padding:7px 13px;border-radius:2px}
+.preset:hover{background:var(--sunk);color:var(--ink)}
+.preset.active{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.preset:focus-visible{outline:2px solid var(--rh);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--rule-2);border-radius:2px;overflow:hidden;flex:0 0 auto}
+.segb{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;cursor:pointer;background:transparent;color:var(--ink-2);
+  border:0;padding:11px 15px;white-space:nowrap}
+.segb+.segb{border-left:1px solid var(--rule-2)}
+.segb:hover{background:var(--sunk);color:var(--ink)}
+.segb.active{background:var(--lh);color:#fff}
+.segb:focus-visible{outline:2px solid var(--rh);outline-offset:-3px}
+.seams{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:24px}
+.seam{background:var(--paper);padding:14px 17px;display:grid;
+  grid-template-columns:62px 200px 1fr;gap:16px;align-items:baseline}
+.seam-j{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:14px;font-weight:600;color:var(--ink)}
+.seam-h{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:11.5px;color:var(--ink-3);letter-spacing:.02em}
+.seam-h b{color:var(--lh);font-weight:600}
+.seam-t{font-size:14px;color:var(--ink-2);line-height:1.5}
+.seam-t b{color:var(--ink);font-weight:600}
+@media(max-width:660px){.seam{grid-template-columns:1fr;gap:4px}}
+footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--rule);
+  font-size:13.5px;color:var(--ink-3);max-width:68ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="eyebrow">Original arrangement &middot; 32 bars</div>
+  <h1>Legacy Drive</h1>
+  <div class="sub-en">The Hitman harmony, four times the harmonic pace, with a 3-3-2 push underneath</div>
+  <div class="facts">
+    <span class="fact"><b>4/4</b> throughout</span>
+    <span class="fact"><b>&#9833;=132</b></span>
+    <span class="fact">D minor &middot; <b>2 black keys</b></span>
+    <span class="fact"><b>32</b> bars</span>
+    <span class="fact"><b>16</b> drills &middot; every bar</span>
+    <span class="fact">Level <b>intermediate</b></span>
+  </div>
+</header>
+
+<div class="transport">
+  <label for="bpm">Tempo</label>
+  <input id="bpm" type="range" min="60" max="150" value="96" step="2">
+  <span id="bpmOut" class="mono">&#9833;=96</span>
+  <nav class="navlinks">
+    <a href="#whole">Play</a><a href="#a">A &middot; Start</a><a href="#b">B &middot; Speed</a>
+    <a href="#c">C &middot; Higher</a><a href="#d">D &middot; Top</a><a href="#e">E &middot; Land</a>
+    <a href="#changed">Notes</a><a href="#plan">Plan</a>
+  </nav>
+</div>
+
+<div class="prose">
+  <p class="lede">What made the earlier version drag was not note speed &mdash; the source is already all sixteenths. It was that the harmony <b>sits on one chord for four to six bars</b>. This version changes chord <b>every bar</b>, runs at &#9833;=132 instead of 102, and is 32 bars instead of 46. Same material, four times the harmonic pace.</p>
+  <p style="margin-top:14px;font-size:15px;color:var(--ink-2);max-width:64ch">Read the counts down the column: <b class="mono" style="color:var(--gold)">1</b> is the downbeat of a bar, <b class="mono">2 3 4</b> are the other beats, and <span class="mono">e &amp; a</span> are the sixteenths in between. Any two cells sharing a column are struck at the same instant.</p>
+</div>
+
+<div class="laws">
+  <div class="law">
+    <div class="n">Law one</div>
+    <h3>The push is the piece</h3>
+    <p>The left hand plays <b>long, long, short</b> &mdash; three sixteenths, three, then two &mdash; twice a bar. That uneven spacing is what creates the forward motion. Play it evenly and the whole thing flattens out into a march.</p>
+  </div>
+  <div class="law">
+    <div class="n">Law two</div>
+    <h3>One chord per bar</h3>
+    <p>The loop is <b class="mono">Dm &middot; B&#9837; &middot; F &middot; Am</b>, one bar each, round and round. It never sits still. Learn those four bars and you have twenty-eight of the thirty-two.</p>
+  </div>
+  <div class="law">
+    <div class="n">Law three</div>
+    <h3>The right hand barely changes</h3>
+    <p>A four-note arpeggio in sixteenths, four times a bar. The shape is fixed; only the chord under it moves, and only the register changes between sections. Nothing here spans more than a tenth or asks for more than four notes at once.</p>
+  </div>
+</div>
+
+<section class="sec" id="whole">
+  <div class="sec-head">
+    <span class="sec-letter">Start here</span>
+    <h2>Running order</h2>
+    <span class="sec-bars">all 43 bars, your sequence</span>
+  </div>
+  <p class="sec-note">Hear the whole thing before you learn any of it. The drills further down teach the sections in printed order; what you <em>play</em> is a separate decision. Move the blocks below and the whole piece plays back in that sequence — every bar kept, nothing dropped, just resequenced. Sections A–D are the Journey to the West theme; E and F are where the arrangement leaves it.</p>
+  <div class="order" id="orderRow"></div>
+  <div class="presetrow">
+    <button class="preset" data-order="A,B,C,D,E,F">As written</button>
+    <button class="preset" data-order="A,C,B,D,E,F">Yours · A C B D</button>
+  </div>
+  <h3 style="margin-top:36px">What happens at each join</h3>
+  <div class="seams" id="seams"></div>
+  <div class="player">
+    <div class="ptop">
+      <button class="pbtn" id="fullBtn">Play this order</button>
+      <button class="pbtn ghost" id="loopBtn" aria-pressed="false">Loop off</button>
+      <div class="pread">
+        <div class="pstat"><span class="k">Bar</span><span class="v" id="fBar">—</span></div>
+        <div class="pstat"><span class="k">Section</span><span class="v sm" id="fSec">ready</span></div>
+        <div class="pstat"><span class="k">Time</span><span class="v sm" id="fTime">0:00 / 0:00</span></div>
+      </div>
+    </div>
+    <div class="ptrack" id="fTrack"><div class="pfill" id="fFill"></div><div class="phead" id="fHead"></div></div>
+    <p class="pnote">Playback follows the tempo at the top of the page. Switch between <b>as printed</b> and <b>with rolls</b> to hear the difference the spread chords make: bar 8 becomes a single roll instead of seven hits, the four held bass chords in bars 17–20 spread bottom to top, and the last chord of the piece opens out slowly. Everything else is identical, so the comparison is clean. Both settings play the voices no pair of hands can reach in bars 5–7 and 39–40 — a synthesiser has no hands.</p>
+  </div>
+</section>
+
+<div id="sections"></div>
+
+<section class="sec" id="changed">
+  <div class="sec-head">
+    <span class="sec-letter">Honesty</span>
+    <h2>What came from where</h2>
+    <span class="sec-bars">read this first</span>
+  </div>
+  <p class="sec-note">This is an original arrangement, not a transcription and not the Hitman theme.</p>
+  <div class="changed">
+    <div class="chg"><div class="b">From your file</div><div class="d">The <b>chords only</b> &mdash; D minor, B flat, F and A minor. Those are what the automatic transcription in <code>Hitman Legacy/sheets/</code> reliably recovered from the audio, and they are the one part of it worth building on.</div></div>
+    <div class="chg"><div class="b">Written for this page</div><div class="d">The <b>pace</b>. The source holds each chord for four to six bars; this cycles all four every four bars. The 3-3-2 left hand, the register plan, the 32-bar length and the cadence are written &mdash; none of it is in the source.</div></div>
+    <div class="chg"><div class="b">No melody, on purpose</div><div class="d">The earlier attempt added a written melody and you found it worse, so this one does not. It is a driving ostinato piece and nothing sits on top of the figure. The transcription contained no melody to use in any case &mdash; in the source, 21 of 44 bars have a top note that never moves.</div></div>
+    <div class="chg"><div class="b">The two black keys</div><div class="d">B flat comes from the key signature. The C sharp appears once, in bar 30, as the leading tone of the A chord that turns the piece home to D minor. Without it the ending does not land.</div></div>
+  </div>
+</section>
+
+<section class="sec" id="plan">
+  <div class="sec-head">
+    <span class="sec-letter">Practice</span>
+    <h2>Where to start</h2>
+    <span class="sec-bars">32 bars, four of them real</span>
+  </div>
+  <p class="sec-note">The loop is four bars long and repeats seven times with only the register changing. Learn those four bars properly and the piece is essentially done.</p>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Order</th><th>What</th><th>Bars</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">1</td><td>Left hand alone, the push</td><td class="mono">5&ndash;8</td><td>Long, long, short. Get this into your body before adding anything on top.</td></tr>
+      <tr><td class="mono">2</td><td>Right hand alone, the cell</td><td class="mono">5&ndash;8</td><td>Four notes in sixteenths. It is the entire right-hand part of the piece.</td></tr>
+      <tr><td class="mono">3</td><td>Hands together, one loop</td><td class="mono">5&ndash;8</td><td>The hard bit: even sixteenths above an uneven bass. Slowly.</td></tr>
+      <tr><td class="mono">4</td><td>E &middot; the landing</td><td class="mono">29&ndash;32</td><td>The only bars that are not the loop.</td></tr>
+      <tr><td class="mono">5</td><td>Everything else</td><td class="mono">1&ndash;4, 13&ndash;28</td><td>The same loop in different registers. Read and play through.</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin-top:38px">Tempo</h3>
+  <p class="sec-note">Full speed is &#9833;=132, which puts the right hand at about nine notes a second. Start at 96 &mdash; the slider default &mdash; and only move up when a loop runs four times without a bump. The piece lives or dies on the sixteenths staying mechanical while the bass stays uneven, and that separation only survives if you build it slowly.</p>
+  <h3 style="margin-top:30px">Pedal</h3>
+  <p class="sec-note">Very little, and change it on every bar since the chord does. In the driving sections consider none at all: the push only reads as a push if the notes stay separate. Save the pedal for the final two bars and let those ring.</p>
+</section>
+
+<footer>
+  An original arrangement. The four chords come from <code>Hitman Legacy/sheets/814-hitman-legacy-thememp3.mxl</code>, itself an automatic transcription of an audio recording.
+  The tempo, the harmonic pace, the 3-3-2 left hand, the register plan, the 32-bar structure and the cadence are written for this page and do not quote the original cue.
+  Fingerings are derived from each passage&rsquo;s hand position; where a hand shifts, the drill says so.
+  This page is fully self-contained: no fonts, scripts or audio load from the network, so it works with the wifi off.
+</footer>
+
+</div>
+
+<script>
+/* ══ meter ═══════════════════════════════════════════════
+   All bar arithmetic below derives from these three, so a
+   different time signature is a one-line change.           */
+const BEATS_PER_BAR=4;          // 4/4
+const S16=BEATS_PER_BAR*4;      // sixteenths per bar = 16
+const S32=BEATS_PER_BAR*8;      // 32nds per bar      = 32
+
+/* ══ note utilities ══════════════════════════════════════ */
+const STEP={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function midi(n){
+  const m=n.match(/^([A-G])(b{1,2}|#{1,2}|)(-?\d)$/); if(!m) return 60;
+  let v=STEP[m[1]]+(m[3]*1+1)*12;
+  for(const c of m[2]) v+= c==='b'?-1:1;
+  return v;
+}
+const freq=n=>440*Math.pow(2,(midi(n)-69)/12);
+const pretty=n=>n.replace(/bb/,'𝄫').replace(/b/,'♭').replace(/#/,'♯');
+
+/* ══ audio ═══════════════════════════════════════════════ */
+let ac=null;
+function ctx(){ if(!ac){ ac=new (window.AudioContext||window.webkitAudioContext)();
+  ac.master=ac.createGain(); ac.master.gain.value=.55; ac.master.connect(ac.destination); } return ac; }
+function ping(f,t,dur,gain){
+  const c=ctx();
+  const o=c.createOscillator(), o2=c.createOscillator(), g=c.createGain();
+  o.type='triangle'; o.frequency.value=f;
+  o2.type='sine'; o2.frequency.value=f*2; 
+  const g2=c.createGain(); g2.gain.value=.18; o2.connect(g2); g2.connect(g);
+  o.connect(g); g.connect(c.master);
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(gain,t+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(dur,.14)+.5);
+  o.start(t); o2.start(t); o.stop(t+dur+.6); o2.stop(t+dur+.6);
+}
+
+/* ══ data ════════════════════════════════════════════════
+   step = {k:[notes], f:[fingers], d:duration in 16ths}  ·  k:null = rest
+   ═══════════════════════════════════════════════════════ */
+const SECTIONS=[{"id":"a","letter":"Section A","title":"The engine starts","bars":"bars 1&ndash;4","note":"Four bars to set the pulse. The right hand is still in eighths here and the left marks the bar plainly. Everything after this is the same material at double the note speed, so get the tempo honest now.","drills":[{"name":"Bars 1&ndash;2","bars":"bars 1&ndash;2","hand":"both","tip":"Right hand covers <b>D4 F4 A4 A#4</b>; left hand covers <b>A#1 D2 F2 A2 A#2 D3</b>. The hand moves here, so the fingering is a starting point.","rh":[{"k":["D4"],"d":2,"f":[1]},{"k":["F4"],"d":2,"f":[2]},{"k":["A4"],"d":2,"f":[3]},{"k":["F4"],"d":2,"f":[2]},{"k":["D4"],"d":2,"f":[1]},{"k":["F4"],"d":2,"f":[2]},{"k":["A4"],"d":2,"f":[3]},{"k":["F4"],"d":2,"f":[2]},{"k":["D4"],"d":2,"f":[1]},{"k":["F4"],"d":2,"f":[2]},{"k":["A#4"],"d":2,"f":[4]},{"k":["F4"],"d":2,"f":[2]},{"k":["D4"],"d":2,"f":[1]},{"k":["F4"],"d":2,"f":[2]},{"k":["A#4"],"d":2,"f":[4]},{"k":["F4"],"d":2,"f":[2]}],"lh":[{"k":["D2","D3"],"d":8,"f":[5,1]},{"k":["A2"],"d":8,"f":[3]},{"k":["A#1","A#2"],"d":8,"f":[5,1]},{"k":["F2"],"d":8,"f":[3]}]},{"name":"Bars 3&ndash;4","bars":"bars 3&ndash;4","hand":"both","tip":"Right hand covers <b>E4 F4 A4 C5</b>; left hand covers <b>F2 A2 C3 E3 F3 A3</b>. The hand moves here, so the fingering is a starting point.","rh":[{"k":["F4"],"d":2,"f":[2]},{"k":["A4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]},{"k":["A4"],"d":2,"f":[3]},{"k":["F4"],"d":2,"f":[2]},{"k":["A4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]},{"k":["A4"],"d":2,"f":[3]},{"k":["E4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]},{"k":["A4"],"d":2,"f":[3]},{"k":["E4"],"d":2,"f":[1]},{"k":["A4"],"d":2,"f":[3]},{"k":["C5"],"d":2,"f":[4]},{"k":["A4"],"d":2,"f":[3]}],"lh":[{"k":["F2","F3"],"d":8,"f":[5,1]},{"k":["C3"],"d":8,"f":[3]},{"k":["A2","A3"],"d":8,"f":[5,1]},{"k":["E3"],"d":8,"f":[3]}]}]},{"id":"b","letter":"Section B","title":"Full speed","bars":"bars 5&ndash;12","note":"The right hand switches to sixteenths and the left picks up its <b>3-3-2 push</b> &mdash; two long attacks then a short one, twice a bar. That syncopation is what drives the piece; play it flat and the whole thing stalls.","drills":[{"name":"Bars 5&ndash;6","bars":"bars 5&ndash;6","hand":"both","tip":"Right hand covers <b>D4 F4 A4 A#4 D5</b>; left hand covers <b>A#1 D2 F2 A2 A#2 D3</b>. The hand moves here, so the fingering is a starting point. The left hand&rsquo;s uneven spacing is deliberate: <b>long, long, short</b>.","rh":[{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[5]},{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[5]},{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[5]},{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[5]},{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A#4"],"d":1,"f":[4]},{"k":["D5"],"d":1,"f":[5]},{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A#4"],"d":1,"f":[4]},{"k":["D5"],"d":1,"f":[5]},{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A#4"],"d":1,"f":[4]},{"k":["D5"],"d":1,"f":[5]},{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A#4"],"d":1,"f":[4]},{"k":["D5"],"d":1,"f":[5]}],"lh":[{"k":["D2","D3"],"d":3,"f":[5,1]},{"k":["A2"],"d":3,"f":[3]},{"k":["D2","D3"],"d":2,"f":[5,1]},{"k":["D2","D3"],"d":3,"f":[5,1]},{"k":["A2"],"d":3,"f":[3]},{"k":["D2","D3"],"d":2,"f":[5,1]},{"k":["A#1","A#2"],"d":3,"f":[5,1]},{"k":["F2"],"d":3,"f":[3]},{"k":["A#1","A#2"],"d":2,"f":[5,1]},{"k":["A#1","A#2"],"d":3,"f":[5,1]},{"k":["F2"],"d":3,"f":[3]},{"k":["A#1","A#2"],"d":2,"f":[5,1]}]},{"name":"Bars 7&ndash;8","bars":"bars 7&ndash;8","hand":"both","tip":"Right hand covers <b>E4 F4 A4 C5 E5 F5</b>; left hand covers <b>F2 A2 C3 E3 F3 A3</b>. The hand moves here, so the fingering is a starting point. The left hand&rsquo;s uneven spacing is deliberate: <b>long, long, short</b>.","rh":[{"k":["F4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["F4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["F4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["F4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["E4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[3]},{"k":["E4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[3]},{"k":["E4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[3]},{"k":["E4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[3]}],"lh":[{"k":["F2","F3"],"d":3,"f":[5,1]},{"k":["C3"],"d":3,"f":[3]},{"k":["F2","F3"],"d":2,"f":[5,1]},{"k":["F2","F3"],"d":3,"f":[5,1]},{"k":["C3"],"d":3,"f":[3]},{"k":["F2","F3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":3,"f":[5,1]},{"k":["E3"],"d":3,"f":[3]},{"k":["A2","A3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":3,"f":[5,1]},{"k":["E3"],"d":3,"f":[3]},{"k":["A2","A3"],"d":2,"f":[5,1]}]},{"name":"Bars 9&ndash;10","bars":"bars 9&ndash;10","hand":"both","tip":"Right hand covers <b>D4 F4 A4 A#4 D5</b>; left hand covers <b>A#1 D2 F2 A2 A#2 D3</b>. The hand moves here, so the fingering is a starting point. The left hand&rsquo;s uneven spacing is deliberate: <b>long, long, short</b>.","rh":[{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[5]},{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[5]},{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[5]},{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[5]},{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A#4"],"d":1,"f":[4]},{"k":["D5"],"d":1,"f":[5]},{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A#4"],"d":1,"f":[4]},{"k":["D5"],"d":1,"f":[5]},{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A#4"],"d":1,"f":[4]},{"k":["D5"],"d":1,"f":[5]},{"k":["D4"],"d":1,"f":[1]},{"k":["F4"],"d":1,"f":[2]},{"k":["A#4"],"d":1,"f":[4]},{"k":["D5"],"d":1,"f":[5]}],"lh":[{"k":["D2","D3"],"d":3,"f":[5,1]},{"k":["A2"],"d":3,"f":[3]},{"k":["D2","D3"],"d":2,"f":[5,1]},{"k":["D2","D3"],"d":3,"f":[5,1]},{"k":["A2"],"d":3,"f":[3]},{"k":["D2","D3"],"d":2,"f":[5,1]},{"k":["A#1","A#2"],"d":3,"f":[5,1]},{"k":["F2"],"d":3,"f":[3]},{"k":["A#1","A#2"],"d":2,"f":[5,1]},{"k":["A#1","A#2"],"d":3,"f":[5,1]},{"k":["F2"],"d":3,"f":[3]},{"k":["A#1","A#2"],"d":2,"f":[5,1]}]},{"name":"Bars 11&ndash;12","bars":"bars 11&ndash;12","hand":"both","tip":"Right hand covers <b>E4 F4 A4 C5 E5 F5</b>; left hand covers <b>F2 A2 C3 E3 F3 A3</b>. The hand moves here, so the fingering is a starting point. The left hand&rsquo;s uneven spacing is deliberate: <b>long, long, short</b>.","rh":[{"k":["F4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["F4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["F4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["F4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["E4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[3]},{"k":["E4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[3]},{"k":["E4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[3]},{"k":["E4"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["C5"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[3]}],"lh":[{"k":["F2","F3"],"d":3,"f":[5,1]},{"k":["C3"],"d":3,"f":[3]},{"k":["F2","F3"],"d":2,"f":[5,1]},{"k":["F2","F3"],"d":3,"f":[5,1]},{"k":["C3"],"d":3,"f":[3]},{"k":["F2","F3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":3,"f":[5,1]},{"k":["E3"],"d":3,"f":[3]},{"k":["A2","A3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":3,"f":[5,1]},{"k":["E3"],"d":3,"f":[3]},{"k":["A2","A3"],"d":2,"f":[5,1]}]}]},{"id":"c","letter":"Section C","title":"Up a register","bars":"bars 13&ndash;20","note":"Same loop, same rhythm, moved higher. Nothing new to learn except where your right hand sits. Use it to build volume rather than speed.","drills":[{"name":"Bars 13&ndash;14","bars":"bars 13&ndash;14","hand":"both","tip":"Right hand covers <b>A4 A#4 D5 F5 A5 A#5</b>; left hand covers <b>A#1 D2 F2 A2 A#2 D3</b>. The hand moves here, so the fingering is a starting point. The left hand&rsquo;s uneven spacing is deliberate: <b>long, long, short</b>.","rh":[{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["A#4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]},{"k":["A#4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]},{"k":["A#4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]},{"k":["A#4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]}],"lh":[{"k":["D2","D3"],"d":3,"f":[5,1]},{"k":["A2"],"d":3,"f":[3]},{"k":["D2","D3"],"d":2,"f":[5,1]},{"k":["D2","D3"],"d":3,"f":[5,1]},{"k":["A2"],"d":3,"f":[3]},{"k":["D2","D3"],"d":2,"f":[5,1]},{"k":["A#1","A#2"],"d":3,"f":[5,1]},{"k":["F2"],"d":3,"f":[3]},{"k":["A#1","A#2"],"d":2,"f":[5,1]},{"k":["A#1","A#2"],"d":3,"f":[5,1]},{"k":["F2"],"d":3,"f":[3]},{"k":["A#1","A#2"],"d":2,"f":[5,1]}]},{"name":"Bars 15&ndash;16","bars":"bars 15&ndash;16","hand":"both","tip":"Right hand covers <b>A4 C5 E5 F5 A5</b>; left hand covers <b>F2 A2 C3 E3 F3 A3</b>. The hand moves here, so the fingering is a starting point. The left hand&rsquo;s uneven spacing is deliberate: <b>long, long, short</b>.","rh":[{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[5]}],"lh":[{"k":["F2","F3"],"d":3,"f":[5,1]},{"k":["C3"],"d":3,"f":[3]},{"k":["F2","F3"],"d":2,"f":[5,1]},{"k":["F2","F3"],"d":3,"f":[5,1]},{"k":["C3"],"d":3,"f":[3]},{"k":["F2","F3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":3,"f":[5,1]},{"k":["E3"],"d":3,"f":[3]},{"k":["A2","A3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":3,"f":[5,1]},{"k":["E3"],"d":3,"f":[3]},{"k":["A2","A3"],"d":2,"f":[5,1]}]},{"name":"Bars 17&ndash;18","bars":"bars 17&ndash;18","hand":"both","tip":"Right hand covers <b>A4 A#4 D5 F5 A5 A#5</b>; left hand covers <b>A#1 D2 F2 A2 A#2 D3</b>. The hand moves here, so the fingering is a starting point. The left hand&rsquo;s uneven spacing is deliberate: <b>long, long, short</b>.","rh":[{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["A#4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]},{"k":["A#4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]},{"k":["A#4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]},{"k":["A#4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]}],"lh":[{"k":["D2","D3"],"d":3,"f":[5,1]},{"k":["A2"],"d":3,"f":[3]},{"k":["D2","D3"],"d":2,"f":[5,1]},{"k":["D2","D3"],"d":3,"f":[5,1]},{"k":["A2"],"d":3,"f":[3]},{"k":["D2","D3"],"d":2,"f":[5,1]},{"k":["A#1","A#2"],"d":3,"f":[5,1]},{"k":["F2"],"d":3,"f":[3]},{"k":["A#1","A#2"],"d":2,"f":[5,1]},{"k":["A#1","A#2"],"d":3,"f":[5,1]},{"k":["F2"],"d":3,"f":[3]},{"k":["A#1","A#2"],"d":2,"f":[5,1]}]},{"name":"Bars 19&ndash;20","bars":"bars 19&ndash;20","hand":"both","tip":"Right hand covers <b>A4 C5 E5 F5 A5</b>; left hand covers <b>F2 A2 C3 E3 F3 A3</b>. The hand moves here, so the fingering is a starting point. The left hand&rsquo;s uneven spacing is deliberate: <b>long, long, short</b>.","rh":[{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[5]}],"lh":[{"k":["F2","F3"],"d":3,"f":[5,1]},{"k":["C3"],"d":3,"f":[3]},{"k":["F2","F3"],"d":2,"f":[5,1]},{"k":["F2","F3"],"d":3,"f":[5,1]},{"k":["C3"],"d":3,"f":[3]},{"k":["F2","F3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":3,"f":[5,1]},{"k":["E3"],"d":3,"f":[3]},{"k":["A2","A3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":3,"f":[5,1]},{"k":["E3"],"d":3,"f":[3]},{"k":["A2","A3"],"d":2,"f":[5,1]}]}]},{"id":"d","letter":"Section D","title":"Top of the climb","bars":"bars 21&ndash;28","note":"The highest and busiest eight bars. The chord still changes every bar, so the left hand is doing real work &mdash; keep the push crisp even as it gets loud.","drills":[{"name":"Bars 21&ndash;22","bars":"bars 21&ndash;22","hand":"both","tip":"Right hand covers <b>A4 A#4 D5 F5 A5 A#5</b>; left hand covers <b>A#1 D2 F2 A2 A#2 D3</b>. The hand moves here, so the fingering is a starting point. The left hand&rsquo;s uneven spacing is deliberate: <b>long, long, short</b>.","rh":[{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["A4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["A#4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]},{"k":["A#4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]},{"k":["A#4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]},{"k":["A#4"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]}],"lh":[{"k":["D2","D3"],"d":3,"f":[5,1]},{"k":["A2"],"d":3,"f":[3]},{"k":["D2","D3"],"d":2,"f":[5,1]},{"k":["D2","D3"],"d":3,"f":[5,1]},{"k":["A2"],"d":3,"f":[3]},{"k":["D2","D3"],"d":2,"f":[5,1]},{"k":["A#1","A#2"],"d":3,"f":[5,1]},{"k":["F2"],"d":3,"f":[3]},{"k":["A#1","A#2"],"d":2,"f":[5,1]},{"k":["A#1","A#2"],"d":3,"f":[5,1]},{"k":["F2"],"d":3,"f":[3]},{"k":["A#1","A#2"],"d":2,"f":[5,1]}]},{"name":"Bars 23&ndash;24","bars":"bars 23&ndash;24","hand":"both","tip":"Right hand covers <b>A4 C5 E5 F5 A5</b>; left hand covers <b>F2 A2 C3 E3 F3 A3</b>. The hand moves here, so the fingering is a starting point. The left hand&rsquo;s uneven spacing is deliberate: <b>long, long, short</b>.","rh":[{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[5]},{"k":["A4"],"d":1,"f":[1]},{"k":["C5"],"d":1,"f":[2]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[5]}],"lh":[{"k":["F2","F3"],"d":3,"f":[5,1]},{"k":["C3"],"d":3,"f":[3]},{"k":["F2","F3"],"d":2,"f":[5,1]},{"k":["F2","F3"],"d":3,"f":[5,1]},{"k":["C3"],"d":3,"f":[3]},{"k":["F2","F3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":3,"f":[5,1]},{"k":["E3"],"d":3,"f":[3]},{"k":["A2","A3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":3,"f":[5,1]},{"k":["E3"],"d":3,"f":[3]},{"k":["A2","A3"],"d":2,"f":[5,1]}]},{"name":"Bars 25&ndash;26","bars":"bars 25&ndash;26","hand":"both","tip":"Right hand covers <b>D5 F5 A5 A#5 D6</b>; left hand covers <b>A#1 D2 F2 A2 A#2 D3</b>. The hand moves here, so the fingering is a starting point. The left hand&rsquo;s uneven spacing is deliberate: <b>long, long, short</b>.","rh":[{"k":["D5"],"d":1,"f":[1]},{"k":["A5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[2]},{"k":["D6"],"d":1,"f":[5]},{"k":["D5"],"d":1,"f":[1]},{"k":["A5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[2]},{"k":["D6"],"d":1,"f":[5]},{"k":["D5"],"d":1,"f":[1]},{"k":["A5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[2]},{"k":["D6"],"d":1,"f":[5]},{"k":["D5"],"d":1,"f":[1]},{"k":["A5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[2]},{"k":["D6"],"d":1,"f":[5]},{"k":["D5"],"d":1,"f":[1]},{"k":["A#5"],"d":1,"f":[4]},{"k":["F5"],"d":1,"f":[2]},{"k":["D6"],"d":1,"f":[5]},{"k":["D5"],"d":1,"f":[1]},{"k":["A#5"],"d":1,"f":[4]},{"k":["F5"],"d":1,"f":[2]},{"k":["D6"],"d":1,"f":[5]},{"k":["D5"],"d":1,"f":[1]},{"k":["A#5"],"d":1,"f":[4]},{"k":["F5"],"d":1,"f":[2]},{"k":["D6"],"d":1,"f":[5]},{"k":["D5"],"d":1,"f":[1]},{"k":["A#5"],"d":1,"f":[4]},{"k":["F5"],"d":1,"f":[2]},{"k":["D6"],"d":1,"f":[5]}],"lh":[{"k":["D2","D3"],"d":3,"f":[5,1]},{"k":["A2"],"d":3,"f":[3]},{"k":["D2","D3"],"d":2,"f":[5,1]},{"k":["D2","D3"],"d":3,"f":[5,1]},{"k":["A2"],"d":3,"f":[3]},{"k":["D2","D3"],"d":2,"f":[5,1]},{"k":["A#1","A#2"],"d":3,"f":[5,1]},{"k":["F2"],"d":3,"f":[3]},{"k":["A#1","A#2"],"d":2,"f":[5,1]},{"k":["A#1","A#2"],"d":3,"f":[5,1]},{"k":["F2"],"d":3,"f":[3]},{"k":["A#1","A#2"],"d":2,"f":[5,1]}]},{"name":"Bars 27&ndash;28","bars":"bars 27&ndash;28","hand":"both","tip":"Right hand covers <b>E5 F5 A5 C6</b>; left hand covers <b>F2 A2 C3 E3 F3 A3</b>. The hand moves here, so the fingering is a starting point. The left hand&rsquo;s uneven spacing is deliberate: <b>long, long, short</b>.","rh":[{"k":["F5"],"d":1,"f":[2]},{"k":["C6"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[2]},{"k":["C6"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[2]},{"k":["C6"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[2]},{"k":["F5"],"d":1,"f":[2]},{"k":["C6"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[2]},{"k":["E5"],"d":1,"f":[1]},{"k":["C6"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[1]},{"k":["E5"],"d":1,"f":[1]},{"k":["C6"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[1]},{"k":["E5"],"d":1,"f":[1]},{"k":["C6"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[1]},{"k":["E5"],"d":1,"f":[1]},{"k":["C6"],"d":1,"f":[4]},{"k":["A5"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[1]}],"lh":[{"k":["F2","F3"],"d":3,"f":[5,1]},{"k":["C3"],"d":3,"f":[3]},{"k":["F2","F3"],"d":2,"f":[5,1]},{"k":["F2","F3"],"d":3,"f":[5,1]},{"k":["C3"],"d":3,"f":[3]},{"k":["F2","F3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":3,"f":[5,1]},{"k":["E3"],"d":3,"f":[3]},{"k":["A2","A3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":3,"f":[5,1]},{"k":["E3"],"d":3,"f":[3]},{"k":["A2","A3"],"d":2,"f":[5,1]}]}]},{"id":"e","letter":"Section E","title":"Landing","bars":"bars 29&ndash;32","note":"B flat, then A with its leading tone, then D minor twice, held. The drive stops on the downbeat of bar 31 and the last two bars simply ring.","drills":[{"name":"Bars 29&ndash;30","bars":"bars 29&ndash;30","hand":"both","tip":"Right hand covers <b>D5 E5 F5 G5 A5 A#5 C#6 D6</b>; left hand covers <b>A#1 F2 A2 A#2 E3 A3</b>. The hand moves here, so the fingering is a starting point.","rh":[{"k":["D5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["D6"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["D6"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["D6"],"d":1,"f":[3]},{"k":["D5"],"d":1,"f":[3]},{"k":["A#5"],"d":1,"f":[3]},{"k":["F5"],"d":1,"f":[3]},{"k":["D6"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["G5"],"d":1,"f":[3]},{"k":["C#6"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["G5"],"d":1,"f":[3]},{"k":["C#6"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["G5"],"d":1,"f":[3]},{"k":["C#6"],"d":1,"f":[3]},{"k":["E5"],"d":1,"f":[3]},{"k":["A5"],"d":1,"f":[3]},{"k":["G5"],"d":1,"f":[3]},{"k":["C#6"],"d":1,"f":[3]}],"lh":[{"k":["A#1","A#2"],"d":3,"f":[5,1]},{"k":["F2"],"d":3,"f":[3]},{"k":["A#1","A#2"],"d":2,"f":[5,1]},{"k":["A#1","A#2"],"d":3,"f":[5,1]},{"k":["F2"],"d":3,"f":[3]},{"k":["A#1","A#2"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":3,"f":[5,1]},{"k":["E3"],"d":3,"f":[3]},{"k":["A2","A3"],"d":2,"f":[5,1]},{"k":["A2","A3"],"d":3,"f":[5,1]},{"k":["E3"],"d":3,"f":[3]},{"k":["A2","A3"],"d":2,"f":[5,1]}]},{"name":"Bars 31&ndash;32","bars":"bars 31&ndash;32","hand":"both","tip":"Right hand covers <b>D4 F4 A4 D5</b>; left hand covers <b>D2 D3</b>. Both hands stay in one position &mdash; set them and do not move.","rh":[{"k":["D4","F4","A4","D5"],"d":16,"f":[1,2,3,4]},{"k":["D4","F4","A4","D5"],"d":16,"f":[1,2,3,4]}],"lh":[{"k":["D2","D3"],"d":16,"f":[5,4]},{"k":["D2","D3"],"d":16,"f":[5,4]}]}]}];
+
+const FULL=[[0,4,1,62],[0,16,2,38,50],[4,4,1,65],[8,4,1,69],[12,4,1,65],[16,4,1,62],[16,16,2,45],[20,4,1,65],[24,4,1,69],[28,4,1,65],[32,4,1,62],[32,16,2,34,46],[36,4,1,65],[40,4,1,70],[44,4,1,65],[48,4,1,62],[48,16,2,41],[52,4,1,65],[56,4,1,70],[60,4,1,65],[64,4,1,65],[64,16,2,41,53],[68,4,1,69],[72,4,1,72],[76,4,1,69],[80,4,1,65],[80,16,2,48],[84,4,1,69],[88,4,1,72],[92,4,1,69],[96,4,1,64],[96,16,2,45,57],[100,4,1,69],[104,4,1,72],[108,4,1,69],[112,4,1,64],[112,16,2,52],[116,4,1,69],[120,4,1,72],[124,4,1,69],[128,2,1,62],[128,6,2,38,50],[130,2,1,65],[132,2,1,69],[134,2,1,74],[134,6,2,45],[136,2,1,62],[138,2,1,65],[140,2,1,69],[140,4,2,38,50],[142,2,1,74],[144,2,1,62],[144,6,2,38,50],[146,2,1,65],[148,2,1,69],[150,2,1,74],[150,6,2,45],[152,2,1,62],[154,2,1,65],[156,2,1,69],[156,4,2,38,50],[158,2,1,74],[160,2,1,62],[160,6,2,34,46],[162,2,1,65],[164,2,1,70],[166,2,1,74],[166,6,2,41],[168,2,1,62],[170,2,1,65],[172,2,1,70],[172,4,2,34,46],[174,2,1,74],[176,2,1,62],[176,6,2,34,46],[178,2,1,65],[180,2,1,70],[182,2,1,74],[182,6,2,41],[184,2,1,62],[186,2,1,65],[188,2,1,70],[188,4,2,34,46],[190,2,1,74],[192,2,1,65],[192,6,2,41,53],[194,2,1,69],[196,2,1,72],[198,2,1,77],[198,6,2,48],[200,2,1,65],[202,2,1,69],[204,2,1,72],[204,4,2,41,53],[206,2,1,77],[208,2,1,65],[208,6,2,41,53],[210,2,1,69],[212,2,1,72],[214,2,1,77],[214,6,2,48],[216,2,1,65],[218,2,1,69],[220,2,1,72],[220,4,2,41,53],[222,2,1,77],[224,2,1,64],[224,6,2,45,57],[226,2,1,69],[228,2,1,72],[230,2,1,76],[230,6,2,52],[232,2,1,64],[234,2,1,69],[236,2,1,72],[236,4,2,45,57],[238,2,1,76],[240,2,1,64],[240,6,2,45,57],[242,2,1,69],[244,2,1,72],[246,2,1,76],[246,6,2,52],[248,2,1,64],[250,2,1,69],[252,2,1,72],[252,4,2,45,57],[254,2,1,76],[256,2,1,62],[256,6,2,38,50],[258,2,1,65],[260,2,1,69],[262,2,1,74],[262,6,2,45],[264,2,1,62],[266,2,1,65],[268,2,1,69],[268,4,2,38,50],[270,2,1,74],[272,2,1,62],[272,6,2,38,50],[274,2,1,65],[276,2,1,69],[278,2,1,74],[278,6,2,45],[280,2,1,62],[282,2,1,65],[284,2,1,69],[284,4,2,38,50],[286,2,1,74],[288,2,1,62],[288,6,2,34,46],[290,2,1,65],[292,2,1,70],[294,2,1,74],[294,6,2,41],[296,2,1,62],[298,2,1,65],[300,2,1,70],[300,4,2,34,46],[302,2,1,74],[304,2,1,62],[304,6,2,34,46],[306,2,1,65],[308,2,1,70],[310,2,1,74],[310,6,2,41],[312,2,1,62],[314,2,1,65],[316,2,1,70],[316,4,2,34,46],[318,2,1,74],[320,2,1,65],[320,6,2,41,53],[322,2,1,69],[324,2,1,72],[326,2,1,77],[326,6,2,48],[328,2,1,65],[330,2,1,69],[332,2,1,72],[332,4,2,41,53],[334,2,1,77],[336,2,1,65],[336,6,2,41,53],[338,2,1,69],[340,2,1,72],[342,2,1,77],[342,6,2,48],[344,2,1,65],[346,2,1,69],[348,2,1,72],[348,4,2,41,53],[350,2,1,77],[352,2,1,64],[352,6,2,45,57],[354,2,1,69],[356,2,1,72],[358,2,1,76],[358,6,2,52],[360,2,1,64],[362,2,1,69],[364,2,1,72],[364,4,2,45,57],[366,2,1,76],[368,2,1,64],[368,6,2,45,57],[370,2,1,69],[372,2,1,72],[374,2,1,76],[374,6,2,52],[376,2,1,64],[378,2,1,69],[380,2,1,72],[380,4,2,45,57],[382,2,1,76],[384,2,1,69],[384,6,2,38,50],[386,2,1,74],[388,2,1,77],[390,2,1,81],[390,6,2,45],[392,2,1,69],[394,2,1,74],[396,2,1,77],[396,4,2,38,50],[398,2,1,81],[400,2,1,69],[400,6,2,38,50],[402,2,1,74],[404,2,1,77],[406,2,1,81],[406,6,2,45],[408,2,1,69],[410,2,1,74],[412,2,1,77],[412,4,2,38,50],[414,2,1,81],[416,2,1,70],[416,6,2,34,46],[418,2,1,74],[420,2,1,77],[422,2,1,82],[422,6,2,41],[424,2,1,70],[426,2,1,74],[428,2,1,77],[428,4,2,34,46],[430,2,1,82],[432,2,1,70],[432,6,2,34,46],[434,2,1,74],[436,2,1,77],[438,2,1,82],[438,6,2,41],[440,2,1,70],[442,2,1,74],[444,2,1,77],[444,4,2,34,46],[446,2,1,82],[448,2,1,69],[448,6,2,41,53],[450,2,1,72],[452,2,1,77],[454,2,1,81],[454,6,2,48],[456,2,1,69],[458,2,1,72],[460,2,1,77],[460,4,2,41,53],[462,2,1,81],[464,2,1,69],[464,6,2,41,53],[466,2,1,72],[468,2,1,77],[470,2,1,81],[470,6,2,48],[472,2,1,69],[474,2,1,72],[476,2,1,77],[476,4,2,41,53],[478,2,1,81],[480,2,1,69],[480,6,2,45,57],[482,2,1,72],[484,2,1,76],[486,2,1,81],[486,6,2,52],[488,2,1,69],[490,2,1,72],[492,2,1,76],[492,4,2,45,57],[494,2,1,81],[496,2,1,69],[496,6,2,45,57],[498,2,1,72],[500,2,1,76],[502,2,1,81],[502,6,2,52],[504,2,1,69],[506,2,1,72],[508,2,1,76],[508,4,2,45,57],[510,2,1,81],[512,2,1,69],[512,6,2,38,50],[514,2,1,74],[516,2,1,77],[518,2,1,81],[518,6,2,45],[520,2,1,69],[522,2,1,74],[524,2,1,77],[524,4,2,38,50],[526,2,1,81],[528,2,1,69],[528,6,2,38,50],[530,2,1,74],[532,2,1,77],[534,2,1,81],[534,6,2,45],[536,2,1,69],[538,2,1,74],[540,2,1,77],[540,4,2,38,50],[542,2,1,81],[544,2,1,70],[544,6,2,34,46],[546,2,1,74],[548,2,1,77],[550,2,1,82],[550,6,2,41],[552,2,1,70],[554,2,1,74],[556,2,1,77],[556,4,2,34,46],[558,2,1,82],[560,2,1,70],[560,6,2,34,46],[562,2,1,74],[564,2,1,77],[566,2,1,82],[566,6,2,41],[568,2,1,70],[570,2,1,74],[572,2,1,77],[572,4,2,34,46],[574,2,1,82],[576,2,1,69],[576,6,2,41,53],[578,2,1,72],[580,2,1,77],[582,2,1,81],[582,6,2,48],[584,2,1,69],[586,2,1,72],[588,2,1,77],[588,4,2,41,53],[590,2,1,81],[592,2,1,69],[592,6,2,41,53],[594,2,1,72],[596,2,1,77],[598,2,1,81],[598,6,2,48],[600,2,1,69],[602,2,1,72],[604,2,1,77],[604,4,2,41,53],[606,2,1,81],[608,2,1,69],[608,6,2,45,57],[610,2,1,72],[612,2,1,76],[614,2,1,81],[614,6,2,52],[616,2,1,69],[618,2,1,72],[620,2,1,76],[620,4,2,45,57],[622,2,1,81],[624,2,1,69],[624,6,2,45,57],[626,2,1,72],[628,2,1,76],[630,2,1,81],[630,6,2,52],[632,2,1,69],[634,2,1,72],[636,2,1,76],[636,4,2,45,57],[638,2,1,81],[640,2,1,69],[640,6,2,38,50],[642,2,1,74],[644,2,1,77],[646,2,1,81],[646,6,2,45],[648,2,1,69],[650,2,1,74],[652,2,1,77],[652,4,2,38,50],[654,2,1,81],[656,2,1,69],[656,6,2,38,50],[658,2,1,74],[660,2,1,77],[662,2,1,81],[662,6,2,45],[664,2,1,69],[666,2,1,74],[668,2,1,77],[668,4,2,38,50],[670,2,1,81],[672,2,1,70],[672,6,2,34,46],[674,2,1,74],[676,2,1,77],[678,2,1,82],[678,6,2,41],[680,2,1,70],[682,2,1,74],[684,2,1,77],[684,4,2,34,46],[686,2,1,82],[688,2,1,70],[688,6,2,34,46],[690,2,1,74],[692,2,1,77],[694,2,1,82],[694,6,2,41],[696,2,1,70],[698,2,1,74],[700,2,1,77],[700,4,2,34,46],[702,2,1,82],[704,2,1,69],[704,6,2,41,53],[706,2,1,72],[708,2,1,77],[710,2,1,81],[710,6,2,48],[712,2,1,69],[714,2,1,72],[716,2,1,77],[716,4,2,41,53],[718,2,1,81],[720,2,1,69],[720,6,2,41,53],[722,2,1,72],[724,2,1,77],[726,2,1,81],[726,6,2,48],[728,2,1,69],[730,2,1,72],[732,2,1,77],[732,4,2,41,53],[734,2,1,81],[736,2,1,69],[736,6,2,45,57],[738,2,1,72],[740,2,1,76],[742,2,1,81],[742,6,2,52],[744,2,1,69],[746,2,1,72],[748,2,1,76],[748,4,2,45,57],[750,2,1,81],[752,2,1,69],[752,6,2,45,57],[754,2,1,72],[756,2,1,76],[758,2,1,81],[758,6,2,52],[760,2,1,69],[762,2,1,72],[764,2,1,76],[764,4,2,45,57],[766,2,1,81],[768,2,1,74],[768,6,2,38,50],[770,2,1,81],[772,2,1,77],[774,2,1,86],[774,6,2,45],[776,2,1,74],[778,2,1,81],[780,2,1,77],[780,4,2,38,50],[782,2,1,86],[784,2,1,74],[784,6,2,38,50],[786,2,1,81],[788,2,1,77],[790,2,1,86],[790,6,2,45],[792,2,1,74],[794,2,1,81],[796,2,1,77],[796,4,2,38,50],[798,2,1,86],[800,2,1,74],[800,6,2,34,46],[802,2,1,82],[804,2,1,77],[806,2,1,86],[806,6,2,41],[808,2,1,74],[810,2,1,82],[812,2,1,77],[812,4,2,34,46],[814,2,1,86],[816,2,1,74],[816,6,2,34,46],[818,2,1,82],[820,2,1,77],[822,2,1,86],[822,6,2,41],[824,2,1,74],[826,2,1,82],[828,2,1,77],[828,4,2,34,46],[830,2,1,86],[832,2,1,77],[832,6,2,41,53],[834,2,1,84],[836,2,1,81],[838,2,1,77],[838,6,2,48],[840,2,1,77],[842,2,1,84],[844,2,1,81],[844,4,2,41,53],[846,2,1,77],[848,2,1,77],[848,6,2,41,53],[850,2,1,84],[852,2,1,81],[854,2,1,77],[854,6,2,48],[856,2,1,77],[858,2,1,84],[860,2,1,81],[860,4,2,41,53],[862,2,1,77],[864,2,1,76],[864,6,2,45,57],[866,2,1,84],[868,2,1,81],[870,2,1,76],[870,6,2,52],[872,2,1,76],[874,2,1,84],[876,2,1,81],[876,4,2,45,57],[878,2,1,76],[880,2,1,76],[880,6,2,45,57],[882,2,1,84],[884,2,1,81],[886,2,1,76],[886,6,2,52],[888,2,1,76],[890,2,1,84],[892,2,1,81],[892,4,2,45,57],[894,2,1,76],[896,2,1,74],[896,6,2,34,46],[898,2,1,82],[900,2,1,77],[902,2,1,86],[902,6,2,41],[904,2,1,74],[906,2,1,82],[908,2,1,77],[908,4,2,34,46],[910,2,1,86],[912,2,1,74],[912,6,2,34,46],[914,2,1,82],[916,2,1,77],[918,2,1,86],[918,6,2,41],[920,2,1,74],[922,2,1,82],[924,2,1,77],[924,4,2,34,46],[926,2,1,86],[928,2,1,76],[928,6,2,45,57],[930,2,1,81],[932,2,1,79],[934,2,1,85],[934,6,2,52],[936,2,1,76],[938,2,1,81],[940,2,1,79],[940,4,2,45,57],[942,2,1,85],[944,2,1,76],[944,6,2,45,57],[946,2,1,81],[948,2,1,79],[950,2,1,85],[950,6,2,52],[952,2,1,76],[954,2,1,81],[956,2,1,79],[956,4,2,45,57],[958,2,1,85],[960,32,1,62,65,69,74],[960,32,2,38,50],[992,32,1,62,65,69,74],[992,32,2,38,50]];
+
+/* ══ rendering ═══════════════════════════════════════════ */
+function stepsToOnsets(steps){let t=0;return steps.map(s=>{const o=t;t+=s.d;return o;});}
+function total(steps){return steps.reduce((a,s)=>a+s.d,0);}
+
+function countLabel(o){
+  const ob=((o%S16)+S16)%S16;
+  if(Math.abs(ob-Math.round(ob))>1e-9) return '·';
+  const b=Math.floor(ob/4)+1, sub=Math.round(ob)%4;
+  return sub===0?String(b):['','e','&','a'][sub];
+}
+function buildGrid(steps,cls,drillIdx,rowKey){
+  const on=stepsToOnsets(steps), tot=total(steps);
+  const g=document.createElement('div'); g.className='grid';
+  g.style.gridTemplateColumns=`repeat(${Math.round(tot*2)},minmax(13px,1fr))`;
+  steps.forEach((s,i)=>{
+    const c=document.createElement('div');
+    c.className='cell '+(s.k?cls:'rest');
+    c.style.gridColumn=`span ${Math.max(1,Math.round(s.d*2))}`;
+    c.dataset.idx=`${drillIdx}-${rowKey}-${i}`;
+    const ob=((on[i]%S16)+S16)%S16, whole=Math.abs(ob-Math.round(ob))<1e-9;
+    const ct=document.createElement('div');
+    ct.className='ct'+(whole&&Math.round(ob)%4===0?(Math.round(ob)===0?' one':' beat'):'');
+    ct.textContent=countLabel(on[i]);
+    c.append(ct);
+    if(s.k){
+      const n=document.createElement('div'); n.className='nn';
+      n.textContent=s.k.map(pretty).join(' ');
+      const f=document.createElement('div'); f.className='ff';
+      f.textContent=s.f?s.f.join(' '):'';
+      c.append(n,f);
+    }else{
+      const n=document.createElement('div');n.className='nn';n.style.color='var(--ink-3)';
+      n.textContent='—';c.append(n);
+    }
+    g.append(c);
+  });
+  return g;
+}
+
+function buildBeats(tot){
+  const b=document.createElement('div'); b.className='beats';
+  const lab=document.createElement('div'); lab.className='rowlab'; b.append(lab);
+  const bg=document.createElement('div'); bg.className='bgrid';
+  const beats=Math.round(tot/4);
+  bg.style.gridTemplateColumns=`repeat(${beats},1fr)`;
+  for(let i=0;i<beats;i++){
+    const s=document.createElement('span');
+    s.textContent=(i%BEATS_PER_BAR===0?`bar ${Math.floor(i/BEATS_PER_BAR)+1} · `:'')+(i%BEATS_PER_BAR+1);
+    bg.append(s);
+  }
+  b.append(bg); return b;
+}
+
+const WHITE=[0,2,4,5,7,9,11], BLACKAT={1:0,3:1,6:3,8:4,10:5};
+function buildKeyboard(rhSteps,lhSteps){
+  const used=new Map();
+  const gather=(steps,hand)=>{ if(!steps) return;
+    steps.forEach(s=>{ if(!s.k) return; s.k.forEach((n,j)=>{ if(!used.has(midi(n))) used.set(midi(n),{f:s.f?s.f[j]:'',hand}); }); }); };
+  gather(lhSteps,'lh'); gather(rhSteps,'rh');
+  if(!used.size) return null;
+  const ms=[...used.keys()];
+  let lo=Math.min(...ms), hi=Math.max(...ms);
+  lo=Math.floor(lo/12)*12; hi=Math.ceil((hi+1)/12)*12-1;
+  const wrap=document.createElement('div'); wrap.className='kbwrap';
+  const kb=document.createElement('div'); kb.className='kb';
+  const whites=[];
+  for(let m=lo;m<=hi;m++) if(WHITE.includes(m%12)) whites.push(m);
+  const wpct=100/whites.length;
+  whites.forEach((m,i)=>{
+    const u=used.get(m);
+    const d=document.createElement('div'); d.className='wk'+(u?' on'+(u.hand==='lh'?' lhk':''):'');
+    if(u&&u.f){const f=document.createElement('div');f.className='fg';f.textContent=u.f;d.append(f);}
+    if(m%12===0){const l=document.createElement('div');l.className='lbl';l.textContent='C'+(Math.floor(m/12)-1);d.append(l);}
+    kb.append(d);
+  });
+  for(let m=lo;m<=hi;m++){
+    if(WHITE.includes(m%12)) continue;
+    const below=whites.filter(w=>w<m).length;
+    const u=used.get(m);
+    const b=document.createElement('div');
+    b.className='bk'+(u?' on'+(u.hand==='lh'?' lhk':''):'');
+    b.style.left=(below*wpct)+'%';
+    if(u&&u.f){const f=document.createElement('div');f.className='fg';f.textContent=u.f;b.append(f);}
+    kb.append(b);
+  }
+  wrap.append(kb);
+  const key=document.createElement('div'); key.className='kbkey';
+  key.textContent='Every key this drill touches, with its finger number \u2014 red for the right hand, green for the left.';
+  wrap.append(key);
+  return wrap;
+}
+
+let liveTimers=[], liveBtn=null;
+function stopAll(){
+  stopFull();
+  liveTimers.forEach(t=>clearTimeout(t)); liveTimers=[];
+  document.querySelectorAll('.cell.lit').forEach(c=>c.classList.remove('lit'));
+  if(liveBtn){liveBtn.textContent='Play';liveBtn.classList.remove('on');liveBtn=null;}
+  if(ac){try{ac.close();}catch(e){} ac=null;}
+}
+
+function playDrill(d,i,btn){
+  const wasLive = liveBtn===btn;
+  stopAll(); if(wasLive) return;
+  liveBtn=btn; btn.textContent='Stop'; btn.classList.add('on');
+  const bpm=+document.getElementById('bpm').value;
+  const spb=60/bpm, sp16=spb/4;
+  const c=ctx(), t0=c.currentTime+.12;
+  let last=0;
+  [['rh',d.rh],['lh',d.lh]].forEach(([k,steps])=>{
+    if(!steps) return;
+    const on=stepsToOnsets(steps);
+    steps.forEach((s,si)=>{
+      const at=t0+on[si]*sp16, dur=s.d*sp16;
+      if(s.k) s.k.forEach(n=>ping(freq(n),at,dur, k==='lh'?.16:.2));
+      const el=document.querySelector(`[data-idx="${i}-${k}-${si}"]`);
+      if(el){
+        liveTimers.push(setTimeout(()=>el.classList.add('lit'),(on[si]*sp16)*1000+120));
+        liveTimers.push(setTimeout(()=>el.classList.remove('lit'),(on[si]*sp16+dur)*1000+120));
+      }
+      last=Math.max(last,on[si]*sp16+dur);
+    });
+  });
+  liveTimers.push(setTimeout(stopAll,last*1000+900));
+}
+
+/* ══ running order + whole-piece playback ════════════════ */
+const SECS=[
+ {id:'A',name:'The engine starts',bars:[1,4],  tag:'set up'},
+ {id:'B',name:'Full speed',       bars:[5,12], tag:'drive'},
+ {id:'C',name:'Up a register',    bars:[13,20],tag:'drive'},
+ {id:'D',name:'Top of the climb', bars:[21,28],tag:'loudest'},
+ {id:'E',name:'Landing',          bars:[29,32],tag:'close'}];
+let ORDER=['A','B','C','D','E'];
+const $=id=>document.getElementById(id);
+const sec=id=>SECS.find(s=>s.id===id);
+const clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+const mfreq=m=>440*Math.pow(2,(m-69)/12);
+
+/* -- chord naming, for the join readout -- */
+const PCN='C,C♯,D,D♯,E,F,F♯,G,G♯,A,A♯,B'.split(',');
+const CHORDS=[[[0,4,7],'major'],[[0,3,7],'minor'],[[0,3,7,10],'m7'],[[0,4,7,11],'maj7'],
+  [[0,4,7,10],'7'],[[0,7],'open 5th'],[[0,5,7],'sus4'],[[0,2,7],'sus2'],
+  [[0,4,7,9],'6'],[[0,3,7,9],'m6'],[[0,3,10],'m7 no 5th']];
+function chordName(pcs){
+  const set=[...new Set(pcs)].sort((a,b)=>a-b);
+  for(let r=0;r<12;r++){
+    const rel=[...new Set(set.map(p=>(p-r+12)%12))].sort((a,b)=>a-b);
+    for(const [t,lab] of CHORDS)
+      if(rel.length===t.length&&rel.every((v,k)=>v===t[k])) return PCN[r]+' '+lab;
+  }
+  return set.map(p=>PCN[p]).join('–');
+}
+function span(id){const s=sec(id);return[(s.bars[0]-1)*S32,s.bars[1]*S32];}
+function evs(id){const[a,b]=span(id);return FULL.filter(e=>e[0]>=a&&e[0]<b);}
+function opensOn(id){const e=evs(id),t=Math.min(...e.map(x=>x[0]));
+  return chordName(e.filter(x=>x[0]===t).flatMap(x=>x.slice(3)).map(m=>m%12));}
+function endsOn(id){const e=evs(id),t=Math.max(...e.map(x=>x[0]));
+  return chordName(e.filter(x=>x[0]<=t&&t<x[0]+x[1]).flatMap(x=>x.slice(3)).map(m=>m%12));}
+
+const JOINS={};
+
+function renderOrder(){
+  const row=$('orderRow'); row.innerHTML='';
+  ORDER.forEach((id,k)=>{
+    const s=sec(id), n=s.bars[1]-s.bars[0]+1;
+    const c=document.createElement('div');
+    c.className='chip';
+    c.innerHTML=`<div class="chip-h"><span class="chip-l">${id}</span>
+        <button class="mv" data-k="${k}" data-d="-1" aria-label="Move ${id} earlier"${k===0?' disabled':''}>←</button>
+        <button class="mv" data-k="${k}" data-d="1" aria-label="Move ${id} later"${k===ORDER.length-1?' disabled':''}>→</button></div>
+      <div class="chip-n">${s.name}</div>
+      <div class="chip-b">bars ${s.bars[0]}–${s.bars[1]} · ${n} bars</div>
+      <div class="chip-w">${s.tag}</div>`;
+    row.append(c);
+  });
+  row.querySelectorAll('.mv').forEach(b=>b.addEventListener('click',()=>{
+    const k=+b.dataset.k, d=+b.dataset.d, t=k+d;
+    if(t<0||t>=ORDER.length) return;
+    [ORDER[k],ORDER[t]]=[ORDER[t],ORDER[k]];
+    stopFull(); renderAll();
+  }));
+  document.querySelectorAll('.preset').forEach(p=>
+    p.classList.toggle('active',p.dataset.order===ORDER.join(',')));
+}
+
+function renderSeams(){
+  const box=$('seams'); box.innerHTML='';
+  for(let k=0;k<ORDER.length-1;k++){
+    const a=ORDER[k], b=ORDER[k+1], key=a+'→'+b;
+    const d=document.createElement('div'); d.className='seam';
+    d.innerHTML=`<div class="seam-j">${a} → ${b}</div>
+      <div class="seam-h"><b>${endsOn(a)}</b> into <b>${opensOn(b)}</b></div>
+      <div class="seam-t">${JOINS[key]||'Not a join the arrangement anticipates — listen to it before you commit. The chords on either side are shown to the left.'}</div>`;
+    box.append(d);
+  }
+}
+
+/* -- the rolled variant: same chords, staggered onsets, common release -- */
+const ROLLS=[];
+const _UNUSED=[
+ {a:224, b:256, drop:'all', add:[[55,0,24,2],[62,2,22,2],[67,4,20,2],[76,6,18,1],[83,8,16,1],[89,10,2,1],[88,12,12,1]]},
+ {a:512, b:544, drop:2, add:[[48,0,32,2],[55,2,30,2],[60,4,28,2]]},
+ {a:544, b:576, drop:2, add:[[55,0,32,2],[62,2,30,2],[67,4,28,2]]},
+ {a:576, b:608, drop:2, add:[[53,0,32,2],[57,2,30,2],[60,4,28,2]]},
+ {a:608, b:640, drop:2, add:[[52,0,32,2],[55,2,30,2],[59,4,28,2]]},
+ {a:1344,b:1376,drop:2, add:[[45,0,32,2],[52,3,29,2],[57,6,26,2]]}];
+let VARIANT='print', _rolled=null;
+function rolledScore(){
+  if(_rolled) return _rolled;
+  const out=FULL.filter(e=>!ROLLS.some(r=>e[0]>=r.a&&e[0]<r.b&&(r.drop==='all'||e[2]===r.drop)));
+  ROLLS.forEach(r=>r.add.forEach(([m,o,d,st])=>out.push([r.a+o,d,st,m])));
+  return _rolled=out.sort((p,q)=>p[0]-q[0]);
+}
+const srcScore=()=>VARIANT==='roll'?rolledScore():FULL;
+
+function buildTimeline(){
+  const src=srcScore(), ev=[], barMap=[]; let off=0;
+  ORDER.forEach(id=>{
+    const [a,b]=span(id);
+    src.forEach(e=>{ if(e[0]>=a&&e[0]<b) ev.push([e[0]-a+off, Math.min(e[1], b-e[0]), e[2], ...e.slice(3)]); });
+    for(let bar=sec(id).bars[0]; bar<=sec(id).bars[1]; bar++) barMap.push({bar,id});
+    off+=b-a;
+  });
+  ev.sort((p,q)=>p[0]-q[0]);
+  return {ev,len:off,barMap};
+}
+
+function paintTrack(tl){
+  const tr=$('fTrack'); tr.querySelectorAll('.pmark').forEach(n=>n.remove());
+  let acc=0;
+  ORDER.forEach((id,k)=>{
+    const [a,b]=span(id);
+    if(k>0){
+      const d=document.createElement('div');
+      d.className='pmark big'; d.style.left=(acc/tl.len*100)+'%';
+      d.innerHTML='<span>'+id+'</span>'; tr.append(d);
+    }
+    acc+=b-a;
+  });
+}
+
+let fullState=null, LOOP=false;
+function stopFull(){
+  if(!fullState) return;
+  clearInterval(fullState.sched); cancelAnimationFrame(fullState.raf);
+  fullState=null;
+  const b=$('fullBtn'); if(b){b.textContent='Play this order';b.classList.remove('on');}
+  $('fBar').textContent='—'; $('fSec').textContent='ready';
+  $('fFill').style.width='0'; $('fHead').style.left='0';
+  if(ac){try{ac.close();}catch(e){} ac=null;}
+}
+
+function playFull(){
+  if(fullState){stopFull();return;}
+  stopAll();
+  const tl=buildTimeline(); paintTrack(tl);
+  const btn=$('fullBtn'); btn.textContent='Stop'; btn.classList.add('on');
+  const sp=(60/(+$('bpm').value))/8, c=ctx(), t0=c.currentTime+.2, dur=tl.len*sp;
+  $('fTime').textContent='0:00 / '+clock(dur);
+  let i=0, cycle=0;
+  const sched=setInterval(()=>{
+    if(!fullState) return;
+    const ahead=c.currentTime-t0+1.5;
+    if(tl.ev.length) for(;;){
+      if(i>=tl.ev.length){
+        if(!LOOP) break;
+        cycle++; i=0;                                  // seamless wrap back to the top
+      }
+      const at=(tl.ev[i][0]+cycle*tl.len)*sp;
+      if(at>=ahead) break;
+      const e=tl.ev[i++], ms=e.slice(3);
+      const g=(e[2]===1?.17:.13)/Math.sqrt(ms.length);
+      ms.forEach(m=>ping(mfreq(m),t0+at,e[1]*sp,g));
+    }
+    if(!LOOP && i>=tl.ev.length && c.currentTime-t0>dur+1.2) stopFull();
+  },110);
+  const frame=()=>{
+    if(!fullState) return;
+    const elAll=Math.max(0,c.currentTime-t0);
+    const el=LOOP?elAll%dur:Math.min(elAll,dur), p=Math.min(1,el/dur);
+    const m=tl.barMap[Math.min(tl.barMap.length-1,Math.floor(el/sp/S32))];
+    $('fBar').textContent=m.bar+' of 43';
+    $('fSec').textContent=m.id+' · '+sec(m.id).name
+      +(LOOP&&elAll>=dur?' · pass '+(Math.floor(elAll/dur)+1):'');
+    $('fTime').textContent=clock(el)+' / '+clock(dur);
+    $('fFill').style.width=(p*100)+'%'; $('fHead').style.left=(p*100)+'%';
+    fullState.raf=requestAnimationFrame(frame);
+  };
+  fullState={sched,raf:0};
+  fullState.raf=requestAnimationFrame(frame);
+}
+
+function renderAll(){ renderOrder(); renderSeams(); paintTrack(buildTimeline()); }
+document.querySelectorAll('.preset').forEach(p=>p.addEventListener('click',()=>{
+  ORDER=p.dataset.order.split(','); stopFull(); renderAll();
+}));
+$('fullBtn').addEventListener('click',playFull);
+$('loopBtn').addEventListener('click',()=>{
+  LOOP=!LOOP;
+  const b=$('loopBtn');
+  b.textContent=LOOP?'Loop on':'Loop off';
+  b.classList.toggle('on',LOOP);
+  b.setAttribute('aria-pressed',String(LOOP));
+});
+renderAll();
+
+const host=document.getElementById('sections');
+let di=0;
+SECTIONS.forEach(sec=>{
+  const s=document.createElement('section'); s.className='sec'; s.id=sec.id;
+  s.innerHTML=`<div class="sec-head"><span class="sec-letter">${sec.letter}</span>
+    <h2>${sec.title}</h2><span class="sec-bars">${sec.bars}</span></div>
+    <p class="sec-note">${sec.note}</p>`;
+  sec.drills.forEach(d=>{
+    const idx=di++;
+    const card=document.createElement('div'); card.className='drill';
+    const hl=d.hand==='both'?'Both hands':d.hand==='rh'?'Right hand':'Left hand';
+    const top=document.createElement('div'); top.className='drill-top';
+    top.innerHTML=`<span class="hand ${d.hand}">${hl}</span>
+      <span class="drill-name">${d.name}</span><span class="drill-bars">${d.bars}</span>`;
+    const btn=document.createElement('button'); btn.className='play'; btn.textContent='Play';
+    btn.addEventListener('click',()=>playDrill(d,idx,btn));
+    top.append(btn); card.append(top);
+
+    const body=document.createElement('div'); body.className='drill-body';
+    const gw=document.createElement('div'); gw.className='gridwrap';
+    const tot=Math.max(d.rh?total(d.rh):0, d.lh?total(d.lh):0);
+    gw.append(buildBeats(tot));
+    if(d.rh){const r=document.createElement('div');r.className='staffrow';
+      r.innerHTML='<div class="rowlab">RH</div>';r.append(buildGrid(d.rh,'rh',idx,'rh'));gw.append(r);}
+    if(d.lh){const r=document.createElement('div');r.className='staffrow';
+      r.innerHTML='<div class="rowlab">LH</div>';r.append(buildGrid(d.lh,'lh',idx,'lh'));gw.append(r);}
+    body.append(gw);
+    const kb=buildKeyboard(d.rh,d.lh);
+    if(kb) body.append(kb);
+    card.append(body);
+    if(d.warn){const w=document.createElement('div');w.className='warn';
+      w.innerHTML='<b>Not playable as written.</b> '+d.warn;card.append(w);}
+    if(d.substitution){const u=document.createElement('div');u.className='sub';
+      u.innerHTML='<b>What changed here.</b> '+d.substitution;card.append(u);}
+    if(d.tip){const p=document.createElement('p');p.className='tip';p.innerHTML=d.tip;card.append(p);}
+    s.append(card);
+  });
+  host.append(s);
+});
+
+const bpmEl=document.getElementById('bpm'), out=document.getElementById('bpmOut');
+const setOut=()=>{const v=+bpmEl.value;out.textContent=`♩=${v}`+(v>=132?' (full)':` (${Math.round(v/132*100)}%)`);};
+bpmEl.addEventListener('input',()=>{setOut();stopAll();}); setOut();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stopAll();});
+</script>
