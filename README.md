@@ -109,6 +109,18 @@ major was not used.
 Practice page:
 https://koaha.github.io/musesheet/Ye%20Qu/ye-qu.html
 
+### Ye Qu, gently (Jay Chou, easier version)
+
+The way into Ye Qu. Built from the simplified arrangement: G major with one
+sharp instead of four flats, 2/4 at quarter note = 65, and no hand ever
+plays more than three notes at once. 136 short bars, which is about the same
+music as 68 ordinary ones. Same tune as the full version with far less to
+manage. No melody marks on this one, because it could not be aligned
+reliably against the vocal score.
+
+Practice page:
+https://koaha.github.io/musesheet/Ye%20Qu/ye-qu-gentle.html
+
 ## Repository layout
 
     index.html              library index, links to every page

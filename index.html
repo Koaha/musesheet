@@ -49,6 +49,24 @@ h1{font-size:clamp(34px,6vw,56px);font-weight:900;letter-spacing:.01em;margin:14
 
 .count{font-family:var(--ff-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
   color:var(--ink-3);font-weight:600;margin:44px 0 14px;display:block}
+.summary{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule);border:1px solid var(--rule);
+  margin-top:28px}
+.sm{background:var(--paper);padding:15px 18px;flex:1 1 118px;display:grid;gap:3px}
+.sm .v{font-family:var(--ff-mono);font-size:24px;font-weight:600;color:var(--ink);
+  line-height:1;font-variant-numeric:tabular-nums}
+.sm .k{font-family:var(--ff-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600}
+.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:34px 0 6px}
+.filters .lbl{font-family:var(--ff-mono);font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-right:4px}
+.fb{font-family:var(--ff-mono);font-size:11px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;cursor:pointer;background:transparent;color:var(--ink-2);
+  border:1px solid var(--rule-2);padding:7px 13px;border-radius:2px}
+.fb:hover{background:var(--sunk);color:var(--ink)}
+.fb.on{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.fb:focus-visible{outline:2px solid var(--rh);outline-offset:2px}
+.entry.hide{display:none}
+.noresult{font-size:15px;color:var(--ink-3);padding:24px 2px}
 
 .entry{background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow);
   margin-bottom:20px;overflow:hidden}
@@ -89,7 +107,10 @@ footer a{color:var(--ink-2)}
 </header>
 
 <span class="count" id="count"></span>
+<div class="summary" id="summary"></div>
+<div class="filters" id="filters"><span class="lbl">Level</span></div>
 <main id="list"></main>
+<p class="noresult" id="noresult" style="display:none">Nothing at that level.</p>
 
 <footer>
   <p>Each practice page is a single self-contained HTML file: no network requests, no fonts to load, audio synthesized in the browser. Open one from a phone at the piano and it works with the wifi off.</p>
@@ -181,11 +202,21 @@ const SCORES=[
 {
   tag:'Jay Chou · 2005',
   title:'Ye Qu',
-  en:'The fullest of three versions, with the melody marked',
+  en:'The full arrangement, original key, with the melody marked',
   facts:['A♭ major / F minor · <b>4 flats</b>','<b>81</b> bars','4/4 · <b>♩=86</b>','Level <b>advanced</b>','<b>43</b> drills'],
   note:'Built on the complete solo arrangement in the original key. The melody is marked in gold throughout, identified by aligning that score against the vocal staff of a separate voice-and-accompaniment version. In a texture this dense, knowing which notes are the tune is most of the battle.',
   files:[
     {t:'Open the practice page', d:'ye-qu.html', href:'Ye%20Qu/ye-qu.html'}
+  ]
+},
+{
+  tag:'Jay Chou · easier version',
+  title:'Ye Qu, gently',
+  en:'The same piece in G major, slower, and never more than three notes',
+  facts:['G major · <b>1 sharp</b>','<b>136</b> short bars','<b>2/4</b> · ♩=65','Level <b>late beginner</b>','<b>34</b> drills'],
+  note:'The way in. One sharp instead of four flats, 65 instead of 86, and no hand ever plays more than three notes at once. Same tune as the full version, far less to manage. Learn it here, then move across.',
+  files:[
+    {t:'Open the practice page', d:'ye-qu-gentle.html', href:'Ye%20Qu/ye-qu-gentle.html'}
   ]
 }
 ];
@@ -210,6 +241,37 @@ SCORES.forEach(s=>{
 });
 const n=SCORES.length;
 document.getElementById('count').textContent=n===1?'One arrangement':n+' arrangements';
+
+/* numbers are read out of each entry's own facts, so a new score needs no extra wiring */
+const plain=f=>f.replace(/<[^>]+>/g,'');
+const num=(x,re)=>{const f=x.facts.find(f=>re.test(plain(f)));
+  const m=f&&plain(f).match(/(\d+)/); return m?+m[1]:0;};
+const levelOf=x=>{const f=x.facts.find(f=>/Level/i.test(plain(f)));
+  return f?plain(f).replace(/^Level\s*/i,'').trim():'unsorted';};
+document.getElementById('summary').innerHTML=[
+  [SCORES.length,'arrangements'],
+  [SCORES.reduce((a,x)=>a+num(x,/bars/i),0),'bars'],
+  [SCORES.reduce((a,x)=>a+num(x,/drills/i),0),'drills'],
+  [new Set(SCORES.map(levelOf)).size,'levels']
+].map(([v,k])=>`<div class="sm"><span class="v">${v}</span><span class="k">${k}</span></div>`).join('');
+
+const ORDER=['late beginner','intermediate','advanced'];
+const LEVELS=[...new Set(SCORES.map(levelOf))].sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
+const fr=document.getElementById('filters');
+[['all','All'],...LEVELS.map(l=>[l,l])].forEach(([v,t],k)=>{
+  const b=document.createElement('button');
+  b.className='fb'+(k===0?' on':''); b.textContent=t; b.dataset.v=v;
+  b.addEventListener('click',()=>{
+    fr.querySelectorAll('.fb').forEach(x=>x.classList.toggle('on',x===b));
+    let shown=0;
+    document.querySelectorAll('.entry').forEach((el,i)=>{
+      const ok = v==='all' || levelOf(SCORES[i])===v;
+      el.classList.toggle('hide',!ok); if(ok) shown++;
+    });
+    document.getElementById('noresult').style.display=shown?'none':'block';
+  });
+  fr.append(b);
+});
 </script>
 </body>
 </html>
