@@ -198,6 +198,40 @@ svg{display:block;max-width:100%}
 .val button.nv span{display:block;font-family:var(--mono);font-size:11px;color:var(--ink-3)}
 .vbar{display:flex;gap:2px;height:36px}.vbar i{flex:1;background:var(--rh-soft);border:1px solid var(--rh);border-radius:2px}
 .vbar i.lit{background:var(--rh)}
+/* all-keys material */
+[hidden]{display:none!important}
+.hint.sub{margin:20px 0 6px}
+.btn.sm{padding:5px 10px;min-height:30px;font-size:11px}
+.tblwrap{overflow-x:auto;margin-top:8px}
+table.ref{border-collapse:collapse;width:100%;font-size:14.5px}
+.ref th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-3);font-weight:600;text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule-2);white-space:nowrap}
+.ref td{padding:6px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.ref tr.on td{background:var(--gold-soft)}
+.ref b.g{color:var(--gold)}
+.ref.grid td{padding:3px;border:0}.ref.grid th{padding:5px 8px;border:0}
+.cellb{width:100%;min-width:86px;border:1px solid var(--rule-2);border-radius:3px;background:transparent;padding:7px 6px;cursor:pointer;display:grid;gap:1px;text-align:center}
+.cellb:hover{background:var(--sunk)}.cellb b{font-size:15px}.cellb span{font-family:var(--mono);font-size:11px;color:var(--ink-2)}
+.cellb.lit{background:var(--gold-soft);border-color:var(--gold-fill)}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:14px 0}
+.chip{border:1px solid var(--rule-2);border-radius:3px;background:transparent;padding:9px 6px;font-weight:600;cursor:pointer;min-height:42px}
+.chip i{font-style:normal;color:var(--ink-3)}.chip:hover{background:var(--sunk)}.chip.lit{background:var(--gold-soft);border-color:var(--gold-fill)}
+.degs{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0 10px}
+.deg{display:grid;justify-items:center;min-width:34px;padding:5px 4px;border:1px solid var(--rule-2);border-radius:3px;line-height:1.2}
+.deg b{font-family:var(--mono);font-size:14px}.deg span{font-size:12px;color:var(--ink-2)}
+.deg.g{border-color:var(--gold-fill);background:var(--gold-soft)}
+.deg.lit{background:var(--rh);border-color:var(--rh);color:var(--paper)}.deg.lit span{color:inherit}
+.deg.lab{border:0;min-width:54px;justify-items:start;align-content:center;font-family:var(--mono);font-size:11px;color:var(--ink-3);font-weight:600}
+.sigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px;margin-bottom:14px}
+.sig{border:1px solid var(--rule-2);border-radius:3px;background:transparent;padding:6px 8px 9px;cursor:pointer;display:grid;gap:1px;text-align:left}
+.sig:hover{background:var(--sunk)}.sig.on{border-color:var(--rh);box-shadow:inset 0 3px 0 var(--rh)}
+.sig b{font-size:14px}.sig span{font-family:var(--mono);font-size:11.5px;color:var(--ink-2)}
+.pickd{margin-top:18px}
+.pickd>.row{background:var(--sunk);border:1px solid var(--rule);border-bottom:0;padding:9px 12px;margin:0}
+.pickd>.row+.row{margin-top:0;border-top:0;padding-top:0}
+.pickd .card{margin-top:0}
+.steps span{font-weight:500;color:var(--ink-3)}
+.staff .dx{stroke:var(--ink);stroke-width:1.8;fill:none}
+.staff .rh .dx{stroke:var(--rh)}.staff .lh .dx{stroke:var(--lh)}.staff .gold .dx{stroke:var(--gold-fill)}
 footer{margin-top:70px;padding-top:20px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--ink-3);max-width:72ch;display:grid;gap:10px}
 @media(max-width:560px){.wrap{padding:0 14px 70px}.card-body{padding:14px}.map{grid-template-columns:1fr 1fr}.transport label .w{display:none}.transport input[type=range]{width:84px}.nav a{padding:7px 5px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -208,7 +242,7 @@ footer{margin-top:70px;padding-top:20px;border-top:1px solid var(--rule);font-si
 <header class="mast" id="mast">
   <div class="eyebrow"><a href="../index.html">Practice Room</a> · theory</div>
   <h1>Theory Room</h1>
-  <p class="sub">Thirteen short lessons, from the names of the keys to how your own pieces are built. Each one has something to touch, an excerpt from your library, a ten-question practice round, and exercises for the piano.</p>
+  <p class="sub">Thirteen short lessons, from the names of the keys to how your own pieces are built. Each one has something to touch, an excerpt from your library, a ten-question practice round, and exercises for the piano. From lesson 4 on, every example, table and exercise can be moved to any of the twelve keys, and most lessons have an ear trainer.</p>
 </header>
 <div class="transport">
   <label for="bpm"><span class="w">Tempo </span><span id="bpmOut">♩=72</span></label>
@@ -245,7 +279,7 @@ const STEP={C:0,D:2,E:4,F:5,G:7,A:9,B:11}, LET='CDEFGAB';
 const parse=n=>{const m=n.match(/^([A-G])(b*|#*)(-?\d)$/);return{l:m[1],a:m[2],o:+m[3]};};
 function midi(n){const p=parse(n);return STEP[p.l]+(p.o+1)*12+(p.a[0]==='b'?-1:1)*p.a.length;}
 const freqM=m=>440*Math.pow(2,(m-69)/12);
-const pretty=n=>n.replace(/b/g,'♭').replace(/#/g,'♯');
+const pretty=n=>n.replace(/##/g,'×').replace(/b/g,'♭').replace(/#/g,'♯');   // × is a double sharp
 const bare=n=>n.replace(/-?\d+$/,'');               // Bb3 -> Bb
 const show=n=>pretty(bare(n));
 /* climb by letter names AND semitones, so every note comes out spelled correctly */
@@ -268,13 +302,19 @@ const CH={ // suffix, notes above the root
  diminished:['dim',[[0,0],[2,3],[4,6]]], augmented:['aug',[[0,0],[2,4],[4,8]]],
  'dominant 7th':['7',[[0,0],[2,4],[4,7],[6,10]]], 'major 7th':['maj7',[[0,0],[2,4],[4,7],[6,11]]],
  'minor 7th':['m7',[[0,0],[2,3],[4,7],[6,10]]], sus4:['sus4',[[0,0],[3,5],[4,7]]],
- sus2:['sus2',[[0,0],[1,2],[4,7]]], '6th':['6',[[0,0],[2,4],[4,7],[5,9]]]};
+ sus2:['sus2',[[0,0],[1,2],[4,7]]], '6th':['6',[[0,0],[2,4],[4,7],[5,9]]],
+ 'half-diminished':['m7♭5',[[0,0],[2,3],[4,6],[6,10]]], add9:['add9',[[0,0],[2,4],[4,7],[8,14]]]};
 const chord=(root,q)=>CH[q][1].map(([l,s])=>up(root,l,s));
 const chName=(root,q)=>show(root)+CH[q][0];
 function invert(ns,k){const a=[...ns];for(let i=0;i<k;i++)a.push(up(a.shift(),7,12));return a;}
 /* keys, clockwise round the circle: name, sharps(+)/flats(-), relative minor */
 const KEYS=[['C',0,'A'],['G',1,'E'],['D',2,'B'],['A',3,'F#'],['E',4,'C#'],['B',5,'G#'],['F#',6,'D#'],
   ['Db',-5,'Bb'],['Ab',-4,'F'],['Eb',-3,'C'],['Bb',-2,'G'],['F',-1,'D']];
+/* each of the twelve keys under its possible names; spell() picks the name that makes whatever is built on it simplest to read */
+const SP12=[['C'],['C#','Db'],['D'],['Eb','D#'],['E'],['F'],['F#','Gb'],['G'],['Ab','G#'],['A'],['Bb','A#'],['B']];
+const accs=ns=>ns.reduce((a,n)=>a+parse(n).a.length,0);
+const spell=(pc,build,o=4)=>SP12[pc].map(r=>r+o).sort((a,b)=>accs(build(a))-accs(build(b)))[0];
+const cap=x=>x[0].toUpperCase()+x.slice(1);
 const sigText=n=>n===0?'no sharps or flats':Math.abs(n)+' '+(n>0?'sharp':'flat')+(Math.abs(n)>1?'s':'');
 
 /* ══ small helpers ═══════════════════════════════════════ */
@@ -367,7 +407,10 @@ const marksOf=(ns,c='rh',lab=show)=>Object.fromEntries(ns.map(n=>[midi(n),{c,t:l
 const SP=10, dia=n=>{const p=parse(n);return LET.indexOf(p.l)+7*p.o;};
 const SIGY={s:['F5','C5','G5','D5','A4','E5','B4'],b:['B4','E5','A4','D5','G4','C5','F4']};
 function glyph(k,x,y,sc){return s('path',{d:GL[k].d,transform:`translate(${x} ${y}) scale(${sc})`,class:'gl'});}
-function acc(k,x,y){const g=GL[k],sc=k==='b'?.0205:.0165;
+function acc(k,x,y){
+  if(k==='x')return s('path',{d:`M${x+1} ${y-4}l8 8m0 -8l-8 8`,class:'dx'});
+  if(k==='bb'){const g2=s('g',{});g2.append(acc('b',x-7,y),acc('b',x,y));return g2;}
+  const g=GL[k],sc=k==='b'?.0205:.0165;
   return glyph(k,x-g.x*sc,y-(g.y+g.h*(k==='b'?.76:.5))*sc,sc);}
 function staff({clef='treble',notes=[],sig=0,width=0,bars=[],label='Notes on the staff'}={}){
   const cl=clef==='grand'?['treble','bass']:[clef];
@@ -417,7 +460,7 @@ function staff({clef='treble',notes=[],sig=0,width=0,bars=[],label='Notes on the
 }
 /* which sign, if any, a note needs next to it in this key signature */
 function accFor(n,sig){const p=parse(n),k=sig>0?'#':'b',in_=SIGY[sig>0?'s':'b'].slice(0,Math.abs(sig)).some(x=>x[0]===p.l);
-  const have=in_?k:'';if(p.a===have)return null;return p.a===''?'n':p.a[0]==='#'?'s':'b';}
+  const have=in_?k:'';if(p.a===have)return null;return p.a===''?'n':p.a==='##'?'x':p.a==='bb'?'bb':p.a[0]==='#'?'s':'b';}
 
 /* ══ piano roll of a real excerpt ════════════════════════ */
 function excerpt(id,note,{gold=null}={}){
@@ -547,20 +590,37 @@ staff(){
   pickNote(67);return labCard('From key to page',h('p','hint','Tap a key to see where it is written.'),box,kb,read);
 },
 interval(){
-  let iv=6;const box=h('div'),read=h('p','read'),kb=keyboard({lo:60,hi:72,onKey(){}}),pr=h('div','pair');
+  let iv=6,pc=0,dn=false;const box=h('div'),read=h('p','read'),kb=keyboard({lo:60,hi:84,onKey(){}}),pr=h('div','pair'),tb=h('div');
   const HEAR=['Tense and close. Think of a film shark.','A simple step, like the start of a scale.','The colour of a minor chord.','The colour of a major chord.','Open and strong. Wukong’s left hand has one on top, from E to A.','Restless. It wants to move.','Hollow and stable. Wukong’s left hand has one at the bottom, from A to E.','Dark and wide.','Warm and wide.','Bluesy and unfinished.','Sharp and dreamy. It almost reaches the octave.','The same note, higher.'];
-  const draw=()=>{const I=IV[iv],n=up('C4',I[1],I[2]);kb.paint({60:{c:'lh',t:'C'},[midi(n)]:{c:'rh',t:show(n)}});
-    box.replaceChildren(staff({width:220,notes:[{n:'C4',t:'C'},{n,t:show(n)},{n:['C4',n],t:'together'}]}));
-    read.innerHTML=`<b>${I[0][0].toUpperCase()+I[0].slice(1)}</b>, ${I[2]} half step${I[2]>1?'s':''}. ${HEAR[iv]}`;};
-  const sound=b=>{const n=up('C4',IV[iv][1],IV[iv][2]),k=lightKeys(kb,['C4',n]);play([{t:0,d:.5,m:[60],el:k[0]},{t:.5,d:.5,m:[midi(n)],el:k[1]},{t:1.1,d:1.4,m:[60,midi(n)],el:k,g:.28}],{btn:b});};
-  const c=choose('From C',IV.map((x,i)=>[i,x[3]]),iv,v=>{iv=+v;draw();sound(null);});
-  const r=h('div','row');r.append(btn('Hear it','btn',sound));r.style.marginTop='12px';pr.append(box,kb);draw();return labCard('Twelve distances',c,pr,read,r);
+  const TUNE=['','the first two notes of Frère Jacques (Kìa con bướm vàng)','the first two notes of Greensleeves','the first two notes of Oh, When the Saints','the first two notes of Here Comes the Bride','','the jump between the first two words of Twinkle, Twinkle','','the first two notes of My Bonnie Lies over the Ocean','','','the first two notes of Somewhere over the Rainbow'];
+  const pair=(i=iv)=>{const I=IV[i],f=a=>[a,dn?up(a,-I[1],-I[2]):up(a,I[1],I[2])];return f(spell(pc,f,dn?5:4));};
+  const sound=b=>{const [a,c]=pair(),k=lightKeys(kb,[a,c]);play([{t:0,d:.5,m:[midi(a)],el:k[0]},{t:.5,d:.5,m:[midi(c)],el:k[1]},{t:1.1,d:1.4,m:[midi(a),midi(c)],el:k,g:.28}],{btn:b});};
+  function draw(){const [a,c]=pair(),I=IV[iv];kb.paint({[midi(a)]:{c:'lh',t:show(a)},[midi(c)]:{c:'rh',t:show(c)}});
+    box.replaceChildren(staff({width:220,notes:[{n:a,t:show(a)},{n:c,t:show(c)},{n:[a,c],t:'together'}]}));
+    read.innerHTML=`<b>${cap(I[0])} ${dn?'down':'up'} from ${show(a)}: ${show(c)}.</b> ${I[2]} half step${I[2]>1?'s':''}. ${HEAR[iv]}${!dn&&TUNE[iv]?' Think of '+TUNE[iv]+'.':''}`;
+    tb.replaceChildren(table(['Distance','Half steps',dn?'Going down':'Going up'],IV.map((x,i)=>{const [p,q]=pair(i);return{on:i===iv,cells:[cap(x[0]),x[2],`${show(p)} → ${show(q)}`],go:()=>{iv=i;c1.set(i);draw();sound(null);}};})));}
+  const c0=choose('From',SP12.map((x,i)=>[i,x.map(pretty).join(' / ')]),pc,v=>{pc=+v;draw();sound(null);});
+  const cd=choose('Going',[['up','Up'],['down','Down']],'up',v=>{dn=v==='down';draw();sound(null);});
+  const c1=choose('Distance',IV.map((x,i)=>[i,x[3]]),iv,v=>{iv=+v;draw();sound(null);});
+  const r=h('div','row');r.append(btn('Hear it','btn',sound));r.style.marginTop='12px';pr.append(box,kb);draw();
+  return labCard('Twelve distances, from any note',c0,cd,c1,pr,read,r,h('p','hint sub','All twelve from this note. A black key takes whichever name keeps the letters in order.'),tb);
 },
-major(){return scaleLab('Build a major scale',KEYS.map(k=>k[0]),{major:MAJ});},
-minor(){return scaleLab('Three kinds of minor',['A','E','B','F#','D','G','C','F'],MIN);},
+intervalAll(){
+  let iv=6;const kb=keyboard({lo:60,hi:84,onKey(){}}),chips=h('div','chips'),read=h('p','read');
+  const pr=i=>{const I=IV[iv],f=a=>[a,up(a,I[1],I[2])];return f(spell(i,f));};
+  const show2=i=>{const [a,c]=pr(i);kb.paint({[midi(a)]:{c:'lh',t:show(a)},[midi(c)]:{c:'rh',t:show(c)}});};
+  const one=(i,t=0)=>{const [a,c]=pr(i),el=chips.children[i];return[{t,d:.34,m:[midi(a)],el,on:()=>show2(i)},{t:t+.34,d:.34,m:[midi(c)],el},{t:t+.72,d:.75,m:[midi(a),midi(c)],g:.28,el}];};
+  function draw(){chips.replaceChildren(...SP12.map((_,i)=>{const [a,c]=pr(i);return btn(`${show(a)} <i>→</i> ${show(c)}`,'chip',()=>play(one(i)));}));show2(0);
+    read.innerHTML=`Every pair here is a <b>${IV[iv][0]}</b>, ${IV[iv][2]} half step${IV[iv][2]>1?'s':''} apart. The notes change. The sound of the distance does not.`;}
+  const c=choose('Distance',IV.map((x,i)=>[i,x[3]]),iv,v=>{iv=+v;stop();draw();});
+  const r=h('div','row');r.append(btn('Play all twelve','btn',b=>play(SP12.flatMap((_,i)=>one(i,i*1.7)),{btn:b})));r.style.marginTop='12px';draw();
+  return labCard('One distance, from all twelve notes',c,chips,kb,read,r);
+},
+major(){return scaleLab('Build a major scale, in any key',MAJK,{major:MAJ},'major');},
+minor(){return scaleLab('Three kinds of minor, in any key',MINK,MIN,'minor');},
 circle(){
-  let k=0;const kb=keyboard({lo:54,hi:81,onKey(){}}),st=h('div'),read=h('p','read'),pr=h('div','pair');
-  const PIECE={0:'Wukong and Interstellar use A minor; Mojito does too, with an added G♯.',1:'Ye Qu, gently is in E minor and G major.',10:'Tron Legacy is in G minor.',8:'Ye Qu is in F minor.',11:'Legacy Drive is in D minor.'};
+  let k=0,mn=false;const kb=keyboard({lo:54,hi:81,onKey(){}}),st=h('div'),read=h('p','read'),pr=h('div','pair');
+  const PIECE={0:'Wukong and Interstellar use A minor; Mojito does too, with an added G♯.',1:'Ye Qu, gently is in E minor and G major.',6:'On the piano, D♯ minor and E♭ minor are the same keys.',10:'Tron Legacy is in G minor.',8:'Ye Qu is in F minor.',11:'Legacy Drive is in D minor.'};
   const svg=s('svg',{viewBox:'0 0 400 400',class:'cof',role:'group','aria-label':'Circle of fifths'}),gs=[];
   const P=(r,a)=>[200+r*Math.sin(a),200-r*Math.cos(a)];
   KEYS.forEach(([n,,m],i)=>{const a0=(i-.5)*Math.PI/6,a1=(i+.5)*Math.PI/6,[x1,y1]=P(192,a0),[x2,y2]=P(192,a1),[x3,y3]=P(88,a1),[x4,y4]=P(88,a0);
@@ -569,98 +629,121 @@ circle(){
     const [tx,ty]=P(158,i*Math.PI/6),[mx,my]=P(113,i*Math.PI/6);g.append(s('text',{x:tx,y:ty},pretty(n)),s('text',{x:mx,y:my,class:'mn'},pretty(m)+'m'));
     const go=()=>{k=i;draw();sound();};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
     svg.append(g);gs.push(g);});
-  const sc=()=>scale(low(KEYS[k][0]),MAJ);
+  const sc=()=>mn?scale(low(KEYS[k][2]),MIN.natural):scale(low(KEYS[k][0]),MAJ);
   const sound=b=>{const n=sc();play(seq(n,.26).map((x,i)=>({...x,el:kb.keys[midi(n[i])]})),b?{btn:b}:{});};
   function draw(){gs.forEach((g,i)=>g.setAttribute('class',i===k?'on':[1,11].includes((i-k+12)%12)?'near':''));
-    const [n,sg,m]=KEYS[k],ns=sc();kb.paint(marksOf(ns));st.replaceChildren(staff({sig:sg,width:210,notes:[{n:ns[0],d:16,t:show(ns[0])}]}));
-    read.innerHTML=`<b>${pretty(n)} major</b>: ${sigText(sg)}. It shares them with <b>${pretty(m)} minor</b>. ${PIECE[k]||''}`;}
+    const [n,sg,m]=KEYS[k],ns=sc(),nm=sigNames(sg);kb.paint(marksOf(ns));st.replaceChildren(staff({sig:sg,width:210,notes:[{n:ns[0],d:16,t:show(ns[0])}]}));
+    read.innerHTML=(mn?`<b>${pretty(m)} minor</b>, the relative minor of ${pretty(n)} major. It has the same ${nm}, but home is ${pretty(m)}: ${ns.slice(0,7).map(show).join(' ')}.`
+      :`<b>${pretty(n)} major</b>: ${nm}. The scale is ${ns.slice(0,7).map(show).join(' ')}. It shares its signature with <b>${pretty(m)} minor</b>.`)+' '+(PIECE[k]||'');}
   const side=h('div');side.append(st,kb,read);const r=h('div','row');r.append(btn('Hear the scale','btn',sound));side.append(r);
-  pr.append(svg,side);draw();return labCard('Circle of fifths',h('p','hint','Tap a key. Its neighbours on the circle differ by one sharp or flat. Relative minors are on the inside.'),pr);
+  const c=choose('Show',[['maj','Major key'],['min','Its relative minor']],'maj',v=>{mn=v==='min';draw();sound();});c.style.marginBottom='12px';
+  pr.append(svg,side);draw();return labCard('Circle of fifths',h('p','hint','Tap a key. Its neighbours on the circle differ by one sharp or flat. Relative minors are on the inside.'),c,pr);
 },
-triad(){return chordLab('Stack a triad',['major','minor','diminished','augmented']);},
-invert(){return chordLab('Turn a chord upside down',['major','minor'],true);},
-colour(){return chordLab('Add a colour',['sus4','sus2','dominant 7th','major 7th','minor 7th','6th']);},
+triad(){return chordLab('Stack a triad on any note',['major','minor','diminished','augmented']);},
+invert(){return chordLab('Turn any chord upside down',['major','minor','diminished'],true);},
+colour(){return chordLab('Add a colour to any chord',['sus4','sus2','dominant 7th','major 7th','minor 7th','6th','half-diminished','add9']);},
 keychords(){
-  let key='Dm';const wrap=h('div','fnrow'),kb=keyboard({lo:48,hi:79,onKey(){}}),read=h('p','read'),line_=h('div','steps');let hist=[];
-  const K=[['C','C major'],['G','G major'],['Am','A minor'],['Dm','D minor'],['Em','E minor']];
-  const PRE={Dm:['Legacy Drive',[0,5,2,4]],Am:['Interstellar',[5,6,0,6]],Em:['Ye Qu, gently',[0,6,5,2,3,7,0]],C:['Celestial Symphony',[1,4,0]],G:['a four-chord loop',[0,4,5,3]]};
-  const r=h('div','row');r.style.marginTop='14px';
+  let key='Dm',hist=[];const wrap=h('div','fnrow'),kb=keyboard({lo:48,hi:79,onKey(){}}),read=h('p','read'),line_=h('div','steps'),pro=h('div','row'),r=h('div','row');r.style.marginTop='10px';pro.style.marginTop='14px';
   const hear=(i,t=0,d=1.2)=>{const c=chordsIn(key)[i],v=voice(c.ns);return{t,d,m:[midi(c.ns[0])-12,...v.map(midi)],g:.32,el:[...lightKeys(kb,v),wrap.children[i]]};};
+  const run=(q,b)=>{hist=q;trail();const bt=60/bpm()*2;play(q.map((i,j)=>({...hear(i,j*bt,bt*.95),on:()=>sel(i)})),{btn:b});};
   function draw(){const cs=chordsIn(key);wrap.style.gridTemplateColumns=`repeat(${cs.length},minmax(72px,1fr))`;
     wrap.replaceChildren(...cs.map((c,i)=>btn(`<b>${c.r}</b><span>${c.name}</span>`,'fn '+c.f,()=>{sel(i);hist=[...hist,i].slice(-8);trail();play([hear(i)]);})));
-    const [nm,seq_]=PRE[key];r.replaceChildren(btn('Play '+(key==='G'?nm:'the chords of '+nm),'btn',b=>{hist=seq_;trail();const bt=60/bpm()*2;play(seq_.map((i,j)=>({...hear(i,j*bt,bt*.95),on:()=>sel(i)})),{btn:b});}),
-      btn('Play my chords','btn ghost',b=>{if(!hist.length)return;const q=[...hist],bt=60/bpm()*2;play(q.map((i,j)=>({...hear(i,j*bt,bt*.95),on:()=>sel(i)})),{btn:b});}),btn('Clear','btn ghost',()=>{hist=[];trail();}));
+    pro.replaceChildren(h('span','lb','Play'),...PROG[/m$/.test(key)?'minor':'major'].map(([nums,tag])=>btn(nums.join(' – ')+(tag?` (${tag})`:''),'btn ghost',b=>run(nums.map(n=>cs.findIndex(c=>c.r===n)),b))));
     hist=[];trail();sel(0);}
-  function sel(i){const c=chordsIn(key)[i];kb.paint(marksOf(voice(c.ns)));read.innerHTML=`<b>${c.r} = ${c.name}</b>: ${c.ns.map(show).join(' ')}. ${{home:'It feels settled.',away:'It moves away from home.',pull:c.r===c.r.toUpperCase()?'It leans towards home.':'It leans towards home, but gently.'}[c.f]}`;}
-  const trail=()=>{line_.innerHTML=hist.length?hist.map(i=>chordsIn(key)[i].r).join(' <i>→</i> '):'<i>Tap chords to build your own progression.</i>';};
-  const c=choose('Key',K,key,v=>{key=v;stop();draw();});draw();
+  function sel(i){const c=chordsIn(key)[i];kb.paint(marksOf(voice(c.ns)));read.innerHTML=`<b>${c.r} in ${keyLong(key)} = ${c.name}</b>: ${c.ns.map(show).join(' ')}. ${{home:'It feels settled.',away:'It moves away from home.',pull:c.r===c.r.toUpperCase()?'It leans towards home.':'It leans towards home, but gently.'}[c.f]}`;}
+  const trail=()=>{line_.innerHTML=hist.length?hist.map(i=>{const c=chordsIn(key)[i];return `${c.r} <i>${c.name}</i>`;}).join(' <i>→</i> '):'<i>Tap chords to build your own progression, or pick a ready-made one below.</i>';};
+  const kp=keyPick(key,v=>{key=v;stop();draw();});draw();
+  r.append(btn('Play my chords','btn',b=>{if(hist.length)run([...hist],b);}),btn('Clear','btn ghost',()=>{hist=[];trail();}));
   const k2=h('div','key','<span><i style="background:var(--lh)"></i>home</span><span><i style="background:var(--gold-fill)"></i>away</span><span><i style="background:var(--rh)"></i>pulls back</span>');
-  c.style.marginBottom='14px';return labCard('The chords of a key',c,wrap,k2,line_,kb,read,r);
+  kp.style.marginBottom='14px';return labCard('The chords of any key',h('p','hint','All twelve major and twelve minor keys. The same numerals work in every one. Legacy Drive lives in D minor, Interstellar in A minor, Ye Qu (gently) in E minor and Celestial Symphony in C major.'),kp,wrap,k2,line_,kb,read,pro,r);
 },
 cadence(){
-  let t='authentic',key='C';const kb=keyboard({lo:55,hi:79,onKey(){}}),read=h('p','read'),lab=h('div','steps');
+  let t='authentic',key='C';const kb=keyboard({lo:53,hi:77,onKey(){}}),read=h('p','read'),lab=h('div','steps');
   const go=b=>{const c=CAD(key)[t],bt=.95;play(c.ch.map((x,i)=>({t:i*bt,d:i===c.ch.length-1?1.7:bt,m:[midi(x.b),...x.v.map(midi)],g:.34,el:lightKeys(kb,x.v),on:()=>paint(i)})),{btn:b});};
-  const paint=i=>{const c=CAD(key)[t],x=c.ch[i],g=c.gold[i]||[];kb.paint(Object.fromEntries(x.v.map(n=>[midi(n),{c:g.includes(show(n))?'gold':'rh',t:show(n)}])));lab.innerHTML=c.ch.map((y,j)=>j===i?`<b>${y.n}</b>`:`<i>${y.n}</i>`).join(' <i>→</i> ');};
+  const paint=i=>{const c=CAD(key)[t],x=c.ch[i],g=c.gold[i]||[];kb.paint(Object.fromEntries(x.v.map(n=>[midi(n),{c:g.includes(show(n))?'gold':'rh',t:show(n)}])));
+    lab.innerHTML=c.ch.map((y,j)=>{const nm=`${y.n} <span>${y.name}</span>`;return j===i?`<b>${nm}</b>`:`<i>${nm}</i>`;}).join(' <i>→</i> ');};
   const draw=()=>{const c=CAD(key)[t];paint(c.ch.length-2);read.innerHTML=c.say;};
   const a=choose('Ending',[['authentic','Full stop'],['half','Comma'],['plagal','Amen'],['deceptive','Surprise']],t,v=>{t=v;draw();go(null);});
-  const k=choose('Key',['C','G','F','D'].map(x=>[x,x]),key,v=>{key=v;draw();go(null);});
-  const r=h('div','row');r.append(btn('Hear it','btn',go));r.style.marginTop='12px';lab.style.margin='14px 0 8px';draw();return labCard('Four ways to end a phrase',a,k,lab,kb,read,r);
+  const kp=keyPick(key,v=>{key=v;draw();go(null);});
+  const r=h('div','row');r.append(btn('Hear it','btn',go));r.style.marginTop='12px';lab.style.margin='14px 0 8px';draw();return labCard('Four ways to end a phrase, in any key',a,kp,lab,kb,read,r);
 },
 pattern(){
-  const CHS=[['A2',['A2','C3','E3','A3']],['F2',['F2','A2','C3','F3']],['C3',['C3','E3','G3','C4']],['G2',['G2','B2','D3','G3']]];
-  /* each pattern: [16th, length, chord-tone indexes] over one 4/4 bar */
-  const P={block:['Block chords',[[0,16,[0,1,2]]],'All at once. Plain and strong.'],
-    broken:['Broken chord',[0,1,2,3,2,1,2,1].map((k,i)=>[i*2,2,[k]]),'One note at a time, up and back. Tron Legacy opens with a rolling figure like this.'],
-    alberti:['Alberti bass',[0,2,1,2,0,2,1,2].map((k,i)=>[i*2,2,[k]]),'Low, high, middle, high. The classical way to keep a chord moving.'],
-    octave:['Bass and chord',[[0,4,[0]],[4,4,[1,2]],[8,4,[0]],[12,4,[1,2]]],'The bass on 1 and 3, the chord on 2 and 4. Steady, like a march.'],
-    push:['3 + 3 + 2',[[0,3,[0,3]],[3,3,[2]],[6,2,[0,3]],[8,3,[0,3]],[11,3,[2]],[14,2,[0,3]]],'Accents land off the beat, which drives the music forward. This is Legacy Drive’s left hand.']};
-  let p='broken';const kb=keyboard({lo:36,hi:62,onKey(){}}),read=h('p','read');
-  const go=b=>{const sp=60/bpm()/4;play(CHS.flatMap(([,ns],bar)=>P[p][1].map(([t,d,ix])=>({t:(bar*16+t)*sp,d:d*sp,m:ix.map(i=>midi(ns[i])),g:.26,el:ix.map(i=>kb.keys[midi(ns[i])]),on:()=>kb.paint(marksOf(ns,'lh'))}))),{btn:b});};
-  const draw=()=>{kb.paint(marksOf(CHS[0][1],'lh'));read.innerHTML=`<b>${P[p][0]}.</b> ${P[p][2]}`;};
-  const c=choose('Left hand',Object.entries(P).map(([k,v])=>[k,v[0]]),p,v=>{p=v;draw();go(null);});
-  const r=h('div','row');r.append(btn('Hear it','btn',go));r.style.marginTop='12px';c.style.marginBottom='14px';draw();return labCard('Same chords, five left hands',h('p','hint','The chords are always Am, F, C, G. Only the pattern changes.'),c,kb,read,r);
+  let p='broken',key='C';const kb=keyboard({lo:36,hi:67,onKey(){}}),read=h('p','read'),hint=h('p','hint');
+  const chs=()=>{const t=shift(key);return [['A2','C3','E3','A3'],['F2','A2','C3','F3'],['C3','E3','G3','C4'],['G2','B2','D3','G3']].map(c=>c.map(t));};
+  const go=b=>{const sp=60/bpm()/4,C=chs();play(C.flatMap((ns,bar)=>PATS[p][1].map(([t,d,ix])=>({t:(bar*16+t)*sp,d:d*sp,m:ix.map(i=>midi(ns[i])),g:.26,el:ix.map(i=>kb.keys[midi(ns[i])]),on:()=>kb.paint(marksOf(ns,'lh'))}))),{btn:b});};
+  const draw=()=>{const C=chs();kb.paint(marksOf(C[0],'lh'));read.innerHTML=`<b>${PATS[p][0]}.</b> ${PATS[p][2]}`;
+    hint.innerHTML=`The chords are always <b>${C.map((c,i)=>chName(c[0],i?'major':'minor')).join(', ')}</b>, which is vi – IV – I – V in ${pretty(key)} major. Only the pattern changes.`;};
+  const c=choose('Left hand',Object.entries(PATS).map(([k,v])=>[k,v[0]]),p,v=>{p=v;draw();go(null);});
+  const kc=choose('Key',MAJK.map(x=>[x,pretty(x)]),key,v=>{key=v;draw();go(null);});
+  const r=h('div','row');r.append(btn('Hear it','btn',go));r.style.marginTop='12px';kc.style.marginBottom='14px';draw();return labCard('Same chords, six left hands, any key',hint,c,kc,kb,read,r);
 }};
 
+/* each pattern: [16th, length, chord-tone indexes] over one 4/4 bar of a four-note chord shape (root, 3rd, 5th, root) */
+const PATS={block:['Block chords',[[0,16,[0,1,2]]],'All at once. Plain and strong.'],
+  broken:['Broken chord',[0,1,2,3,2,1,2,1].map((k,i)=>[i*2,2,[k]]),'One note at a time, up and back. Tron Legacy opens with a rolling figure like this.'],
+  alberti:['Alberti bass',[0,2,1,2,0,2,1,2].map((k,i)=>[i*2,2,[k]]),'Low, high, middle, high. The classical way to keep a chord moving.'],
+  octave:['Bass and chord',[[0,4,[0]],[4,4,[1,2]],[8,4,[0]],[12,4,[1,2]]],'The bass on 1 and 3, the chord on 2 and 4. Steady, like a march.'],
+  pulse:['Octave pulse',[0,2,4,6,8,10,12,14].map(t=>[t,2,[0,3]]),'The same octave eight times a bar. Simple, and it builds energy quickly.'],
+  push:['3 + 3 + 2',[[0,3,[0,3]],[3,3,[2]],[6,2,[0,3]],[8,3,[0,3]],[11,3,[2]],[14,2,[0,3]]],'Accents land off the beat, which drives the music forward. This is Legacy Drive’s left hand.']};
+const PROG={major:[[['I','IV','V','I']],[['I','V','vi','IV']],[['I','vi','IV','V']],[['ii','V','I'],'Celestial Symphony'],[['vi','IV','I','V']],[['I','V','vi','iii','IV','I','IV','V'],'Canon']],
+  minor:[[['i','iv','V','i']],[['i','VI','III','VII']],[['i','VII','VI','V']],[['i','VI','III','v'],'Legacy Drive'],[['VI','VII','i','VII'],'Interstellar'],[['i','VII','VI','III','iv','V','i'],'Ye Qu, gently']]};
+
+/* the twelve major keys and their relative minors, both clockwise round the circle */
+const MAJK=KEYS.map(k=>k[0]),MINK=['A','E','B','F#','C#','G#','Eb','Bb','F','C','G','D'];
+const ORD='FCGDAEB';
+const sigNames=n=>n?`${sigText(n)} (${(n>0?[...ORD].slice(0,n).map(x=>x+'♯'):[...ORD].reverse().slice(0,-n).map(x=>x+'♭')).join(' ')})`:sigText(n);
+/* two rows of buttons: major or minor, then which of the twelve. Calls fn with 'D' or 'Dm'. */
+function keyPick(start,fn,modes=true){
+  let mn=/m$/.test(start),r=start.replace(/m$/,'');const w=h('div'),pcOf=x=>midi(x+'4')%12;
+  const row=(list,m)=>choose('Key',list.map(x=>[x,pretty(x)+(m?'m':'')]),list.includes(r)&&m===mn?r:list[0],v=>{r=v;fn(r+(mn?'m':''));});
+  const rows=[row(MAJK,false),row(MINK,true)],sync=()=>{rows[0].hidden=mn;rows[1].hidden=!mn;};
+  if(modes)w.append(choose('Mode',[['maj','Major'],['min','Minor']],mn?'min':'maj',v=>{const p=pcOf(r);mn=v==='min';r=(mn?MINK:MAJK).find(x=>pcOf(x)===p);rows[mn?1:0].set(r);sync();fn(r+(mn?'m':''));}));
+  w.append(...rows);sync();return w;
+}
+
 const low=n=>n+(midi(n+'4')>=66?'3':'4');               // keep scales inside the two octaves shown
-function scaleLab(title,roots,kinds){
+function scaleLab(title,roots,kinds,mode){
   let r=roots[0],k=Object.keys(kinds)[0];
-  const kb=keyboard({lo:54,hi:81,onKey(){}}),st=h('div'),steps=h('div','steps'),read=h('p','read');
+  const kb=keyboard({lo:54,hi:81,onKey(){}}),st=h('div'),steps=h('div','steps'),fg=h('div','steps'),read=h('p','read');
   const cur=()=>scale(low(r),kinds[k]);
   const go=b=>{const n=cur();play(seq(n,.36).map((x,i)=>({...x,el:[kb.keys[midi(n[i])],st.firstChild.els[i]]})),{btn:b});};
-  function draw(){const n=cur(),nat=kinds.natural&&scale(low(r),kinds.natural),diff=i=>nat&&nat[i]!==n[i];
-    kb.paint(Object.fromEntries(n.map((x,i)=>[midi(x),{c:diff(i)?'gold':'rh',t:show(x)}])));
+  function draw(){const n=cur(),nat=kinds.natural&&scale(low(r),kinds.natural),diff=i=>nat&&nat[i]!==n[i],rf=fing(mode,'rh',r,k),lf=fing(mode,'lh',r,k);
+    kb.paint(Object.fromEntries(n.map((x,i)=>[midi(x),{c:diff(i)?'gold':'rh',t:show(x),f:rf[i]}])));
     st.replaceChildren(staff({notes:n.map((x,i)=>({n:x,t:String(i%7+1),c:diff(i)?'gold':''})),label:`${show(r)} scale`}));
     steps.innerHTML='<i>steps:</i> '+n.slice(1).map((x,i)=>{const d=midi(x)-midi(n[i]);return d===1?'<i class="h">half</i>':d===2?'whole':'<b>1½</b>';}).join(' <i>·</i> ');
-    read.innerHTML=nat?({natural:`<b>${show(r)} natural minor.</b> The 7th note, ${show(n[6])}, is a whole step below home, so it doesn’t pull very hard.`,
-      harmonic:`<b>${show(r)} harmonic minor.</b> The 7th is raised to <b>${show(n[6])}</b>, a half step from home. Now it pulls.`,
-      melodic:`<b>${show(r)} melodic minor, going up.</b> The 6th is raised too, which smooths out the big gap. Coming down, use the natural form.`}[k])
-      :`<b>${show(r)} major.</b> Half steps fall between notes 3–4 and 7–8. Everything else is a whole step.`;}
+    fg.innerHTML=`<i>fingers, going up:</i> right ${rf.join(' ')} <i>·</i> left ${lf.join(' ')}`;
+    read.innerHTML=nat?({natural:`<b>${show(r)} natural minor.</b> ${n.slice(0,7).map(show).join(' ')}. The 7th note, ${show(n[6])}, is a whole step below home, so it doesn’t pull very hard.`,
+      harmonic:`<b>${show(r)} harmonic minor.</b> ${n.slice(0,7).map(show).join(' ')}. The 7th is raised to <b>${show(n[6])}</b>, a half step from home. Now it pulls.`,
+      melodic:`<b>${show(r)} melodic minor, going up.</b> ${n.slice(0,7).map(show).join(' ')}. The 6th is raised too, which smooths out the big gap. Coming down, use the natural form.`}[k])
+      :`<b>${show(r)} major.</b> ${n.slice(0,7).map(show).join(' ')}. Half steps fall between notes 3–4 and 7–8. Everything else is a whole step.`;}
   const a=choose(Object.keys(kinds).length>1?'Home':'Start on',roots.map(x=>[x,pretty(x)]),r,v=>{r=v;draw();go(null);});
-  const kids=[a];if(Object.keys(kinds).length>1)kids.push(choose('Kind',Object.keys(kinds).map(x=>[x,x[0].toUpperCase()+x.slice(1)]),k,v=>{k=v;draw();go(null);}));
-  const b=h('div','row');b.append(btn('Hear it','btn',go));b.style.marginTop='12px';draw();st.style.marginTop='14px';return labCard(title,...kids,st,kb,steps,read,b);
+  const kids=[a];if(Object.keys(kinds).length>1)kids.push(choose('Kind',Object.keys(kinds).map(x=>[x,cap(x)]),k,v=>{k=v;draw();go(null);}));
+  const b=h('div','row');b.append(btn('Hear it','btn',go));b.style.marginTop='12px';draw();st.style.marginTop='14px';return labCard(title,...kids,st,kb,steps,fg,read,b);
 }
 const SAY={major:'Bright and settled.',minor:'Darker. Only the middle note moved, down one half step.',diminished:'Tense and small. Two minor thirds stacked.',augmented:'Unsettled and strange. Two major thirds stacked.',
- sus4:'The 3rd is pushed up to the 4th. It hangs there until you let it fall back.',sus2:'The 3rd drops to the 2nd. Open, neither major nor minor.','dominant 7th':'A major chord with a minor 7th. It pushes strongly towards the chord a 4th above.','major 7th':'A major chord with a major 7th. Soft and dreamy.','minor 7th':'A minor chord with a minor 7th. Mellow.','6th':'A major chord with the 6th added. Warm and open.'};
+ sus4:'The 3rd is pushed up to the 4th. It hangs there until you let it fall back.',sus2:'The 3rd drops to the 2nd. Open, neither major nor minor.','dominant 7th':'A major chord with a minor 7th. It pushes strongly towards the chord a 4th above.','major 7th':'A major chord with a major 7th. Soft and dreamy.','minor 7th':'A minor chord with a minor 7th. Mellow.','6th':'A major chord with the 6th added. Warm and open.',
+ 'half-diminished':'A diminished triad with a minor 7th. Uneasy. In a minor key it leads to V.',add9:'A major chord with the 9th on top. The 9th is the 2nd note of the scale, one octave up. Bright and wide.'};
 function chordLab(title,quals,inv=false){
-  let root='C',q=quals[0],k=0;const kb=keyboard({lo:60,hi:86,onKey(){}}),st=h('div'),read=h('p','read'),pr=h('div','pair');
-  const cur=()=>invert(chord(root+'4',q),k);
+  let pc=0,q=quals[0],k=0;const kb=keyboard({lo:60,hi:88,onKey(){}}),st=h('div'),read=h('p','read'),pr=h('div','pair');
+  const root=()=>spell(pc,x=>chord(x,q)),cur=()=>invert(chord(root(),q),k);
   const go=b=>{const n=cur(),ks=lightKeys(kb,n),x=n.map((m,i)=>({t:i*.28,d:.3,m:[midi(m)],el:ks[i]}));const t=n.length*.28+.1;x.push({t,d:1.5,m:n.map(midi),g:.32,el:ks});
-    if(q==='sus4'){const r=chord(root+'4','major');x.push({t:t+1.5,d:1.6,m:r.map(midi),g:.32,on:()=>kb.paint(marksOf(r,'lh'))});}
+    if(q==='sus4'||q==='sus2'){const r=chord(root(),'major');x.push({t:t+1.5,d:1.6,m:r.map(midi),g:.32,on:()=>kb.paint(marksOf(r,'lh'))});}
     play(x,{btn:b,end:()=>draw()});};
-  function draw(){const n=cur(),tri=chord(root+'4',q),bass=n[0];
-    kb.paint(Object.fromEntries(n.map(x=>[midi(x),{c:show(x)===show(root+'4')&&inv?'gold':'rh',t:show(x)}])));
-    st.replaceChildren(staff({width:190,notes:[{n,d:16,t:chName(root,q)+(k?'/'+show(bass):'')}]}));
+  function draw(){const rt=root(),n=cur(),tri=chord(rt,q),bass=n[0];
+    kb.paint(Object.fromEntries(n.map(x=>[midi(x),{c:show(x)===show(rt)&&inv?'gold':'rh',t:show(x)}])));
+    st.replaceChildren(staff({width:190,notes:[{n,d:16,t:chName(rt,q)+(k?'/'+show(bass):'')}]}));
+    [...a.querySelectorAll('button')].forEach((b,i)=>{b.textContent=show(spell(i,x=>chord(x,q)));});
     const nm=['Root position','First inversion','Second inversion'][k];
-    read.innerHTML=inv?`<b>${nm}: ${chName(root,q)}${k?' over '+show(bass):''}.</b> From the bottom: ${n.map(show).join(' ')}. The root, ${show(root+'4')}, is gold.`
-      :`<b>${chName(root,q)}</b>: ${tri.map(show).join(' ')}. ${SAY[q]}`;}
-  const a=choose('Root',['C','D','E','F','G','A','Bb'].map(x=>[x,pretty(x)]),root,v=>{root=v;draw();go(null);});
-  const b=choose('Kind',quals.map(x=>[x,x[0].toUpperCase()+x.slice(1)]),q,v=>{q=v;draw();go(null);});
+    read.innerHTML=inv?`<b>${nm}: ${chName(rt,q)}${k?' over '+show(bass):''}.</b> From the bottom: ${n.map(show).join(' ')}. The root, ${show(rt)}, is gold.`
+      :`<b>${chName(rt,q)}</b>: ${tri.map(show).join(' ')}. ${SAY[q]}`+(q.startsWith('sus')?` Listen for it settling onto ${chName(rt,'major')}.`:'');}
+  const a=choose('Root',SP12.map((x,i)=>[i,pretty(x[0])]),pc,v=>{pc=+v;draw();go(null);});
+  const b=choose('Kind',quals.map(x=>[x,cap(x)]),q,v=>{q=v;draw();go(null);});
   const kids=[a,b];if(inv)kids.push(choose('Shape',[[0,'Root'],[1,'1st inversion'],[2,'2nd inversion']],k,v=>{k=+v;draw();go(null);}));
   const r=h('div','row');r.append(btn('Hear it','btn',go));r.style.marginTop='12px';pr.append(st,kb);draw();return labCard(title,...kids,pr,read,r);
 }
 /* chords of a key, triads only; minor keys also get the borrowed major V */
 function chordsIn(key){
-  const mn=key.endsWith('m'),root=key.replace('m','')+'3',sc=scale(root,mn?MIN.natural:MAJ);
+  const mn=/m$/.test(key),root=key.replace(/m$/,'')+'3',sc=scale(root,mn?MIN.natural:MAJ);
   const Q=mn?['minor','diminished','major','minor','minor','major','major']:['major','minor','minor','major','major','minor','diminished'];
   const R=mn?['i','ii°','III','iv','v','VI','VII']:['I','ii','iii','IV','V','vi','vii°'];
   const F=mn?['home','away','home','away','pull','away','pull']:['home','away','home','away','pull','home','pull'];
@@ -670,21 +753,289 @@ function chordsIn(key){
 }
 /* put any triad in the octave around middle C so chords move by small steps */
 function voice(ns){return [0,1,2].map(k=>{let v=invert(ns,k);while(midi(v[0])<59)v=v.map(n=>up(n,7,12));while(midi(v[0])>70)v=v.map(n=>up(n,-7,-12));return v;}).sort((a,b)=>Math.abs(midi(a[1])-64)-Math.abs(midi(b[1])-64))[0];}
+/* move anything written in C (or C minor) to another key, by the shortest way up or down */
+function shift(key){const r=key.replace(/m$/,''),sm=((midi(r+'4')-60+5)%12+12)%12-5;let l=LET.indexOf(r[0]);if(sm<0&&l)l-=7;return n=>up(n,l,sm);}
 function CAD(key){
-  const t=n=>{const d=KEY_UP[key];return n.map(x=>up(x,d[0],d[1]));},o=(n,v,b)=>({n,v:t(v),b:t([b])[0]});
-  const I=o('I',['C4','E4','G4'],'C3'),IVc=o('IV',['C4','F4','A4'],'F2'),V=o('V',['B3','D4','G4'],'G2'),V7=o('V7',['B3','F4','G4'],'G2'),vi=o('vi',['C4','E4','A4'],'A2');
-  const lead=show(t(['B3'])[0]),four=show(t(['F4'])[0]);
-  return {authentic:{ch:[I,IVc,V7,I],gold:{2:[lead,four]},say:`<b>V7 → I, the full stop.</b> The gold notes do the work: ${lead} climbs a half step to ${show(I.v[0])}, and ${four} falls a half step to ${show(I.v[1])}.`},
-   half:{ch:[I,vi,IVc,V],gold:{3:[lead]},say:'<b>Ending on V, the comma.</b> It stops while the tension is still up, so you expect more.'},
-   plagal:{ch:[I,vi,IVc,I],gold:{},say:'<b>IV → I, the “Amen”.</b> It comes home softly, with no leading note.'},
-   deceptive:{ch:[I,IVc,V7,vi],gold:{2:[lead,four]},say:'<b>V7 → vi, the surprise.</b> Everything promises home, and then the bass steps up to the wrong chord.'}};
+  const mn=/m$/.test(key),t=shift(key),o=(n,q,v,b)=>{const B=t(b);return{n,name:chName(B,q),v:v.map(t),b:B};};
+  const I=o(mn?'i':'I',mn?'minor':'major',mn?['C4','Eb4','G4']:['C4','E4','G4'],'C3'),S=o(mn?'iv':'IV',mn?'minor':'major',mn?['C4','F4','Ab4']:['C4','F4','A4'],'F2'),
+    V=o('V','major',['B3','D4','G4'],'G2'),V7=o('V7','dominant 7th',['B3','F4','G4'],'G2'),six=o(mn?'VI':'vi',mn?'major':'minor',mn?['C4','Eb4','Ab4']:['C4','E4','A4'],mn?'Ab2':'A2');
+  const lead=show(t('B3')),four=show(t('F4'));
+  return {authentic:{ch:[I,S,V7,I],gold:{2:[lead,four]},say:`<b>${V7.name} → ${I.name}: V7 → ${I.n}, the full stop.</b> The gold notes do the work: ${lead} climbs a half step to ${show(I.v[0])}, and ${four} falls a ${mn?'whole':'half'} step to ${show(I.v[1])}.`},
+   half:{ch:[I,six,S,V],gold:{3:[lead]},say:`<b>Ending on ${V.name}: V, the comma.</b> It stops while the tension is still up, so you expect more.`},
+   plagal:{ch:[I,six,S,I],gold:{},say:`<b>${S.name} → ${I.name}: ${S.n} → ${I.n}, the “Amen”.</b> It comes home softly, with no leading note.`},
+   deceptive:{ch:[I,S,V7,six],gold:{2:[lead,four]},say:`<b>${V7.name} → ${six.name}: V7 → ${six.n}, the surprise.</b> Everything promises home, and then the bass steps up to the wrong chord.`}};
 }
-const KEY_UP={C:[0,0],G:[-3,-5],F:[3,5],D:[1,2]};
+
+/* ══ every key: tables, grids, ear training, drills that move to any key ══ */
+function table(head,rows){
+  const t=h('table','ref'),hd=h('tr');head.forEach(x=>hd.append(h('th','',x)));hd.append(h('th'));t.append(hd);
+  rows.forEach(r=>{const tr=h('tr',r.on?'on':'');r.cells.forEach(c=>tr.append(h('td','',String(c))));const td=h('td');if(r.go)td.append(btn('Hear','btn ghost sm',b=>r.go(b,tr)));tr.append(td);t.append(tr);});
+  const w=h('div','tblwrap');w.append(t);return w;
+}
+/* a drill with rows of choices above it; every combination is listed in PD so the checks can walk them all */
+const PD=[];
+function pickDrill(rows,make){
+  const w=h('div','pickd'),slot=h('div'),v=rows.map(r=>r[2]);
+  rows.forEach((r,i)=>w.append(choose(r[0],r[1],r[2],x=>{v[i]=x;stop();slot.replaceChildren(make(...v));})));
+  slot.append(make(...v));w.append(slot);PD.push({rows,make});return w;
+}
+const K12=MAJK.map(x=>[x,pretty(x)]),M12=MINK.map(x=>[x,pretty(x)+'m']),N12=SP12.map((x,i)=>[i,x.map(pretty).join(' / ')]);
+const pos=r=>{r.pos=true;return r;};                    // the hand stays in one place, so a thumb may sit on a black key
+const isBlack=n=>!WHITE.includes(midi(n)%12);
+
+/* ── standard scale fingerings, one octave going up ── */
+const F1=[1,2,3,1,2,3,4,5],F2=[5,4,3,2,1,3,2,1],FB=[3,2,1,4,3,2,1,3],F4=[1,2,3,4,1,2,3,4],FS=[3,4,1,2,3,1,2,3];
+const FING={major:{rh:{F:F4,'F#':[2,3,4,1,2,3,1,2],Db:[2,3,1,2,3,4,1,2],Ab:FS,Eb:[3,1,2,3,4,1,2,3],Bb:[2,1,2,3,1,2,3,4]},
+    lh:{B:[4,3,2,1,4,3,2,1],'F#':[4,3,2,1,3,2,1,4],Db:FB,Ab:FB,Eb:FB,Bb:FB}},
+  minor:{rh:{F:F4,'F#':FS,'C#':FS,'G#':FS,Eb:[3,1,2,3,4,1,2,3],Bb:[2,1,2,3,1,2,3,4]},
+    lh:{B:[4,3,2,1,4,3,2,1],'F#':[4,3,2,1,3,2,1,4],'C#':FB,'G#':[3,2,1,3,2,1,4,3],Eb:[2,1,4,3,2,1,3,2],Bb:[2,1,3,2,1,4,3,2]}}};
+const MEL={'F#':[2,3,1,2,3,4,1,2],'C#':[2,3,1,2,3,4,1,2]};      // melodic minor raises the 6th onto a black key, so the thumb moves
+const fing=(mode,hand,k,kind)=>(kind==='melodic'&&hand==='rh'&&MEL[k])||FING[mode][hand][k]||(hand==='rh'?F1:F2);
+const patOf=(mode,kind)=>mode==='major'?MAJ:MIN[kind||'natural'];
+function scaleDrill(mode,k,kind){
+  const pat=patOf(mode,kind),o=+low(k).slice(-1),rf=fing(mode,'rh',k,kind),lf=fing(mode,'lh',k,kind);
+  const row=(oct,f)=>{const a=scale(k+oct,pat),d=[...scale(k+oct,mode==='minor'&&kind==='melodic'?MIN.natural:pat)].reverse().slice(1);return line([...a,...d],[...f,...[...f].reverse().slice(1)],[...Array(14).fill(2),4]);};
+  const n=scale(k+'4',pat),bl=n.slice(0,7).filter(isBlack).map(show),th=f=>[...new Set(n.filter((_,i)=>f[i]===1).map(show))].join(' and ');
+  let tip=(bl.length?`Black keys: <b>${bl.join(' ')}</b>. `:'All white keys. ')+(rf===F1&&lf===F2?'The usual fingers: the right thumb passes under after 3, and the left hand’s 3 crosses over after the thumb.':`Thumbs stay on white keys. The right thumb plays ${th(rf)}, the left thumb plays ${th(lf)}.`);
+  if(kind==='harmonic')tip+=` The raised 7th is <b>${show(n[6])}</b>: feel the wide reach before it, then the short step home.`;
+  if(kind==='melodic')tip+=` Going up, the 6th and 7th are raised (${show(n[5])}, ${show(n[6])}). Coming down they go back to natural.`;
+  return drill(`${pretty(k)} ${mode==='major'?'major':kind+' minor'}`,row(o,rf),row(o-1,lf),tip);
+}
+function fiveDrill(mode,k){
+  const o=+low(k).slice(-1),mk=(oct,f)=>{const n=scale(k+oct,patOf(mode)).slice(0,5);return pos(line([...n,...[...n].reverse().slice(1)],[...f,...[...f].reverse().slice(1)],[...Array(8).fill(2),16]));};
+  const n=scale(k+'4',patOf(mode)).slice(0,5);
+  return drill(`${pretty(k)} ${mode}, five fingers`,mk(o,[1,2,3,4,5]),mk(o-1,[5,4,3,2,1]),`The first five notes of ${pretty(k)} ${mode}: <b>${n.map(show).join(' ')}</b>. One finger for each key, and the hand doesn’t move.${mode==='minor'?' Only the middle finger differs from the major pattern.':''}`);
+}
+function relDrill(i){
+  const [k,,m]=KEYS[i],mi=MINK[i],a=scale(low(k),MAJ),b=scale(low(mi),MIN.natural),f=fing('major','rh',k),g=fing('minor','rh',mi),ud=(n,f_)=>[[...n,...[...n].reverse().slice(1)],[...f_,...[...f_].reverse().slice(1)]];
+  const [n1,f1]=ud(a,f),[n2,f2]=ud(b,g);
+  return drill(`${pretty(k)} major, then ${pretty(mi)} minor`,line([...n1,...n2],[...f1,...f2],[...Array(14).fill(2),4,...Array(14).fill(2),4]),null,`Both use ${sigNames(KEYS[i][1])}: the same keys, two different homes. ${pretty(mi)} is the 6th note of ${pretty(k)} major.${i===6?' E♭ minor is D♯ minor written with flats.':''}`);
+}
+/* ── intervals ── */
+function growDrill(k){const o=+low(k).slice(-1),mk=(oct,f)=>{const n=scale(k+oct,MAJ);return pos(line([1,2,3,4].flatMap(i=>[n[0],n[i]]),f,2));};
+  return drill(`Growing intervals from ${pretty(k)}`,mk(o,[1,2,1,3,1,4,1,5]),mk(o-1,[5,4,5,3,5,2,5,1]),'Say each one as you play it: second, third, fourth, fifth.');}
+function wideDrill(k){const n=scale(low(k),MAJ);
+  return drill(`Fifth to octave from ${pretty(k)}`,pos(line([4,5,6,7].flatMap(i=>[n[0],n[i],[n[0],n[i]]]),[1,5,[1,5],1,5,[1,5],1,5,[1,5],1,5,[1,5]],[2,2,4,2,2,4,2,2,4,2,2,4])),null,`Thumb and little finger only: ${[4,5,6,7].map(i=>show(n[0])+'–'+show(n[i])).join(', ')}. One note at a time, then together. Open the hand a little more each time and keep the wrist loose.`);}
+function thirdsDrill(k){const o=+low(k).slice(-1),ix=[0,2,1,3,2,4,3,1,0],mk=(oct,f)=>{const n=scale(k+oct,MAJ);return pos(line(ix.map(i=>n[i]),ix.map(i=>f[i]),[...Array(8).fill(2),16]));};
+  return drill(`Skipping in thirds, ${pretty(k)} major`,mk(o,[1,2,3,4,5]),mk(o-1,[5,4,3,2,1]),'Skip a key, step back, skip again. Every skip is a third: some are major and some are minor, and your ear will start to tell them apart.');}
+function openDrill(pc){const r=spell(pc,a=>[a,up(a,4,7),up(a,-2,-4),up(a,2,3)],pc<=6?3:2),lo_=up(r,-2,-4),sh=x=>[x,up(x,4,7),up(x,7,12)];
+  return drill(`Open fifths on ${show(r)}`,null,line([sh(r),sh(r),sh(lo_),sh(lo_)],Array(4).fill([5,2,1]),8),`${show(r)}, ${show(up(r,4,7))}, ${show(r)}: a fifth with a fourth on top, and no third. Then the same shape a major third lower, on ${show(lo_)}. This is Wukong’s left hand, moved.`);}
+/* ── triads and inversions ── */
+function triadDrill(pc){const r=spell(pc,a=>[...chord(a,'major'),...chord(a,'minor')]),mk=(root,f)=>line(['major','minor'].flatMap(q=>{const c=chord(root,q);return[c[0],c[1],c[2],c[1],c];}),[f[0],f[1],f[2],f[1],f,f[0],f[1],f[2],f[1],f],[2,2,2,2,8,2,2,2,2,8]);
+  const M=chord(r,'major'),m=chord(r,'minor');
+  return drill(`${chName(r,'major')}, then ${chName(r,'minor')}`,pos(mk(r,[1,3,5])),pos(mk(up(r,-7,-12),[5,3,1])),`Broken, then all together. Only the middle note changes: <b>${show(M[1])}</b> becomes <b>${show(m[1])}</b>, one half step lower.`);}
+function scaleTriadsDrill(k){const Q=['major','minor','minor','major','major','minor','diminished'],ix=[0,1,2,3,4,3,2,1],mk=(oct,f)=>{const sc=scale(k+oct,MAJ);return pos(line(ix.map(i=>chord(sc[i],Q[i])),Array(8).fill(f),4));},o=+low(k).slice(-1),sc=scale(k+'4',MAJ);
+  return drill(`Triads up the ${pretty(k)} major scale`,mk(o,[1,3,5]),mk(o-1,[5,3,1]),`Keep the hand shape and slide: <b>${[0,1,2,3,4].map(i=>chName(sc[i],Q[i])).join(', ')}</b>, then back down. Name each one as major or minor.`);}
+function shapesDrill(pc,q){const o=pc>=7?3:4,r=spell(pc,a=>chord(a,q),o),mk=(root,fs)=>{const c=chord(root,q);return line([0,1,2,1,0].map(k=>invert(c,k)),[0,1,2,1,0].map(k=>fs[k]),[4,4,4,4,16]);},c=chord(r,q);
+  return drill(`${chName(r,q)}, three shapes`,pos(mk(r,[[1,3,5],[1,2,5],[1,3,5]])),pos(mk(up(r,-7,-12),[[5,3,1],[5,3,1],[5,2,1]])),`${chName(r,q)}, ${chName(r,q)}/${show(c[1])}, ${chName(r,q)}/${show(c[2])}, and back. Watch the fingering: the middle finger changes with the shape.`);}
+function brokenInvDrill(pc,q){const o=pc>=7?3:4,r=spell(pc,a=>chord(a,q),o),c=chord(r,q),n=[...c,...c.map(x=>up(x,7,12)),...c.map(x=>up(x,14,24))];
+  return drill(`${chName(r,q)}, broken inversions`,pos(line([0,1,2,3,1,2,3,4,2,3,4,5,3].map(i=>n[i]),[1,2,3,5,1,2,4,5,1,2,4,5,2],[1,1,1,1,1,1,1,1,1,1,1,1,4])),null,'One group per beat. Each group starts one chord note higher than the last.');}
+function cadTriadDrill(key){const mn=/m$/.test(key),t=shift(key),T=mn?[['C4','Eb4','G4'],['C4','F4','Ab4'],['B3','D4','G4'],['C4','Eb4','G4']]:[['C4','E4','G4'],['C4','F4','A4'],['B3','D4','G4'],['C4','E4','G4']],c=CAD(key);
+  return drill(`${mn?'i – iv – V – i':'I – IV – V – I'} in ${keyLong(key)}`,pos(line(T.map(x=>x.map(t)),[[1,3,5],[1,3,5],[1,2,5],[1,3,5]],8)),pos(line(['C3','F3','G3','C3'].map(t),[5,2,1,5],8)),`<b>${[c.authentic.ch[0],c.authentic.ch[1],c.half.ch[3],c.authentic.ch[0]].map(x=>x.name).join(', ')}</b>. The right hand uses a root position, a second inversion and a first inversion, so it never has to jump.`);}
+/* ── colours ── */
+function susDrill(pc){const r=spell(pc,a=>[...chord(a,'sus4'),...chord(a,'major'),...chord(a,'sus2')]),b=up(r,-14,-24),M=chord(r,'major');
+  return drill(`${chName(r,'sus4')} and ${chName(r,'sus2')}, released`,pos(line([chord(r,'sus4'),M,chord(r,'sus2'),M],[[1,4,5],[1,3,5],[1,2,5],[1,3,5]],8)),pos(line([[b,up(b,7,12)],[b,up(b,7,12)]],[[5,1],[5,1]],16)),`Lean on the sus chord and relax into the release. Both times the moving finger lands on <b>${show(M[1])}</b>, the 3rd of ${chName(r,'major')}.`);}
+function sevenKindsDrill(pc){const Q=['major 7th','dominant 7th','minor 7th','major 7th'],r=spell(pc,a=>Q.flatMap(q=>chord(a,q))),c=Q.map(q=>chord(r,q));
+  return drill(`Three sevenths on ${show(r)}`,pos(line(c,Array(4).fill([1,2,3,5]),8)),null,`<b>${Q.map(q=>chName(r,q)).join(', ')}</b>. First the top note drops a half step (${show(c[0][3])} to ${show(c[1][3])}), then the 3rd does (${show(c[1][1])} to ${show(c[2][1])}).`);}
+function keySeventhsDrill(k){const sc=scale(midi(low(k))>=62?k+'3':low(k),MAJ),P=[[3,'major 7th'],[4,'dominant 7th'],[5,'minor 7th'],[1,'minor 7th']];
+  return drill(`Four sevenths in ${pretty(k)} major`,pos(line(P.map(([i,q])=>chord(sc[i],q)),Array(4).fill([1,2,3,5]),8)),null,`<b>${P.map(([i,q])=>chName(sc[i],q)).join(', ')}</b>: IVmaj7, V7, vi7 and ii7. Every note belongs to ${pretty(k)} major, and you get three different colours.`);}
+/* ── progressions: the right hand takes the nearest shape each time ── */
+function lead(prev,ns){let best=null,bd=1e9;for(let k=0;k<3;k++)for(let o=-2;o<=2;o++){const w=invert(ns,k).map(n=>up(n,7*o,12*o));if(midi(w[0])<55||midi(w[2])>84)continue;const d=w.reduce((a,n,i)=>a+Math.abs(midi(n)-midi(prev[i])),0);if(d<bd){bd=d;best=w;}}return best;}
+function voiced(key,nums){const cs=chordsIn(key);let prev=null;return nums.map(r=>{const c=cs.find(x=>x.r===r),v=prev?lead(prev,c.ns):voice(c.ns);prev=v;return{c,v};});}
+const slash=({c,v})=>c.name+(show(v[0])===show(c.ns[0])?'':'/'+show(v[0]));
+function progDrill(key,nums){const vs=voiced(key,nums),fg=({c,v})=>v.findIndex(n=>show(n)===show(c.ns[0]))===2?[1,2,5]:[1,3,5],d=nums.length===3?[8,8,16]:8;
+  return drill(`${nums.join(' – ')} in ${keyLong(key)}`,pos(line(vs.map(x=>x.v),vs.map(fg),d)),pos(line(vs.map(({c})=>{let b=bare(c.ns[0])+'2';if(midi(b)>42)b=up(b,-7,-12);return[b,up(b,7,12)];}),vs.map(()=>[5,1]),d)),`<b>${vs.map(slash).join(', ')}</b>. The right hand takes the nearest shape each time, so most fingers move by one step or stay where they are.`);}
+/* ── endings ── */
+function cadDrill(key){const mn=/m$/.test(key),t=shift(key),T=mn?[['C4','Eb4','G4'],['C4','F4','Ab4'],['B3','F4','G4'],['C4','Eb4','G4']]:[['C4','E4','G4'],['C4','F4','A4'],['B3','F4','G4'],['C4','E4','G4']],c=CAD(key).authentic.ch;
+  return drill(`${c.map(x=>x.n).join(' – ')} in ${keyLong(key)}`,pos(line(T.map(x=>x.map(t)),[[1,3,5],[1,3,5],[1,4,5],[1,3,5]],8)),pos(line(['C3','F3','G3','C3'].map(t),[5,2,1,5],8)),`<b>${c.map(x=>x.name).join(', ')}</b>. In the third chord, feel ${show(t('B3'))} wanting to rise and ${show(t('F4'))} wanting to fall.`);}
+function squeezeDrill(key){const mn=/m$/.test(key),t=shift(key),a=['B3','F4'].map(t),b=['C4',mn?'Eb4':'E4'].map(t),c=CAD(key).authentic.ch;
+  return drill(`Squeeze and release in ${keyLong(key)}`,pos(line([a,b,a,b],[[2,5],[2,4],[2,5],[2,4]],8)),pos(line(['G2','C3','G2','C3'].map(t),[4,1,4,1],8)),`${c[2].name} → ${c[3].name}. The two right-hand notes, ${a.map(show).join(' and ')}, are a tritone. They close in to ${b.map(show).join(' and ')}, each by one step.`);}
+function ownDrill(key){const t=shift(key),R=[['C4','E4','A4'],['C4','F4','A4'],['C4','E4','G4'],['B3','D4','G4']],Lh=['A2','E3','A3','E3','F2','C3','F3','C3','C3','G3','C4','G3','G2','D3','G3','D3'];
+  return drill(`Write your own, in ${pretty(key)} major`,pos(line(R.map(x=>x.map(t)),[[1,2,5],[1,3,5],[1,3,5],[1,2,5]],16)),pos(line(Lh.map(t),[5,2,1,2,5,2,1,2,5,2,1,2,5,2,1,2],4)),`<b>${['A2','F2','C3','G2'].map((x,i)=>chName(t(x),i?'major':'minor')).join(', ')}</b>: vi – IV – I – V. Learn it as written, then change the left hand using a pattern from the top of this lesson.`);}
+
+/* ══ written out for all twelve ═══════════════════════════ */
+function scaleRef(mode){
+  let kind='natural',on=-1;const kb=keyboard({lo:54,hi:81,onKey(){}}),tb=h('div');
+  const list=KEYS.map((k,i)=>mode==='major'?[k[0],k[1],'']:[MINK[i],i===6?-6:k[1],i===6?'Gb':k[0]]);
+  const draw=()=>tb.replaceChildren(table(mode==='major'?['Key','Notes','Key signature']:['Key','Notes','Same signature as'],list.map(([k,sg,rel],i)=>{
+    const n=scale(low(k),patOf(mode,kind)),nat=scale(low(k),patOf(mode));
+    return{on:i===on,cells:[`<b>${pretty(k)} ${mode}</b>`,n.slice(0,7).map((x,j)=>x!==nat[j]?`<b class="g">${show(x)}</b>`:show(x)).join(' '),mode==='major'?sigNames(sg):`${pretty(rel)} major, ${sigText(sg)}`],
+      go:()=>{on=i;draw();kb.paint(Object.fromEntries(n.map((x,j)=>[midi(x),{c:x!==nat[j]?'gold':'rh',t:show(x)}])));play(seq(n,.3).map((x,j)=>({...x,el:kb.keys[midi(n[j])]})));}};})));
+  draw();const kids=[kb];
+  if(mode==='minor')kids.unshift(choose('Kind',['natural','harmonic','melodic'].map(x=>[x,cap(x)]),kind,v=>{kind=v;stop();draw();}));
+  return labCard(mode==='major'?'All twelve major scales':'All twelve minor scales, three kinds each',...kids,tb);
+}
+function chordGrid(title,quals,hi=84){
+  const kb=keyboard({lo:60,hi,onKey(){}}),read=h('p','read','Tap a chord to see and hear it. Tap a column heading to hear that kind on all twelve notes.'),t=h('table','ref grid'),hd=h('tr'),cells=[];
+  const ns=(pc,q)=>chord(spell(pc,a=>chord(a,q)),q);
+  const shw=(pc,q)=>{const n=ns(pc,q);kb.paint(marksOf(n));read.innerHTML=`<b>${chName(n[0],q)}</b>: ${n.map(show).join(' ')}. ${SAY[q]}`;};
+  const blk=(pc,q,t0,el)=>({t:t0,d:.95,m:ns(pc,q).map(midi),g:.3,el,on:()=>shw(pc,q)});
+  hd.append(h('th'));quals.forEach((q,j)=>{const th=h('th');th.append(btn(cap(q),'btn ghost sm',b=>play(SP12.map((_,pc)=>blk(pc,q,pc,cells[pc][j])),{btn:b})));hd.append(th);});t.append(hd);
+  SP12.forEach((x,pc)=>{const tr=h('tr');tr.append(h('th','',x.map(pretty).join(' / ')));cells.push(quals.map(q=>{const n=ns(pc,q),td=h('td'),b=btn(`<b>${chName(n[0],q)}</b><span>${n.map(show).join(' ')}</span>`,'cellb',()=>{shw(pc,q);play([...n.map((y,i)=>({t:i*.2,d:.24,m:[midi(y)]})),{...blk(pc,q,n.length*.2+.05,b),on:null}]);});td.append(b);tr.append(td);return b;}));t.append(tr);});
+  const w=h('div','tblwrap');w.append(t);return labCard(title,kb,read,w);
+}
+const REF={
+major(){return scaleRef('major');},
+minor(){return scaleRef('minor');},
+triads(){return chordGrid('Every triad: 12 roots, 4 kinds',['major','minor','diminished','augmented']);},
+colours(){return chordGrid('Every colour chord: 12 roots, 8 kinds',['dominant 7th','major 7th','minor 7th','6th','sus4','sus2','half-diminished','add9'],88);},
+sigs(){
+  let on=-1;const kb=keyboard({lo:54,hi:81,onKey(){}}),g=h('div','sigs'),read=h('p','read','Tap a signature to hear its major scale, then its relative minor.');
+  KEYS.forEach(([k,sg,m],i)=>{const b=h('button','sig');b.type='button';b.append(staff({sig:sg,width:112,label:sigText(sg)}),h('b','',pretty(k)+' major'),h('span','',pretty(m)+' minor'));
+    b.addEventListener('click',()=>{const a=scale(low(k),MAJ),c=scale(low(m),MIN.natural);[...g.children].forEach((x,j)=>x.classList.toggle('on',j===i));
+      read.innerHTML=`<b>${sigNames(sg)}</b>: ${pretty(k)} major (${a.slice(0,7).map(show).join(' ')}) and ${pretty(m)} minor (${c.slice(0,7).map(show).join(' ')}).`;
+      play([...seq(a,.24).map((x,j)=>({...x,el:kb.keys[midi(a[j])],on:j?null:()=>kb.paint(marksOf(a))})),...seq(c,.24).map((x,j)=>({...x,t:x.t+2.4,el:kb.keys[midi(c[j])],on:j?null:()=>kb.paint(marksOf(c,'lh'))}))]);});g.append(b);});
+  return labCard('All twelve key signatures',g,kb,read,h('p','hint sub','Sharps always arrive in the order F C G D A E B. Flats arrive in the opposite order: B E A D G C F.'));
+},
+inversions(){
+  let q='major';const kb=keyboard({lo:60,hi:88,onKey(){}}),read=h('p','read','Tap any shape. The letter after the slash is the lowest note.'),tb=h('div');
+  function draw(){const t=h('table','ref grid'),hd=h('tr');['','Root position','First inversion','Second inversion'].forEach(x=>hd.append(h('th','',x)));t.append(hd);
+    SP12.forEach((_,pc)=>{const r=spell(pc,a=>chord(a,q)),c=chord(r,q),tr=h('tr');tr.append(h('th','',chName(r,q)));
+      [0,1,2].forEach(k=>{const n=invert(c,k),td=h('td'),b=btn(`<b>${chName(r,q)}${k?'/'+show(n[0]):''}</b><span>${n.map(show).join(' ')}</span>`,'cellb',()=>{kb.paint(Object.fromEntries(n.map(x=>[midi(x),{c:show(x)===show(r)?'gold':'rh',t:show(x)}])));
+        read.innerHTML=`<b>${chName(r,q)}${k?' over '+show(n[0]):''}</b>, ${['root position','first inversion','second inversion'][k]}: ${n.map(show).join(' ')}. The root is gold.`;play([...n.map((y,i)=>({t:i*.2,d:.24,m:[midi(y)]})),{t:.7,d:1,m:n.map(midi),g:.3,el:b}]);});td.append(b);tr.append(td);});t.append(tr);});
+    const w=h('div','tblwrap');w.append(t);tb.replaceChildren(w);}
+  draw();return labCard('Every major and minor triad in three shapes',choose('Kind',[['major','Major'],['minor','Minor']],q,v=>{q=v;stop();draw();}),kb,read,tb);
+},
+keychords(){
+  let mn=false;const kb=keyboard({lo:48,hi:79,onKey(){}}),read=h('p','read','Tap a chord to hear it. Tap a key’s name to hear its whole family in order.'),tb=h('div');
+  function draw(){const t=h('table','ref grid'),hd=h('tr'),keys=(mn?MINK:MAJK).map(x=>x+(mn?'m':''));['Key',...chordsIn(keys[0]).map(c=>c.r)].forEach(x=>hd.append(h('th','',x)));t.append(hd);
+    keys.forEach(key=>{const cs=chordsIn(key),tr=h('tr'),th=h('th'),bs=[];
+      const one=(c,t0,el)=>{const v=voice(c.ns);return{t:t0,d:.9,m:[midi(c.ns[0])-12,...v.map(midi)],g:.3,el,on:()=>{kb.paint(marksOf(v));read.innerHTML=`<b>${c.r} in ${keyLong(key)} = ${c.name}</b>: ${c.ns.map(show).join(' ')}.`;}};};
+      th.append(btn(keyLong(key),'btn ghost sm',b=>play(cs.map((c,i)=>one(c,i*.95,bs[i])),{btn:b})));tr.append(th);
+      cs.forEach(c=>{const td=h('td'),b=btn(`<b>${c.name}</b>`,'cellb',()=>play([one(c,0,b)]));bs.push(b);td.append(b);tr.append(td);});t.append(tr);});
+    const w=h('div','tblwrap');w.append(t);tb.replaceChildren(w);}
+  draw();return labCard('The chord family of every key',choose('Mode',[['maj','Major keys'],['min','Minor keys']],'maj',v=>{mn=v==='min';stop();draw();}),kb,read,tb);
+},
+cadences(){
+  let mn=false,on=-1;const kb=keyboard({lo:53,hi:77,onKey(){}}),tb=h('div');
+  const draw=()=>tb.replaceChildren(table(['Key','V7','goes to','Leading note','The 7th falls'],(mn?MINK:MAJK).map((k,i)=>{const key=k+(mn?'m':''),c=CAD(key).authentic,V=c.ch[2],I=c.ch[3],dom=chord(V.b,'dominant 7th'),t=shift(key);
+    return{on:i===on,cells:[`<b>${keyLong(key)}</b>`,`<b>${V.name}</b> ${dom.map(show).join(' ')}`,`<b>${I.name}</b> ${chord(I.b,mn?'minor':'major').map(show).join(' ')}`,`${show(t('B3'))} → ${show(t('C4'))}`,`${show(t('F4'))} → ${show(t(mn?'Eb4':'E4'))}`],
+      go:()=>{on=i;draw();play([V,I].map((x,j)=>({t:j*1.1,d:j?1.7:1.1,m:[midi(x.b),...x.v.map(midi)],g:.34,on:()=>kb.paint(Object.fromEntries(x.v.map(n=>[midi(n),{c:!j&&c.gold[2].includes(show(n))?'gold':'rh',t:show(n)}])))})));}};})));
+  draw();return labCard('V7 going home, in every key',choose('Mode',[['maj','Major keys'],['min','Minor keys']],'maj',v=>{mn=v==='min';on=-1;stop();draw();}),kb,tb);
+}};
+
+/* ══ ear training: endless, no score kept ═════════════════ */
+const ER=[];                                           // every ear trainer, so the checks can run them
+function ear(title,hint,sets,make,lab=cap){
+  ER.push({title,sets,make});
+  const names=Object.keys(sets);let set=names[0],q=null,done=true,right=0,total=0;
+  const o=h('div','opts'),fb=h('div'),tally=h('span','mt');fb.setAttribute('aria-live','polite');
+  const again=btn('Hear it again','btn ghost',()=>{if(q)q.hear();});
+  const next=btn('Play a sound','btn',()=>{stop();q=make(sets[set]);done=false;again.disabled=false;next.textContent='Next sound';fb.replaceChildren();[...o.children].forEach(b=>{b.disabled=false;b.className='opt';});q.hear();});
+  const answer=(c,b)=>{if(done||!q)return;done=true;total++;const ok=c===q.ans;if(ok)right++;[...o.children].forEach(x=>{x.disabled=true;if(x.dataset.v===q.ans)x.classList.add('good');});if(!ok)b.classList.add('bad');
+    tally.textContent=`${right} right out of ${total}`;fb.replaceChildren(h('div','fb '+(ok?'good':'bad'),(ok?'<b>Yes.</b> ':'<b>Not quite.</b> ')+q.why));if(q.view)fb.append(q.view());next.focus({preventScroll:true});};
+  const build=()=>{o.replaceChildren(...sets[set].map(c=>{const b=h('button','opt',lab(c));b.type='button';b.dataset.v=c;b.disabled=true;b.addEventListener('click',()=>answer(c,b));return b;}));q=null;done=true;fb.replaceChildren();again.disabled=true;next.textContent='Play a sound';};
+  const r=h('div','row');r.append(next,again,tally);r.style.marginTop='12px';build();
+  const kids=[h('p','hint',hint)];if(names.length>1)kids.push(choose('Level',names.map(x=>[x,x]),set,v=>{set=v;stop();build();}));
+  return labCard(title,...kids,r,o,fb);
+}
+const TRI4=['major','minor','diminished','augmented'];
+const EAR={
+interval(){return ear('Name the distance','You hear two notes one after the other, then together. The starting note changes every time.',
+  {'Steps and thirds':['minor 2nd','major 2nd','minor 3rd','major 3rd'],'Fourth to octave':['perfect 4th','tritone','perfect 5th','octave'],'Sixths and sevenths':['minor 6th','major 6th','minor 7th','major 7th'],'All twelve':IV.map(x=>x[0])},
+  c=>{const nm=pick(c),I=IV.find(x=>x[0]===nm),f=a=>[a,up(a,I[1],I[2])],[a,b]=f(spell(rnd(12),f));return{ans:nm,hear:()=>play([...seq([a,b],.6),...together([a,b],1.3,1.3)]),why:`${show(a)} up to ${show(b)} is a <b>${nm}</b>: ${I[2]} half step${I[2]>1?'s':''}.`,view:view([a,b],{hi:84,names:true})};});},
+degree(){return ear('Which note of the scale?','First you hear a major scale going up, so your ear knows where home is. Then one note from it. Which number is it?',
+  {'1, 3, 5 or 8':['1','3','5','8'],'1 to 5':['1','2','3','4','5'],'All eight':['1','2','3','4','5','6','7','8']},
+  c=>{const k=pick(MAJK),n=scale(low(k),MAJ),d=+pick(c)-1;return{ans:String(d+1),hear:()=>play([...seq(n,.2),{t:2.1,d:1.4,m:[midi(n[d])],g:.26}]),why:`In ${pretty(k)} major, note ${d+1} is <b>${show(n[d])}</b>.`,view:()=>keyboard({lo:54,hi:81,still:true,marks:Object.fromEntries(n.map((x,i)=>[midi(x),{c:i===d?'gold':'rh',t:String(i+1)}]))})};});},
+scale(){const P={major:MAJ,'natural minor':MIN.natural,'harmonic minor':MIN.harmonic,'melodic minor':MIN.melodic};
+  return ear('Which scale?','One scale, going up. Listen to the 3rd note first, then to the last two steps.',
+  {'Major or minor':['major','natural minor'],'Three minors':['natural minor','harmonic minor','melodic minor'],'All four':Object.keys(P)},
+  c=>{const nm=pick(c),r=spell(rnd(12),a=>scale(a,P[nm])),n=scale(r,P[nm]);return{ans:nm,hear:()=>play(seq(n,.34)),why:`<b>${show(r)} ${nm}</b>: ${n.slice(0,7).map(show).join(' ')}. `+({major:'The 3rd is bright and the last step is a half step.','natural minor':'The 3rd is low, and the last step home is a whole step.','harmonic minor':'There is a wide gap before the 7th, then a half step home.','melodic minor':'A minor 3rd, but the top half sounds like a major scale.'})[nm],view:view(n,{hi:84,names:true})};});},
+triad(){return ear('Which triad?','You hear the chord, then its notes one at a time.',{'Major or minor':['major','minor'],'All four':TRI4},
+  c=>{const q=pick(c),n=chord(spell(rnd(12),a=>chord(a,q)),q);return{ans:q,hear:()=>play([...together(n,1.3),...seq(n,.3).map(x=>({...x,t:x.t+1.4}))]),why:`<b>${chName(n[0],q)}</b>: ${n.map(show).join(' ')}. ${SAY[q]}`,view:view(n,{names:true})};});},
+invert(){const S=['root position','first inversion','second inversion'];
+  return ear('Which note is at the bottom?','The same chord can sit three ways. Listen to the lowest note: is it the root, the 3rd or the 5th?',{all:S},
+  c=>{const k=rnd(3),q=pick(['major','minor']),r=spell(rnd(12),a=>chord(a,q)),n=invert(chord(r,q),k);return{ans:S[k],hear:()=>play([...together(n,1.3),...seq(n,.32).map(x=>({...x,t:x.t+1.4}))]),why:`<b>${chName(r,q)}${k?'/'+show(n[0]):''}</b>: ${n.map(show).join(' ')}. The lowest note is the ${['root','3rd','5th'][k]}.`,view:view(n,{hi:88,names:true})};});},
+colour(){return ear('Which colour?','You hear the chord, then its notes one at a time.',
+  {'Three sevenths':['dominant 7th','major 7th','minor 7th'],'Plain or suspended':['major','sus4','sus2'],'Triad or seventh':['major','major 7th','dominant 7th'],'All seven':['major','sus4','sus2','dominant 7th','major 7th','minor 7th','6th']},
+  c=>{const q=pick(c),n=chord(spell(rnd(12),a=>chord(a,q)),q);return{ans:q,hear:()=>play([...together(n,1.4),...seq(n,.3).map(x=>({...x,t:x.t+1.5}))]),why:`<b>${chName(n[0],q)}</b>: ${n.map(show).join(' ')}. ${SAY[q]}`,view:view(n,{hi:84,names:true})};});},
+keychords(){return ear('Which chord of the key?','First you hear home, chord I. Then a second chord from the same key. Which one is it?',
+  {'I, IV or V':['I','IV','V'],'I, IV, V or vi':['I','IV','V','vi'],'Six chords':['I','ii','iii','IV','V','vi']},
+  c=>{const k=pick(MAJK),cs=chordsIn(k),want=pick(c),x=cs.find(y=>y.r===want),ch=(y,t)=>({t,d:1.1,m:[midi(y.ns[0])-12,...voice(y.ns).map(midi)],g:.32});return{ans:x.r,hear:()=>play([ch(cs[0],0),ch(x,1.4)]),why:`In ${pretty(k)} major, ${x.r} is <b>${x.name}</b>: ${x.ns.map(show).join(' ')}.`,view:view(voice(x.ns),{lo:55,hi:79,names:true})};},x=>x);},
+cadence(){const T={authentic:'full stop',half:'comma',plagal:'amen',deceptive:'surprise'};
+  return ear('How does it end?','Four chords in a key that changes every time. Is the ending a full stop, a comma, an Amen or a surprise?',{all:Object.values(T)},
+  ()=>{const t=pick(Object.keys(T)),key=rnd(2)?pick(MAJK):pick(MINK)+'m',c=CAD(key)[t];return{ans:T[t],hear:()=>play(c.ch.map((x,i)=>({t:i*.85,d:i===3?1.6:.85,m:[midi(x.b),...x.v.map(midi)],g:.34}))),why:`In ${keyLong(key)}: ${c.ch.map(x=>x.name).join(' – ')}. ${c.say}`};});},
+pattern(){return ear('Which left hand?','Two bars of one left-hand pattern, in a key that changes every time.',{all:Object.values(PATS).map(x=>x[0])},
+  ()=>{const p=pick(Object.keys(PATS)),t=shift(pick(MAJK)),C=[['A2','C3','E3','A3'],['F2','A2','C3','F3']].map(x=>x.map(t));return{ans:PATS[p][0],hear:()=>{const sp=60/96/4;play(C.flatMap((ns,bar)=>PATS[p][1].map(([t0,d,ix])=>({t:(bar*16+t0)*sp,d:d*sp,m:ix.map(i=>midi(ns[i])),g:.26}))));},why:`<b>${PATS[p][0]}.</b> ${PATS[p][2]}`};});}
+};
+
+/* ══ more things to touch ════════════════════════════════ */
+const TUNES={twinkle:['Twinkle, Twinkle',[[1,4],[1,4],[5,4],[5,4],[6,4],[6,4],[5,8],[4,4],[4,4],[3,4],[3,4],[2,4],[2,4],[1,8]]],
+  jacques:['Frère Jacques (Kìa con bướm vàng)',[[1,4],[2,4],[3,4],[1,4],[1,4],[2,4],[3,4],[1,4],[3,4],[4,4],[5,8],[3,4],[4,4],[5,8]]],
+  ode:['Ode to Joy',[[3,4],[3,4],[4,4],[5,4],[5,4],[4,4],[3,4],[2,4],[1,4],[1,4],[2,4],[3,4],[3,6],[2,2],[2,8]]],
+  mary:['Mary Had a Little Lamb',[[3,4],[2,4],[1,4],[2,4],[3,4],[3,4],[3,8],[2,4],[2,4],[2,8],[3,4],[5,4],[5,8]]]};
+function tuneLab(withMode){
+  let tn='twinkle',key=withMode?'Am':'C';const kb=keyboard({lo:54,hi:81,onKey(){}}),row=h('div','degs'),read=h('p','read');
+  const mn=()=>/m$/.test(key),sc=()=>scale(low(key.replace(/m$/,'')),mn()?MIN.natural:MAJ);
+  const go=b=>{const n=sc(),sp=60/bpm()/4;let t=0;play(TUNES[tn][1].map(([d,len],i)=>{const o={t:t*sp,d:len*sp,m:[midi(n[d-1])],g:.24,el:[kb.keys[midi(n[d-1])],row.children[i]]};t+=len;return o;}),{btn:b});};
+  function draw(){const n=sc();kb.paint(Object.fromEntries(n.slice(0,7).map((x,i)=>[midi(x),{c:i?'rh':'lh',t:show(x),f:i+1}])));
+    row.replaceChildren(...TUNES[tn][1].map(([d])=>h('span','deg',`<b>${d}</b><span>${show(n[d-1])}</span>`)));
+    read.innerHTML=`<b>${TUNES[tn][0]} in ${keyLong(key)}.</b> The numbers are the notes of the scale, counted from home. They stay the same in every key, and only the letters under them change.`+(mn()?' In a minor key, notes 3 and 6 sit a half step lower than in the major, and the same tune turns sad.':'');}
+  const a=choose('Tune',Object.entries(TUNES).map(([k,v])=>[k,v[0]]),tn,v=>{tn=v;stop();draw();go(null);});
+  const kp=keyPick(key,v=>{key=v;stop();draw();go(null);},withMode);
+  const r=h('div','row');r.append(btn('Hear it','btn',go));r.style.marginTop='12px';draw();
+  return labCard(withMode?'Turn a happy tune minor':'One tune, twelve keys',a,kp,row,kb,read,r);
+}
+Object.assign(LAB,{
+tune(){return tuneLab(false);},
+tuneMinor(){return tuneLab(true);},
+parallel(){
+  let pc=0;const kb=keyboard({lo:60,hi:84,onKey(){}}),rows=[h('div','degs'),h('div','degs')],read=h('p','read');
+  const get=()=>{const r=spell(pc,a=>[...scale(a,MAJ),...scale(a,MIN.natural)]);return[scale(r,MAJ),scale(r,MIN.natural)];};
+  const go=(w,b)=>{const S=get(),n=S[w];kb.paint(Object.fromEntries(n.map((x,i)=>[midi(x),{c:S[0][i]!==S[1][i]?'gold':'rh',t:show(x)}])));play(seq(n,.34).map((x,i)=>({...x,el:[kb.keys[midi(n[i])],rows[w].children[i+1]]})),{btn:b});};
+  function draw(){const S=get(),df=[2,5,6];S.forEach((n,w)=>rows[w].replaceChildren(h('span','deg lab',w?'minor':'major'),...n.map((x,i)=>h('span','deg'+(S[0][i]!==S[1][i]?' g':''),`<b>${i%7+1}</b><span>${show(x)}</span>`))));
+    kb.paint(marksOf(S[0]));read.innerHTML=`<b>${show(S[0][0])} major and ${show(S[0][0])} minor</b> share a home note, and are called parallel keys. Three notes drop a half step: ${df.map(i=>`${show(S[0][i])} → ${show(S[1][i])}`).join(', ')}. Those are the 3rd, 6th and 7th.`;}
+  const c=choose('Home',N12,pc,v=>{pc=+v;stop();draw();});
+  const r=h('div','row');r.append(btn('Hear the major','btn',b=>go(0,b)),btn('Hear the minor','btn',b=>go(1,b)),btn('Both home chords','btn ghost',b=>{const S=get(),A=[S[0][0],S[0][2],S[0][4]],B=[S[1][0],S[1][2],S[1][4]];play([...together(A,1.3),...together(B,1.6,1.4)],{btn:b});}));r.style.marginTop='12px';draw();
+  return labCard('Major and minor from the same note',c,...rows,kb,read,r);
+},
+smooth(){
+  let key='C',near=true;const kb=keyboard({lo:55,hi:88,onKey(){}}),lab=h('div','steps'),read=h('p','read'),NUM=['I','vi','IV','V','I'];
+  const chs=nr=>{const cs=chordsIn(key);let prev=null;return NUM.map(r=>{const c=cs.find(x=>x.r===r),up8=c.ns.map(n=>up(n,7,12)),v=nr?(prev?lead(prev,c.ns):voice(c.ns)):up8;prev=v;return{c,v};});};
+  const travel=vs=>vs.slice(1).reduce((a,x,i)=>a+x.v.reduce((s2,n,j)=>s2+Math.abs(midi(n)-midi(vs[i].v[j])),0),0);
+  const paint=(vs,i)=>{kb.paint(marksOf(vs[i].v));lab.innerHTML=vs.map((x,j)=>j===i?`<b>${slash(x)}</b>`:`<i>${slash(x)}</i>`).join(' <i>→</i> ');};
+  const go=b=>{const vs=chs(near),bt=60/bpm()*2;play(vs.map((x,i)=>({t:i*bt,d:bt*.95,m:[midi(x.c.ns[0])-12,...x.v.map(midi)],g:.32,on:()=>paint(vs,i)})),{btn:b});};
+  function draw(){paint(chs(near),0);read.innerHTML=`<b>I – vi – IV – V – I in ${pretty(key)} major.</b> In root position every time, your three fingers travel <b>${travel(chs(false))} keys</b> in total. Taking the nearest shape, they travel <b>${travel(chs(true))}</b>. The chords are the same and so is the bass. Only the shapes changed.`;}
+  const a=choose('Key',K12,key,v=>{key=v;stop();draw();go(null);}),s2=choose('Right hand',[['near','Nearest shape'],['root','Root position every time']],'near',v=>{near=v==='near';stop();draw();go(null);});
+  const r=h('div','row');r.append(btn('Hear it','btn',go));r.style.marginTop='12px';lab.style.margin='14px 0 8px';draw();
+  return labCard('Why inversions make playing easier',a,s2,lab,kb,read,r);
+},
+sevenths(){
+  let key='C';const wrap=h('div','fnrow'),kb=keyboard({lo:48,hi:84,onKey(){}}),read=h('p','read');
+  const Q=['major 7th','minor 7th','minor 7th','major 7th','dominant 7th','minor 7th','half-diminished'],R=['Imaj7','ii7','iii7','IVmaj7','V7','vi7','viiø7'],F=['home','away','home','away','pull','home','pull'];
+  const cs=()=>{const sc=scale(key+'3',MAJ);return Q.map((q,i)=>({r:R[i],q,ns:chord(sc[i],q),name:chName(sc[i],q)}));};
+  const one=(i,t=0)=>{const c=cs()[i];return{t,d:1.1,m:c.ns.map(midi),g:.32,el:wrap.children[i],on:()=>sel(i)};};
+  function sel(i){const c=cs()[i];kb.paint(marksOf(c.ns));read.innerHTML=`<b>${c.r} in ${pretty(key)} major = ${c.name}</b>: ${c.ns.map(show).join(' ')}. ${SAY[c.q]}`+(i===4?' It is the only dominant 7th in the whole key, which is why it points home so clearly.':'');}
+  function draw(){wrap.replaceChildren(...cs().map((c,i)=>btn(`<b>${c.r}</b><span>${c.name}</span>`,'fn '+F[i],()=>play([one(i)]))));sel(0);}
+  const a=choose('Key',K12,key,v=>{key=v;stop();draw();});
+  const r=h('div','row');r.append(btn('Play all seven','btn',b=>play(R.map((_,i)=>one(i,i*1.15)),{btn:b})));r.style.marginTop='12px';a.style.marginBottom='14px';draw();
+  return labCard('The seventh chords that live in a key',h('p','hint','Stack four notes of the scale, every other one. You get four kinds of seventh chord without leaving the key.'),a,wrap,kb,read,r);
+},
+finder(){
+  const sel=new Set(),read=h('p','read'),ORD_Q=['major','minor','dominant 7th','major 7th','minor 7th','diminished','augmented','sus4','sus2','6th','half-diminished','add9'];
+  const kb=keyboard({lo:48,hi:84,onKey(m){play([{t:0,d:.5,m:[m]}]);sel.has(m)?sel.delete(m):sel.add(m);draw();}});
+  function names(ms){const lo_=Math.min(...ms)%12,pcs=[...new Set(ms.map(m=>m%12))],out=[];
+    for(const r of pcs)for(const q of ORD_Q){const iv=CH[q][1].map(x=>(r+x[1])%12);if(iv.length!==pcs.length||!iv.every(p=>pcs.includes(p)))continue;
+      const root=spell(r,a=>chord(a,q)),ns=chord(root,q);out.push({name:chName(root,q)+(lo_===r?'':'/'+show(ns.find(n=>midi(n)%12===lo_))),q,ns,home:lo_===r});}
+    return out.sort((a,b)=>b.home-a.home||ORD_Q.indexOf(a.q)-ORD_Q.indexOf(b.q));}
+  function draw(){const ms=[...sel].sort((a,b)=>a-b),nm=ms.length>2?names(ms):[],lab=m=>{const n=nm[0]&&nm[0].ns.find(x=>midi(x)%12===m%12);return n?show(n):SH[m%12];};
+    kb.paint(Object.fromEntries(ms.map(m=>[m,{c:nm[0]&&show(nm[0].ns[0])===lab(m)?'gold':'rh',t:lab(m)}])));
+    if(!ms.length)read.innerHTML='Tap two, three or four keys. Tap a key again to take it away.';
+    else if(ms.length===1)read.innerHTML=`<b>${keyName(ms[0])}</b>. Add another note.`;
+    else if(ms.length===2){const d=ms[1]-ms[0],I=IV.find(x=>x[2]===d);read.innerHTML=I?`<b>${cap(I[0])}</b>: ${d} half step${d>1?'s':''}. Add a third note to make a chord.`:`${d} half steps: more than an octave. Add a third note to make a chord.`;}
+    else read.innerHTML=nm.length?`<b>${nm[0].name}</b>, ${/^a/.test(nm[0].q)?'an':'a'} ${nm[0].q} chord${nm[0].home?'':' with '+lab(ms[0])+' at the bottom'}. The root is gold.`+(nm[1]?` The same notes can also be read as ${nm.slice(1).map(x=>x.name).join(' or ')}; the bass note and the key decide which.`:'')
+      :'No common chord has exactly these notes. Try three or four notes, each a third above the last.';}
+  const preset=(t,ns)=>btn(t,'btn ghost',()=>{sel.clear();ns.forEach(n=>sel.add(midi(n)));draw();play(together(ns,1.4));});
+  const r=h('div','row');r.append(btn('Hear it','btn',b=>{if(sel.size)play([{t:0,d:1.5,m:[...sel],g:.3}],{btn:b});}),btn('Clear','btn ghost',()=>{sel.clear();draw();}));r.style.marginTop='12px';
+  const p=h('div','row');p.append(h('span','lb','Try'),preset('Interstellar, bar 81',['F3','A3','C4','E4']),preset('Ye Qu gently, bar 21',['B3','D4','G4']),preset('Tron Legacy, bar 11',['D4','G4','A4']),preset('Legacy Drive, bar 30',['A3','C#4','E4','G4']));
+  draw();return labCard('Name any chord',h('p','hint','Collect the notes of a bar from your sheet music, tap them here, and read off the chord.'),kb,read,r,p);
+}});
 
 /* ══ practice questions ══════════════════════════════════
    each maker returns {ask, view?, hear?, choices+ans  |  want:[midi]+lo,hi,(any octave), why, tag} */
 const view=(ns,o={})=>()=>keyboard({lo:o.lo||60,hi:o.hi||83,still:true,marks:Object.fromEntries(ns.map(n=>{const m=typeof n==='number'?n:midi(n);return[m,{c:o.c||'rh',t:o.names?show(n):''}];}))});
-const NAT=['C','D','E','F','G','A','B'],ROOTS=['C','D','E','F','G','A','Bb'],TRI=['major','minor','diminished','augmented'];
+const NAT=['C','D','E','F','G','A','B'],TRI=['major','minor','diminished','augmented'];
+const R12=q=>spell(rnd(12),a=>chord(a,q)),anyKey=()=>rnd(2)?pick(MAJK):pick(MINK)+'m';   // any of the twelve roots, any of the 24 keys
 const Q={
 keys:[
  ()=>{const m=60+rnd(24),a=keyName(m).replace(/\d$/,'');return{ask:'What is this key called?',view:view([m]),choices:opts(a,Array.from({length:12},(_,i)=>keyName(60+i).replace(/\d$/,''))),ans:a,why:`It is <b>${a}</b>. Use the groups of two and three black keys to find your place: C is just left of every pair.`};},
@@ -698,42 +1049,67 @@ staff:[
  ()=>readNote('treble'),()=>readNote('bass'),
  ()=>{const t=rnd(2),n=pick(t?['C4','D4','E4','F4','G4','A4','B4','C5','D5','E5','F5','G5']:['E2','F2','G2','A2','B2','C3','D3','E3','F3','G3','A3','B3']);return{ask:'Tap the key this note is asking for.',view:()=>staff({clef:t?'treble':'bass',width:170,notes:[{n}]}),want:[midi(n)],lo:t?60:40,hi:t?79:60,why:`It is <b>${n}</b>.`};}],
 interval:[
- ()=>{const i=pick(IV),r=pick(['C4','D4','E4','F4','G4','A4']),n=up(r,i[1],i[2]);return{ask:'Which interval is this?',view:view([midi(r),midi(n)],{hi:84}),hear:()=>play([...seq([r,n]),...together([r,n],1.2,.9)]),choices:opts(i[0],near(IV.map(x=>x[0]),i[0])),ans:i[0],why:`Count the half steps: ${i[2]}. That makes a <b>${i[0]}</b>.`};},
- ()=>{const i=pick(IV),r=pick(['C4','D4','E4','F4','G4','A4']),n=up(r,i[1],i[2]);return{ask:`Tap the note a ${i[0]} above the green key.`.replace('a octave','an octave'),marks:{[midi(r)]:{c:'lh',t:show(r)}},want:[midi(n)],hi:84,why:`A ${i[0]} is ${i[2]} half step${i[2]>1?'s':''}, so from ${show(r)} you reach <b>${show(n)}</b>.`};},
- ()=>{const E=['major 2nd','minor 3rd','major 3rd','perfect 4th','perfect 5th','octave'],i=IV.find(x=>x[0]===pick([E[0],E[1],E[2],E[3],E[4],E[5]]))||IV[6],r=pick(['C4','D4','F4','G4']),n=up(r,i[1],i[2]);const a=E.includes(i[0])?i[0]:'perfect 5th';return{ask:'Which interval do you hear?',hear:()=>play([...seq([r,n],.6),...together([r,n],1.3,1.3)]),choices:opts(a,E),ans:a,why:`It was a <b>${i[0]}</b>, ${show(r)} up to ${show(n)}.`,after:view([midi(r),midi(n)],{hi:84})};}],
+ ()=>{const i=pick(IV),f=a=>[a,up(a,i[1],i[2])],[r,n]=f(spell(rnd(12),f));return{ask:'Which interval is this?',view:view([midi(r),midi(n)],{hi:84}),hear:()=>play([...seq([r,n]),...together([r,n],1.2,.9)]),choices:opts(i[0],near(IV.map(x=>x[0]),i[0])),ans:i[0],why:`Count the half steps: ${i[2]}. That makes a <b>${i[0]}</b>.`};},
+ ()=>{const i=pick(IV),f=a=>[a,up(a,i[1],i[2])],[r,n]=f(spell(rnd(12),f));return{ask:`Tap the note a ${i[0]} above the green key.`.replace('a octave','an octave'),marks:{[midi(r)]:{c:'lh',t:show(r)}},want:[midi(n)],hi:84,why:`A ${i[0]} is ${i[2]} half step${i[2]>1?'s':''}, so from ${show(r)} you reach <b>${show(n)}</b>.`};},
+ ()=>{const E=['major 2nd','minor 3rd','major 3rd','perfect 4th','perfect 5th','octave'],a=pick(E),i=IV.find(x=>x[0]===a),f=x=>[x,up(x,i[1],i[2])],[r,n]=f(spell(rnd(12),f));return{ask:'Which interval do you hear?',hear:()=>play([...seq([r,n],.6),...together([r,n],1.3,1.3)]),choices:opts(a,E),ans:a,why:`It was a <b>${i[0]}</b>, ${show(r)} up to ${show(n)}.`,after:view([midi(r),midi(n)],{hi:84})};},
+ ()=>{const i=pick(IV),a=String(i[2]);return{ask:`How many half steps are in ${i[0]==='octave'?'an':'a'} ${i[0]}?`,choices:opts(a,near(IV.map(x=>String(x[2])),a)),ans:a,why:`${cap(i[0])}: <b>${a}</b> half step${i[2]>1?'s':''}. From C that reaches ${show(up('C4',i[1],i[2]))}.`};},
+ ()=>{const i=pick(IV),f=a=>[a,up(a,-i[1],-i[2])],[r,n]=f(spell(rnd(12),f,5));return{ask:`Tap the note a ${i[0]} below the green key.`.replace('a octave','an octave'),marks:{[midi(r)]:{c:'lh',t:show(r)}},want:[midi(n)],hi:84,why:`Count ${i[2]} half step${i[2]>1?'s':''} down from ${show(r)}: <b>${show(n)}</b>.`};},
+ ()=>{const i=pick(IV.slice(0,11)),f=a=>[a,up(a,i[1],i[2])],[r,n]=f(spell(rnd(12),f)),a=show(n);return{ask:`Which note is a ${i[0]} above ${show(r)}?`,choices:opts(a,spread(n,IV.map(x=>up(r,x[1],x[2])))),ans:a,why:`Count ${i[1]+1} letter names from ${show(r)[0]}, then check the half steps: ${i[2]}. That is <b>${a}</b>.`};},
+ ()=>{const i=pick(IV),f=a=>[a,up(a,i[1],i[2])],[r,n]=f(spell(rnd(12),f));return{ask:`What is the interval from ${show(r)} up to ${show(n)}?`,view:()=>staff({width:170,notes:[{n:r,t:show(r)},{n,t:show(n)}]}),choices:opts(i[0],near(IV.map(x=>x[0]),i[0])),ans:i[0],why:`${i[1]+1} letter names and ${i[2]} half step${i[2]>1?'s':''}: a <b>${i[0]}</b>.`};}],
 major:[
  ()=>{const [k]=pick(KEYS),n=scale(low(k),MAJ);return{ask:`Tap all eight notes of the ${pretty(k)} major scale, starting from the green key.`,marks:{[midi(n[0])]:{c:'lh',t:show(n[0])}},want:n.map(midi),lo:midi(n[0])-1,hi:midi(n[0])+14,why:`Whole, whole, half, whole, whole, whole, half: <b>${n.map(show).join(' ')}</b>.`,hearAfter:n};},
  ()=>{const [k]=pick(KEYS),n=scale(k+'4',MAJ),i=1+rnd(6),o=['','2nd','3rd','4th','5th','6th','7th'];const a=show(n[i]);return{ask:`What is the ${o[i]} note of ${pretty(k)} major?`,choices:opts(a,spread(n[i],[...n.slice(1,7),up(n[i],0,-1),up(n[i],0,1)])),ans:a,why:`${pretty(k)} major is ${n.slice(0,7).map(show).join(' ')}, so the ${o[i]} is <b>${a}</b>.`};},
- ()=>{const w=rnd(3),pat=[MAJ,[[0,0],[1,2],[2,3],[3,5],[4,7],[5,8],[6,10],[7,12]]][w?0:1],n=scale(pick(['C4','D4','F4','G4']),pat),a=w?'Yes, major':'No';return{ask:'Is this a major scale?',hear:()=>play(seq(n,.34)),choices:['Yes, major','No'],ans:a,why:w?'Yes. The 3rd note sounds bright, and the last step home is a half step.':'No. The 3rd note is lowered, which makes it <b>minor</b>.'};}],
+ ()=>{const w=rnd(3),pat=w?MAJ:MIN.natural,n=scale(spell(rnd(12),a=>scale(a,pat)),pat),a=w?'Yes, major':'No';return{ask:'Is this a major scale?',hear:()=>play(seq(n,.34)),choices:['Yes, major','No'],ans:a,why:w?`Yes: ${show(n[0])} major. The 3rd note sounds bright, and the last step home is a half step.`:`No. The 3rd note is lowered, which makes it ${show(n[0])} <b>minor</b>.`};},
+ ()=>{const [k]=pick(KEYS),n=scale(k+'4',MAJ).slice(0,7),pcs=new Set(n.map(x=>midi(x)%12)),out=shuffle(n.flatMap(x=>[up(x,0,1),up(x,0,-1)])).find(x=>parse(x).a.length<2&&!pcs.has(midi(x)%12)),a=show(out);return{ask:`Which of these notes is not in ${pretty(k)} major?`,choices:shuffle([a,...shuffle(n).slice(0,3).map(show)]),ans:a,why:`${pretty(k)} major is ${n.map(show).join(' ')}. <b>${a}</b> is not one of them.`};},
+ ()=>{const [k]=pick(KEYS),n=scale(low(k),MAJ),i=1+rnd(7),o=['','2nd','3rd','4th','5th','6th','7th','8th'];return{ask:`Tap the ${o[i]} note of ${pretty(k)} major. The green key is note 1.`,marks:{[midi(n[0])]:{c:'lh',t:show(n[0])}},want:[midi(n[i])],lo:midi(n[0])-1,hi:midi(n[0])+14,why:`${n.map(show).join(' ')}: the ${o[i]} note is <b>${show(n[i])}</b>.`};},
+ ()=>{const [k,sg]=pick(KEYS),n=scale(k+'4',MAJ).slice(0,7),b=n.filter(isBlack).length,a=String(b);return{ask:`How many black keys does the ${pretty(k)} major scale use?`,choices:opts(a,['0','1','2','3','4','5']),ans:a,why:b?`<b>${b}</b>: ${n.filter(isBlack).map(show).join(' ')}. The whole scale is ${n.map(show).join(' ')}.`:'<b>None.</b> C major is the only major scale on white keys alone.'};}],
 circle:[
- ()=>{const [k,sg]=pick(KEYS);return{ask:'Which major key has this signature?',view:()=>staff({sig:sg,width:190}),choices:opts(pretty(k),KEYS.map(x=>pretty(x[0]))),ans:pretty(k),why:`${sigText(sg)[0].toUpperCase()+sigText(sg).slice(1)} means <b>${pretty(k)} major</b>. `+(sg>1?'Quick trick: the last sharp is the 7th note, so home is one half step above it.':sg<-1?'Quick trick: the second-to-last flat is the name of the key.':'This one is worth memorising.')};},
+ ()=>{const [k,sg]=pick(KEYS);return{ask:'Which major key has this signature?',view:()=>staff({sig:sg,width:190}),choices:opts(pretty(k),KEYS.map(x=>pretty(x[0]))),ans:pretty(k),why:`${cap(sigText(sg))} means <b>${pretty(k)} major</b>. `+(sg>1?'Quick trick: the last sharp is the 7th note, so home is one half step above it.':sg<-1?'Quick trick: the second-to-last flat is the name of the key.':'This one is worth memorising.')};},
  ()=>{const [k,sg,m]=pick(KEYS);return{ask:`Which minor key shares its signature with ${pretty(k)} major?`,choices:opts(pretty(m)+' minor',KEYS.map(x=>pretty(x[2])+' minor')),ans:pretty(m)+' minor',why:`Start on the 6th note of ${pretty(k)} major, or count three half steps down: <b>${pretty(m)} minor</b>.`};},
- ()=>{const [k,sg]=pick(KEYS);return{ask:`What is in the key signature of ${pretty(k)} major?`,choices:opts(sigText(sg),KEYS.map(x=>sigText(x[1]))),ans:sigText(sg),why:`${pretty(k)} major has <b>${sigText(sg)}</b>.`};}],
+ ()=>{const [k,sg]=pick(KEYS);return{ask:`What is in the key signature of ${pretty(k)} major?`,choices:opts(sigText(sg),KEYS.map(x=>sigText(x[1]))),ans:sigText(sg),why:`${pretty(k)} major has <b>${sigNames(sg)}</b>.`};},
+ ()=>{const [k,sg]=pick(KEYS.filter(x=>x[1])),sh=sg>0,all=(sh?[...ORD]:[...ORD].reverse()).map(x=>x+(sh?'♯':'♭')),a=all[Math.abs(sg)-1];return{ask:`${pretty(k)} major has ${sigText(sg)}. Which one is written last in the signature?`,choices:opts(a,all),ans:a,why:`${sh?'Sharps':'Flats'} always arrive in the same order: ${all.join(' ')}. Number ${Math.abs(sg)} is <b>${a}</b>.`};},
+ ()=>{const i=rnd(12),[k]=KEYS[i],a=pretty(KEYS[(i+1)%12][0]);return{ask:`Which major key is a fifth above ${pretty(k)}, the next one clockwise on the circle?`,choices:opts(a,KEYS.map(x=>pretty(x[0])).filter(x=>x!==pretty(k))),ans:a,why:`Count five notes up the ${pretty(k)} major scale and you land on <b>${a}</b>. It has ${i===6?'the same number of black keys, written with flats instead':'one more sharp, or one flat fewer'}.`};},
+ ()=>{const [k,sg,m]=pick(KEYS);return{ask:`Which major key shares its signature with ${pretty(m)} minor?`,choices:opts(pretty(k)+' major',KEYS.map(x=>pretty(x[0])+' major')),ans:pretty(k)+' major',why:`Go up three half steps from ${pretty(m)}: <b>${pretty(k)} major</b>. Both use ${sigNames(sg)}.`};}],
 minor:[
- ()=>{const r=pick(['A','E','B','F#','C#','D','G','C','F']),n=scale(r+'4',MIN.harmonic),a=show(n[6]);return{ask:`In ${pretty(r)} harmonic minor, what is the raised 7th?`,choices:opts(a,[show(scale(r+'4',MIN.natural)[6]),show(n[5]),show(n[4]),show(n[1])]),ans:a,why:`It sits one half step below home: <b>${a}</b>, then ${pretty(r)}.`};},
- ()=>{const k=pick(['natural','harmonic']),r=pick(['A3','D4','E4','C4']),n=scale(r,MIN[k]);return{ask:'Natural or harmonic minor? Listen to the last step home.',hear:()=>play(seq(n,.38)),choices:['Natural','Harmonic'],ans:k==='natural'?'Natural':'Harmonic',why:k==='natural'?'<b>Natural.</b> The last step is a whole step, so it arrives gently.':'<b>Harmonic.</b> There is a wide gap before the 7th, then a half step that pulls you home.',after:view(n.map(midi),{lo:57,hi:81})};},
- ()=>{const r=pick(['A','E','D','G','C']),n=scale(low(r),MIN.natural);return{ask:`Tap the ${pretty(r)} natural minor scale, all eight notes, from the green key.`,marks:{[midi(n[0])]:{c:'lh',t:show(n[0])}},want:n.map(midi),lo:midi(n[0])-1,hi:midi(n[0])+14,why:`Whole, half, whole, whole, half, whole, whole: <b>${n.map(show).join(' ')}</b>.`,hearAfter:n};}],
+ ()=>{const r=pick(MINK),n=scale(r+'4',MIN.harmonic),a=show(n[6]);return{ask:`In ${pretty(r)} harmonic minor, what is the raised 7th?`,choices:opts(a,[show(scale(r+'4',MIN.natural)[6]),show(n[5]),show(n[4]),show(n[1])]),ans:a,why:`It sits one half step below home: <b>${a}</b>, then ${pretty(r)}.${a.includes('×')?' The × is a double sharp: the note is raised twice.':''}`};},
+ ()=>{const k=pick(['natural','harmonic']),n=scale(low(pick(MINK)),MIN[k]);return{ask:'Natural or harmonic minor? Listen to the last step home.',hear:()=>play(seq(n,.38)),choices:['Natural','Harmonic'],ans:k==='natural'?'Natural':'Harmonic',why:(k==='natural'?'<b>Natural.</b> The last step is a whole step, so it arrives gently.':'<b>Harmonic.</b> There is a wide gap before the 7th, then a half step that pulls you home.')+` This was ${show(n[0])} minor.`,after:view(n.map(midi),{lo:54,hi:81})};},
+ ()=>{const r=pick(MINK),n=scale(low(r),MIN.natural);return{ask:`Tap the ${pretty(r)} natural minor scale, all eight notes, from the green key.`,marks:{[midi(n[0])]:{c:'lh',t:show(n[0])}},want:n.map(midi),lo:midi(n[0])-1,hi:midi(n[0])+14,why:`Whole, half, whole, whole, half, whole, whole: <b>${n.map(show).join(' ')}</b>.`,hearAfter:n};},
+ ()=>{const r=pick(NAT),M=scale(r+'4',MAJ),m=scale(r+'4',MIN.natural),tri=ix=>ix.map(i=>show(M[i])).join(', ').replace(/, ([^,]*)$/,' and $1'),a=tri([2,5,6]);return{ask:`To turn ${r} major into ${r} natural minor, which three notes do you lower by a half step?`,choices:opts(a,[tri([1,4,6]),tri([2,3,6]),tri([0,3,4]),tri([1,2,5])]),ans:a,why:`The 3rd, 6th and 7th: <b>${[2,5,6].map(i=>show(M[i])+' → '+show(m[i])).join(', ')}</b>.`};},
+ ()=>{const r=pick(MINK),n=scale(low(r),MIN.harmonic);return{ask:`Tap the ${pretty(r)} harmonic minor scale, all eight notes, from the green key.`,marks:{[midi(n[0])]:{c:'lh',t:show(n[0])}},want:n.map(midi),lo:midi(n[0])-1,hi:midi(n[0])+14,why:`Natural minor with the 7th raised to ${show(n[6])}: <b>${n.map(show).join(' ')}</b>.`,hearAfter:n};},
+ ()=>{const k=pick(['natural','harmonic','melodic']),r=pick(MINK),n=scale(low(r),MIN[k]);return{ask:`These are the notes of one kind of ${pretty(r)} minor, going up. Which kind?`,view:()=>keyboard({lo:54,hi:81,still:true,marks:marksOf(n)}),hear:()=>play(seq(n,.34)),choices:['Natural','Harmonic','Melodic'],ans:cap(k),why:`<b>${cap(k)}.</b> ${n.slice(0,7).map(show).join(' ')}. `+({natural:'Nothing is raised: these are the notes of the key signature.',harmonic:`Only the 7th is raised, to ${show(n[6])}.`,melodic:`The 6th and the 7th are both raised, to ${show(n[5])} and ${show(n[6])}.`})[k]};}],
 triad:[
- ()=>{const q=pick(TRI),r=pick(ROOTS)+'4',n=chord(r,q);return{ask:'What kind of triad is this?',view:view(n.map(midi)),hear:()=>play([...seq(n,.3),...together(n,1.4,1)]),choices:TRI,ans:q,why:`Counting half steps from the bottom gives ${midi(n[1])-midi(n[0])} then ${midi(n[2])-midi(n[1])}: <b>${q}</b>.`};},
- ()=>{const q=pick(['major','minor','diminished']),r=pick(ROOTS),n=chord(r+'4',q);return{ask:`Build ${chName(r,q)} upwards from the green key.`,marks:{[midi(n[0])]:{c:'lh',t:show(n[0])}},want:n.map(midi),why:`${chName(r,q)} is <b>${n.map(show).join(' ')}</b>.`,chordAfter:n};},
- ()=>{const q=pick(['major','minor']),n=chord(pick(ROOTS)+'4',q);return{ask:'Major or minor?',hear:()=>play([...together(n,1.3),...seq(n,.3).map(x=>({...x,t:x.t+1.4}))]),choices:['Major','Minor'],ans:q==='major'?'Major':'Minor',why:`It was <b>${q}</b>: ${n.map(show).join(' ')}. The middle note decides.`,after:view(n.map(midi))};}],
+ ()=>{const q=pick(TRI),r=R12(q),n=chord(r,q);return{ask:'What kind of triad is this?',view:view(n.map(midi)),hear:()=>play([...seq(n,.3),...together(n,1.4,1)]),choices:TRI,ans:q,why:`${n.map(show).join(' ')}. Counting half steps from the bottom gives ${midi(n[1])-midi(n[0])} then ${midi(n[2])-midi(n[1])}: <b>${q}</b>.`};},
+ ()=>{const q=pick(['major','minor','diminished']),r=R12(q),n=chord(r,q);return{ask:`Build ${chName(r,q)} upwards from the green key.`,marks:{[midi(n[0])]:{c:'lh',t:show(n[0])}},want:n.map(midi),why:`${chName(r,q)} is <b>${n.map(show).join(' ')}</b>.`,chordAfter:n};},
+ ()=>{const q=pick(['major','minor']),n=chord(R12(q),q);return{ask:'Major or minor?',hear:()=>play([...together(n,1.3),...seq(n,.3).map(x=>({...x,t:x.t+1.4}))]),choices:['Major','Minor'],ans:q==='major'?'Major':'Minor',why:`It was <b>${chName(n[0],q)}</b>: ${n.map(show).join(' ')}. The middle note decides.`,after:view(n.map(midi))};},
+ ()=>{const q=pick(TRI),r=R12(q),sp=x=>chord(r,x).map(show).join(' '),a=sp(q);return{ask:`Which notes make ${chName(r,q)}?`,choices:shuffle(TRI.map(sp)),ans:a,why:`${cap(q)}: ${midi(chord(r,q)[1])-midi(r)} half steps, then ${midi(chord(r,q)[2])-midi(chord(r,q)[1])}. That gives <b>${a}</b>.`};},
+ ()=>{const q=pick(['major','minor']),r=R12(q),n=chord(r,q),w=1+rnd(2),a=show(n[w]);return{ask:`Which note is the ${w===1?'3rd':'5th'} of ${chName(r,q)}?`,choices:opts(a,spread(n[w],[...TRI.flatMap(x=>chord(r,x)),up(r,1,2),up(r,3,5)])),ans:a,why:`${chName(r,q)} is ${n.map(show).join(' ')}, so the ${w===1?'3rd':'5th'} is <b>${a}</b>.`};}],
 invert:[
- ()=>{const k=rnd(3),q=pick(['major','minor']),r=pick(ROOTS),n=invert(chord(r+'4',q),k),L=['Root position','First inversion','Second inversion'];return{ask:`This is ${chName(r,q)}. Which shape is it?`,view:()=>keyboard({lo:60,hi:88,still:true,marks:marksOf(n)}),choices:L,ans:L[k],why:`The lowest note is ${show(n[0])}, the ${['root','3rd','5th'][k]} of the chord, so it is <b>${L[k].toLowerCase()}</b>.`};},
- ()=>{const k=1+rnd(2),q=pick(['major','minor']),r=pick(ROOTS),c=chord(r+'4',q),a=show(c[k]);return{ask:`In ${chName(r,q)}/${a}, which note does the lowest finger play?`,choices:opts(a,[...c.map(show),show(up(c[0],1,2)),show(up(c[2],1,2))]),ans:a,why:`The letter after the slash is the bass note: <b>${a}</b>.`};},
- ()=>{const k=1+rnd(2),q=pick(['major','minor']),r=pick(['C','D','F','G','A']),n=invert(chord(r+'4',q),k);return{ask:`Tap ${chName(r,q)} in ${['','first','second'][k]} inversion, starting from the green key.`,marks:{[midi(n[0])]:{c:'lh',t:show(n[0])}},want:n.map(midi),hi:88,why:`From the bottom: <b>${n.map(show).join(' ')}</b>.`,chordAfter:n};}],
+ ()=>{const k=rnd(3),q=pick(['major','minor']),r=R12(q),n=invert(chord(r,q),k),S=['Root position','First inversion','Second inversion'];return{ask:`This is ${chName(r,q)}. Which shape is it?`,view:()=>keyboard({lo:60,hi:88,still:true,marks:marksOf(n)}),choices:S,ans:S[k],why:`The lowest note is ${show(n[0])}, the ${['root','3rd','5th'][k]} of the chord, so it is <b>${S[k].toLowerCase()}</b>.`};},
+ ()=>{const k=1+rnd(2),q=pick(['major','minor']),r=R12(q),c=chord(r,q),a=show(c[k]);return{ask:`In ${chName(r,q)}/${a}, which note does the lowest finger play?`,choices:opts(a,[...c.map(show),show(up(c[0],1,2)),show(up(c[2],1,2))]),ans:a,why:`The letter after the slash is the bass note: <b>${a}</b>.`};},
+ ()=>{const k=1+rnd(2),q=pick(['major','minor']),r=R12(q),n=invert(chord(r,q),k);return{ask:`Tap ${chName(r,q)} in ${['','first','second'][k]} inversion, starting from the green key.`,marks:{[midi(n[0])]:{c:'lh',t:show(n[0])}},want:n.map(midi),hi:88,why:`From the bottom: <b>${n.map(show).join(' ')}</b>.`,chordAfter:n};},
+ ()=>{const k=rnd(3),q=pick(['major','minor']),r=R12(q),c=chord(r,q),n=invert(c,k),nm=chName(r,q),all=[nm,nm+'/'+show(c[1]),nm+'/'+show(c[2])],a=all[k];return{ask:`From the lowest note up, the notes are ${n.map(show).join(' ')}. What is the chord called?`,hear:()=>play(together(n,1.5)),choices:opts(a,[...all,chName(n[0],'major'),chName(n[0],'minor')]),ans:a,why:`Stack the notes in thirds and you get ${c.map(show).join(' ')}: ${nm}. ${k?`The lowest note is ${show(n[0])}, so it is written <b>${a}</b>.`:'The root is at the bottom, so there is no slash.'}`};},
+ ()=>{const q=pick(['major','minor']),r=R12(q),c=chord(r,q),k=1+rnd(2),a=['','First inversion','Second inversion'][k];return{ask:`${chName(r,q)}/${show(c[k])}: which shape is that?`,choices:['Root position','First inversion','Second inversion'],ans:a,why:`${show(c[k])} is the ${k===1?'3rd':'5th'} of ${chName(r,q)}. With the ${k===1?'3rd':'5th'} at the bottom it is the <b>${a.toLowerCase()}</b>.`};}],
 colour:[
- ()=>{const P=['dominant 7th','major 7th','minor 7th'],q=pick(P),r=pick(ROOTS),n=chord(r+'4',q);return{ask:`Which 7th chord is ${n.map(show).join(' ')}?`,view:()=>keyboard({lo:60,hi:83,still:true,marks:marksOf(n)}),hear:()=>play(together(n,1.6)),choices:P,ans:q,why:`${q==='minor 7th'?'Minor':'Major'} triad with a ${q==='major 7th'?'major':'minor'} 7th on top: <b>${chName(r,q)}</b>.`};},
- ()=>{const r=pick(ROOTS),s4=chord(r+'4','sus4'),mj=chord(r+'4','major'),a=show(mj[1]);return{ask:`${chName(r,'sus4')} resolves to ${chName(r,'major')}. Where does ${show(s4[1])} go?`,hear:()=>play([...together(s4,1.1),...together(mj,1.6,1.1)]),choices:opts(a,[show(mj[0]),show(mj[2]),show(up(mj[0],1,2)),show(up(mj[1],0,-1))]),ans:a,why:`The 4th falls one half step to the 3rd: <b>${show(s4[1])} → ${a}</b>.`};},
- ()=>{const P=['major','sus4','dominant 7th'],q=pick(P),n=chord(pick(ROOTS)+'4',q);return{ask:'Which chord do you hear?',hear:()=>play([...together(n,1.4),...seq(n,.3).map(x=>({...x,t:x.t+1.5}))]),choices:['Major','Sus4','Dominant 7th'],ans:q[0].toUpperCase()+q.slice(1),why:`It was <b>${q}</b>. ${SAY[q]}`,after:view(n.map(midi))};},
- ()=>{const q=pick(['sus4','sus2','dominant 7th','major 7th','minor 7th']),r=pick(['C','D','F','G','A']),n=chord(r+'4',q);return{ask:`Build ${chName(r,q)} upwards from the green key.`,marks:{[midi(n[0])]:{c:'lh',t:show(n[0])}},want:n.map(midi),why:`${chName(r,q)} is <b>${n.map(show).join(' ')}</b>.`,chordAfter:n};}],
+ ()=>{const P=['dominant 7th','major 7th','minor 7th'],q=pick(P),r=R12(q),n=chord(r,q);return{ask:`Which 7th chord is ${n.map(show).join(' ')}?`,view:()=>keyboard({lo:60,hi:83,still:true,marks:marksOf(n)}),hear:()=>play(together(n,1.6)),choices:P,ans:q,why:`${q==='minor 7th'?'Minor':'Major'} triad with a ${q==='major 7th'?'major':'minor'} 7th on top: <b>${chName(r,q)}</b>.`};},
+ ()=>{const r=R12('sus4'),s4=chord(r,'sus4'),mj=chord(r,'major'),a=show(mj[1]);return{ask:`${chName(r,'sus4')} resolves to ${chName(r,'major')}. Where does ${show(s4[1])} go?`,hear:()=>play([...together(s4,1.1),...together(mj,1.6,1.1)]),choices:opts(a,[show(mj[0]),show(mj[2]),show(up(mj[0],1,2)),show(up(mj[1],0,-1))]),ans:a,why:`The 4th falls one half step to the 3rd: <b>${show(s4[1])} → ${a}</b>.`};},
+ ()=>{const P=['major','sus4','dominant 7th'],q=pick(P),n=chord(R12(q),q);return{ask:'Which chord do you hear?',hear:()=>play([...together(n,1.4),...seq(n,.3).map(x=>({...x,t:x.t+1.5}))]),choices:['Major','Sus4','Dominant 7th'],ans:cap(q),why:`It was <b>${chName(n[0],q)}</b>. ${SAY[q]}`,after:view(n.map(midi))};},
+ ()=>{const q=pick(['sus4','sus2','dominant 7th','major 7th','minor 7th']),r=R12(q),n=chord(r,q);return{ask:`Build ${chName(r,q)} upwards from the green key.`,marks:{[midi(n[0])]:{c:'lh',t:show(n[0])}},want:n.map(midi),why:`${chName(r,q)} is <b>${n.map(show).join(' ')}</b>.`,chordAfter:n};},
+ ()=>{const P=['dominant 7th','major 7th','minor 7th'],q=pick(P),r=R12(q),n=chord(r,q),a=show(n[3]);return{ask:`Which note is the 7th of ${chName(r,q)}?`,choices:opts(a,spread(n[3],[chord(r,'major 7th')[3],chord(r,'dominant 7th')[3],chord(r,'6th')[3],n[2],n[1]])),ans:a,why:`${chName(r,q)} is ${n.map(show).join(' ')}. Its 7th is <b>${a}</b>, ${q==='major 7th'?'one half step':'one whole step'} below the root.`};},
+ ()=>{const P=['dominant 7th','major 7th','minor 7th','6th'],q=pick(P),r=spell(rnd(12),a=>P.flatMap(x=>chord(a,x))),sp=x=>chord(r,x).map(show).join(' '),a=sp(q);return{ask:`Which notes make ${chName(r,q)}?`,choices:shuffle(P.map(sp)),ans:a,why:`<b>${a}</b>. ${SAY[q]}`};}],
 keychords:[
- ()=>{const k=pick(['C','G','F','D','Am','Dm','Em','Gm']),cs=chordsIn(k),c=pick(cs);return{ask:`In ${keyLong(k)}, which chord is ${c.r}?`,choices:opts(c.name,cs.map(x=>x.name)),ans:c.name,why:`${c.r} is built on note ${numeral(c.r)} of the scale: <b>${c.name}</b>.`};},
- ()=>{const k=pick(['C','G','F','D','Am','Dm','Em','Gm']),cs=chordsIn(k),c=pick(cs);return{ask:`In ${keyLong(k)}, what is the numeral for ${c.name}?`,choices:opts(c.r,cs.map(x=>x.r)),ans:c.r,why:`${show(c.ns[0])} is note ${numeral(c.r)} of ${keyLong(k)}, and the chord is ${c.q}, so it is <b>${c.r}</b>.`};},
- ()=>{const k=pick(['C','G','Am','Dm','Em']),cs=chordsIn(k),q=k.endsWith('m')?[['i','VI','III','v'],['VI','VII','i','VII'],['i','VII','VI','V']]:[['ii','V','I'],['I','V','vi','IV'],['I','IV','V','I']];const p=pick(q),nm=x=>x.map(r=>cs.find(c=>c.r===r).name).join(' – '),a=nm(p);return{ask:`Write ${p.join(' – ')} in ${keyLong(k)}.`,hear:()=>play(p.map((r,i)=>{const c=cs.find(y=>y.r===r);return{t:i*.8,d:.8,m:[midi(c.ns[0])-12,...voice(c.ns).map(midi)],g:.32};})),choices:opts(a,[...q.map(nm),nm([...p].reverse()),nm([p[1],p[0],...p.slice(2)]),nm(p.map((r,i)=>i===1?(r==='V'?(k.endsWith('m')?'iv':'IV'):p[0]):r))]),ans:a,why:`One numeral at a time: <b>${a}</b>.`};}],
+ ()=>{const k=anyKey(),cs=chordsIn(k),c=pick(cs);return{ask:`In ${keyLong(k)}, which chord is ${c.r}?`,choices:opts(c.name,cs.map(x=>x.name)),ans:c.name,why:`${c.r} is built on note ${numeral(c.r)} of the scale: <b>${c.name}</b>.`};},
+ ()=>{const k=anyKey(),cs=chordsIn(k),c=pick(cs);return{ask:`In ${keyLong(k)}, what is the numeral for ${c.name}?`,choices:opts(c.r,cs.map(x=>x.r)),ans:c.r,why:`${show(c.ns[0])} is note ${numeral(c.r)} of ${keyLong(k)}, and the chord is ${c.q}, so it is <b>${c.r}</b>.`};},
+ ()=>{const k=anyKey(),mn=/m$/.test(k),cs=chordsIn(k),q=mn?[['i','VI','III','v'],['VI','VII','i','VII'],['i','VII','VI','V'],['i','iv','V','i']]:[['ii','V','I'],['I','V','vi','IV'],['I','IV','V','I'],['I','vi','IV','V']];const p=pick(q),nm=x=>x.map(r=>cs.find(c=>c.r===r).name).join(' – '),a=nm(p);return{ask:`Write ${p.join(' – ')} in ${keyLong(k)}.`,hear:()=>play(p.map((r,i)=>{const c=cs.find(y=>y.r===r);return{t:i*.8,d:.8,m:[midi(c.ns[0])-12,...voice(c.ns).map(midi)],g:.32};})),choices:opts(a,[...q.map(nm),nm([...p].reverse()),nm([p[1],p[0],...p.slice(2)]),nm(p.map((r,i)=>i===1?(r==='V'?(mn?'iv':'IV'):p[0]):r))]),ans:a,why:`One numeral at a time: <b>${a}</b>.`};},
+ ()=>{const [k]=pick(KEYS),cs=chordsIn(k),a=pretty(k)+' major';return{ask:`${cs[0].name}, ${cs[3].name} and ${cs[4].name} are I, IV and V of which key?`,choices:opts(a,KEYS.map(x=>pretty(x[0])+' major')),ans:a,why:`I names the key: <b>${a}</b>. IV is a fourth above it and V a fifth above.`};},
+ ()=>{const r=pick(MINK),cs=chordsIn(r+'m'),a=cs[7].name;return{ask:`In ${pretty(r)} minor, the scale gives a soft minor v: ${cs[4].name}. Composers often swap it for the major V. Which chord is that?`,choices:opts(a,[cs[4].name,cs[6].name,cs[3].name,cs[2].name]),ans:a,why:`Raise the middle note of ${cs[4].name} and you get <b>${a}</b>: ${cs[7].ns.map(show).join(' ')}. Its 3rd, ${show(cs[7].ns[1])}, is the leading note.`};},
+ ()=>{const k=pick(MAJK),cs=chordsIn(k),[nm,i]=pick([['tonic',0],['subdominant',3],['dominant',4]]),a=cs[i].name;return{ask:`Which chord is the ${nm} of ${pretty(k)} major?`,choices:opts(a,cs.slice(0,6).map(x=>x.name)),ans:a,why:`The ${nm} is chord ${cs[i].r}, built on note ${i+1} of the scale: <b>${a}</b>.`};}],
 cadence:[
- ()=>{const T={authentic:'Full stop (V7 → I)',half:'Comma (ends on V)',plagal:'Amen (IV → I)',deceptive:'Surprise (V7 → vi)'},t=pick(Object.keys(T)),c=CAD(pick(['C','F','D','G']))[t];return{ask:'How does this phrase end?',hear:()=>play(c.ch.map((x,i)=>({t:i*.85,d:i===3?1.6:.85,m:[midi(x.b),...x.v.map(midi)],g:.34}))),choices:Object.values(T),ans:T[t],why:c.say};},
+ ()=>{const T={authentic:'Full stop (V7 → I)',half:'Comma (ends on V)',plagal:'Amen (IV → I)',deceptive:'Surprise (V7 → vi)'},t=pick(Object.keys(T)),k=pick(MAJK),c=CAD(k)[t];return{ask:'How does this phrase end?',hear:()=>play(c.ch.map((x,i)=>({t:i*.85,d:i===3?1.6:.85,m:[midi(x.b),...x.v.map(midi)],g:.34}))),choices:Object.values(T),ans:T[t],why:`In ${pretty(k)} major: ${c.ch.map(x=>x.name).join(' – ')}. ${c.say}`};},
  ()=>{const [k]=pick(KEYS),a=show(scale(k+'4',MAJ)[6]),n=scale(k+'4',MAJ);return{ask:`What is the leading note of ${pretty(k)} major?`,choices:opts(a,[show(n[1]),show(n[3]),show(n[4]),show(n[5])]),ans:a,why:`It is the 7th note, one half step below home: <b>${a}</b>.`};},
- ()=>{const k=pick(['C','G','D','F','Bb','Eb','A']),a=chName(up(k+'4',4,7),'dominant 7th');return{ask:`Which chord is V7 in ${pretty(k)} major?`,choices:opts(a,ROOTS.concat('E','B','Eb').map(r=>chName(r+'4','dominant 7th'))),ans:a,why:`Go up a perfect 5th from ${pretty(k)}: <b>${a}</b>.`};}],
+ ()=>{const k=pick(MAJK),D=pc=>chName(spell(pc,x=>chord(x,'dominant 7th')),'dominant 7th'),a=chName(up(k+'4',4,7),'dominant 7th');return{ask:`Which chord is V7 in ${pretty(k)} major?`,choices:opts(a,SP12.map((_,pc)=>D(pc)).filter(x=>x!==a)),ans:a,why:`Go up a perfect 5th from ${pretty(k)}: <b>${a}</b>.`};},
+ ()=>{const r=R12('dominant 7th'),t=up(r,3,5),a=chName(t,'major');return{ask:`${chName(r,'dominant 7th')} wants to go home. Which major chord does it point to?`,hear:()=>play([...together(chord(r,'dominant 7th'),1.2),...together(chord(up(t,-7,-12),'major'),1.6,1.3)]),choices:opts(a,[chName(up(r,4,7),'major'),chName(up(r,1,2),'major'),chName(up(r,2,4),'major'),chName(up(r,5,9),'major')]),ans:a,why:`A dominant 7th resolves to the chord a 4th above its root: <b>${a}</b>. ${show(chord(r,'dominant 7th')[1])} climbs a half step and ${show(chord(r,'dominant 7th')[3])} falls a half step.`};},
+ ()=>{const [k]=pick(KEYS),n=scale(k+'4',MAJ),pr=(a,b)=>`${show(n[a])} and ${show(n[b])}`,a=pr(6,3);return{ask:`In ${pretty(k)} major, which two notes of V7 form the tritone?`,choices:opts(a,[pr(4,6),pr(0,2),pr(4,1),pr(3,5)]),ans:a,why:`The leading note and the 4th note of the scale: <b>${a}</b>. One wants to rise to ${show(n[0])}, the other to fall to ${show(n[2])}.`};},
+ ()=>{const r=pick(MINK),c=CAD(r+'m').authentic,a=c.ch[2].name;return{ask:`Which chord is V7 in ${pretty(r)} minor?`,hear:()=>play(c.ch.slice(2).map((x,i)=>({t:i*1.1,d:1.2+i*.5,m:[midi(x.b),...x.v.map(midi)],g:.34}))),choices:opts(a,[chName(c.ch[2].b,'minor 7th'),c.ch[1].name+'7',chName(up(c.ch[0].b,1,2),'dominant 7th'),chName(up(c.ch[0].b,6,10),'dominant 7th')]),ans:a,why:`Minor keys borrow the same V7 as the major key on the same note: <b>${a}</b>, going home to ${c.ch[3].name}.`};}],
 analysis:[
  ()=>{const [id,k]=pick([['drive','D minor'],['tronInv','G minor'],['gentle','E minor'],['interArp','A minor']]),x=EX[id],i=rnd(x.ch.length),[t,c]=x.ch[i],end=i+1<x.ch.length?x.ch[i+1][0]:x.n*x.u;
    const ev=x.ev.filter(e=>e[0]>=t&&e[0]<end),ns=[...new Set(ev.flatMap(e=>e.slice(3)).sort((a,b)=>a-b).map(m=>x.names[m%12]))].filter(n=>chordHas(c,n));
@@ -746,7 +1122,11 @@ analysis:[
    ['C♯','Legacy Drive ends A7 → Dm. Which note is not in the D minor key signature?',['C♯','G','E','A'],'<b>C♯</b> is the raised 7th. It makes the ending pull home.'],
    ['The 3rd','In Tron Legacy, Dsus4 turns into D as G falls to F♯. Which note of the chord has arrived?',['The 3rd','The root','The 5th','The 7th'],'A sus4 chord holds back its <b>3rd</b>. F♯ is the 3rd of D.']]);
    return{ask,choices:shuffle(ch),ans:a,why};},
- ()=>{const [id,k]=pick([['drive','Dm'],['driveEnd','Dm'],['gentle','Em'],['interArp','Am']]),x=EX[id],[t,c,r]=pick(x.ch);return{ask:`${x.t} is in ${keyLong(k)} here. What is the numeral for ${c}?`,choices:opts(r,k==='Dm'?['i','VI','III','v','V7','iv']:['i','VII','VI','III','iv','V']),ans:r,why:`<b>${r}</b>. The whole passage goes ${x.ch.map(y=>y[2]).join(' – ')}.`};}]
+ ()=>{const [id,k]=pick([['drive','Dm'],['driveEnd','Dm'],['gentle','Em'],['interArp','Am']]),x=EX[id],[t,c,r]=pick(x.ch);return{ask:`${x.t} is in ${keyLong(k)} here. What is the numeral for ${c}?`,choices:opts(r,k==='Dm'?['i','VI','III','v','V7','iv']:['i','VII','VI','III','iv','V']),ans:r,why:`<b>${r}</b>. The whole passage goes ${x.ch.map(y=>y[2]).join(' – ')}.`};},
+ ()=>{const mn=rnd(2),i=pick([0,1,2,3,4,5,7,8,9,10,11]),[k,sg,m]=KEYS[i],[k2,,m2]=KEYS[(i+1)%12],r7=show(scale(m+'4',MIN.harmonic)[6]),a=mn?pretty(m)+' minor':pretty(k)+' major';
+   return{ask:`A piece has ${sigText(sg)} in its signature. It ends on ${pretty(mn?m:k)} in the bass${mn?`, and ${r7} keeps appearing as an accidental`:', and there are no accidentals'}. What key is it in?`,view:()=>staff({sig:sg,width:190}),choices:opts(a,[pretty(k)+' major',pretty(m)+' minor',pretty(k2)+' major',pretty(m2)+' minor']),ans:a,why:`${cap(sigText(sg))} can mean ${pretty(k)} major or ${pretty(m)} minor. ${mn?`The last bass note and the raised 7th, ${r7}, both point to <b>${a}</b>.`:`It ends on ${pretty(k)} and nothing is raised, so it is <b>${a}</b>.`}`};},
+ ()=>{const q=pick(['major','minor','dominant 7th','major 7th','minor 7th','sus4']),r=R12(q),n=chord(r,q),a=chName(r,q);return{ask:`One bar contains these notes, in this order: ${shuffle(n).map(show).join(', ')}. Which chord is it?`,hear:()=>play([...seq(n,.3),...together(n,1.4,n.length*.3+.1)]),choices:opts(a,[chName(n[1],'minor'),chName(n[1],'major'),chName(n[2],'major'),chName(r,q==='minor'?'major':'minor'),chName(n[2],'minor')]),ans:a,why:`Put them in thirds: ${n.map(show).join(' ')}. The bottom of that stack is the root, so it is <b>${a}</b>.`};},
+ ()=>{const k=pick(MAJK),p=pick(Object.keys(PATS)),t=shift(k),C=[['A2','C3','E3','A3'],['F2','A2','C3','F3']].map(x=>x.map(t));return{ask:'Which left-hand pattern is this?',hear:()=>{const sp=60/96/4;play(C.flatMap((ns,bar)=>PATS[p][1].map(([t0,d,ix])=>({t:(bar*16+t0)*sp,d:d*sp,m:ix.map(i=>midi(ns[i])),g:.26}))));},choices:Object.values(PATS).map(x=>x[0]),ans:PATS[p][0],why:`<b>${PATS[p][0]}.</b> ${PATS[p][2]}`};}]
 };
 function chordHas(c,n){const m=c.match(/^([A-G][♭♯]?)(maj7|m7|sus4|m|6|7)?/),q={maj7:'major 7th',m7:'minor 7th',sus4:'sus4',m:'minor',6:'6th',7:'dominant 7th'}[m[2]]||'major';return chord(m[1].replace('♭','b').replace('♯','#')+'4',q).map(show).includes(n);}
 const keyLong=k=>k.endsWith('m')?pretty(k.slice(0,-1))+' minor':pretty(k)+' major';
@@ -759,9 +1139,6 @@ function readNote(clef){const R=clef==='treble'?['E4','F4','G4','A4','B4','C5','
    why:`<b>${a}</b>. `+(k>=0&&k<=8?(k%2?`Spaces from the bottom: ${clef==='treble'?'F A C E':'A C E G'}.`:`Lines from the bottom: ${clef==='treble'?'E G B D F':'G B D F A'}.`):'Count on from the nearest line you know.')};}
 
 /* ══ lessons ═════════════════════════════════════════════ */
-const updown=(r,pat,o,f)=>{const n=scale(r+o,pat),d=[...n].reverse().slice(1),g=[...f].reverse().slice(1);return line([...n,...d],[...f,...g],[...Array(14).fill(2),4]);};
-const SC=(name,r,pat,ro,lo,rf,lf,tip)=>drill(name,updown(r,pat,ro,rf),updown(r,pat,lo,lf),tip);
-const F1=[1,2,3,1,2,3,4,5],F2=[5,4,3,2,1,3,2,1];
 const gold=(f,label)=>Object.assign(f,{label});
 const L=[
 {id:'keys',t:'Keys and half steps',terms:[['note','nốt'],['half step','nửa cung'],['whole step','một cung'],['sharp','dấu thăng'],['flat','dấu giáng'],['octave','quãng tám']],
@@ -778,52 +1155,46 @@ const L=[
  lab:['staff'],
  dr:()=>[drill('Around middle C',line(['C4','D4','E4','F4','G4','F4','E4','D4','C4'],[1,2,3,4,5,4,3,2,1],[2,2,2,2,2,2,2,2,16]),line(['C4','B3','A3','G3','F3','G3','A3','B3','C4'],[1,2,3,4,5,4,3,2,1],[2,2,2,2,2,2,2,2,16]),'Both thumbs share middle C and the hands mirror each other. Say the letter names out loud.')]},
 {id:'interval',t:'Intervals',terms:[['interval','quãng'],['third','quãng ba'],['fifth','quãng năm'],['major','trưởng'],['minor','thứ'],['perfect','đúng']],
- p:['An <b>interval</b> is the distance between two notes. The number comes from counting letter names, including both ends: C to G is C D E F G, a <b>fifth</b>.','The quality (major, minor or perfect) comes from counting half steps. C to E is a major third, with 4 half steps. C to E♭ is a minor third, with 3.'],
- lab:['interval'],ex:()=>[excerpt('wukong','Wukong’s left hand is <b>A, E, A</b>: a perfect fifth with a perfect fourth on top. There is no third, so it sounds ancient and neither major nor minor.')],
- dr:()=>[drill('Growing intervals',line(['C4','D4','C4','E4','C4','F4','C4','G4'],[1,2,1,3,1,4,1,5],2),line(['C3','D3','C3','E3','C3','F3','C3','G3'],[5,4,5,3,5,2,5,1],2),'Say each one as you play it: second, third, fourth, fifth.'),
-  drill('Wukong’s open fifths',null,line([['A2','E3','A3'],['A2','E3','A3'],['F2','C3','F3'],['F2','C3','F3']],[[5,2,1],[5,2,1],[5,2,1],[5,2,1]],[8,8,8,8]),'Fifth plus fourth. The hand shape stays the same as it moves.')]},
+ p:['An <b>interval</b> is the distance between two notes. The number comes from counting letter names, including both ends: C to G is C D E F G, a <b>fifth</b>.','The quality (major, minor or perfect) comes from counting half steps. C to E is a major third, with 4 half steps. C to E♭ is a minor third, with 3.','An interval sounds the same wherever you start it. D to A is a fifth just as C to G is, so everything below can start from any of the twelve notes, going up or down.'],
+ lab:['interval','intervalAll'],ear:['interval'],ex:()=>[excerpt('wukong','Wukong’s left hand is <b>A, E, A</b>: a perfect fifth with a perfect fourth on top. There is no third, so it sounds ancient and neither major nor minor.')],
+ dr:()=>[pickDrill([['Start on',K12,'C']],growDrill),pickDrill([['Key',K12,'C']],thirdsDrill),pickDrill([['Start on',K12,'C']],wideDrill),pickDrill([['Start on',N12,9]],openDrill)]},
 {id:'major',t:'The major scale',terms:[['scale','âm giai / gam'],['major scale','gam trưởng'],['degree','bậc'],['tonic','âm chủ']],
- p:['A <b>major scale</b> is a recipe: <b>whole, whole, half, whole, whole, whole, half</b>. Start on any key, follow the recipe, and you get that key’s major scale.','From C it uses only white keys, because the two places where white keys touch (E–F and B–C) are exactly where the recipe wants half steps. From any other key you need at least one black key.'],
- lab:['major'],ex:()=>[excerpt('celestial','Every note here belongs to <b>C major</b>. Listen to how settled it feels when C arrives in bar 32.')],
- dr:()=>[SC('C major','C',MAJ,4,3,F1,F2,'Right thumb passes under after 3 on the way up. The left hand’s 3 crosses over after the thumb.'),SC('G major','G',MAJ,4,3,F1,F2,'The same fingers as C, with one black key: <b>F♯</b>.'),SC('F major','F',MAJ,4,3,[1,2,3,4,1,2,3,4],F2,'The right hand is different here. Finger <b>4 takes B♭</b>, and then the thumb passes under.')]},
+ p:['A <b>major scale</b> is a recipe: <b>whole, whole, half, whole, whole, whole, half</b>. Start on any key, follow the recipe, and you get that key’s major scale.','From C it uses only white keys, because the two places where white keys touch (E–F and B–C) are exactly where the recipe wants half steps. From any other key you need at least one black key.','Musicians number the notes of a scale from 1 to 7. A tune written as numbers can be played in any key, which is what the second box below does.'],
+ lab:['major','tune'],ref:['major'],ear:['degree'],ex:()=>[excerpt('celestial','Every note here belongs to <b>C major</b>. Listen to how settled it feels when C arrives in bar 32.')],
+ dr:()=>[pickDrill([['Key',K12,'C']],k=>fiveDrill('major',k)),pickDrill([['Key',K12,'C']],k=>scaleDrill('major',k)),pickDrill([['Key',K12,'C']],scaleTriadsDrill)]},
 {id:'circle',t:'Keys and the circle of fifths',terms:[['key','giọng'],['key signature','hoá biểu'],['circle of fifths','vòng quãng năm'],['relative minor','giọng thứ song song']],
  p:['A <b>key</b> is a home note plus its scale. Instead of writing the same sharps over and over, music puts them once at the start: the <b>key signature</b>.','Go up a fifth and you gain a sharp. Go down a fifth and you gain a flat. Join the ends and you get a circle of twelve. Each major key also shares its signature with a <b>relative minor</b>, three half steps below.'],
- lab:['circle'],ex:()=>[excerpt('yequ','Ye Qu has <b>four flats</b>: B♭, E♭, A♭ and D♭. That signature belongs to A♭ major and F minor, and this piece lives in F minor. The gold notes are <b>E natural</b>, which is not in the signature. The next lesson explains why it’s there.',{gold:gold(m=>m%12===4,'E natural')})],
- dr:()=>[SC('D major','D',MAJ,4,3,F1,F2,'Two sharps: F♯ and C♯.'),SC('B♭ major','Bb',MAJ,3,2,[2,1,2,3,1,2,3,4],[3,2,1,4,3,2,1,3],'Two flats. Thumbs never land on black keys, so the scale starts on finger 2 or 3.'),SC('A♭ major','Ab',MAJ,3,2,[3,4,1,2,3,1,2,3],[3,2,1,4,3,2,1,3],'Ye Qu’s four flats. Both thumbs play C.')]},
+ lab:['circle'],ref:['sigs'],ex:()=>[excerpt('yequ','Ye Qu has <b>four flats</b>: B♭, E♭, A♭ and D♭. That signature belongs to A♭ major and F minor, and this piece lives in F minor. The gold notes are <b>E natural</b>, which is not in the signature. The next lesson explains why it’s there.',{gold:gold(m=>m%12===4,'E natural')})],
+ dr:()=>[pickDrill([['Key',KEYS.map((k,i)=>[i,`${pretty(k[0])} + ${pretty(MINK[i])}m`]),0]],relDrill),pickDrill([['Key',K12,'D']],k=>scaleDrill('major',k))]},
 {id:'minor',t:'Minor keys',terms:[['minor scale','gam thứ'],['harmonic minor','thứ hoà thanh'],['melodic minor','thứ giai điệu'],['leading note','âm dẫn']],
- p:['<b>Natural minor</b> uses the same keys as its relative major but starts from a different home. A minor uses the white keys, just like C major.','Its 7th note is a whole step from home, so it doesn’t pull very hard. Composers often raise it by a half step to make a <b>leading note</b>, and that gives <b>harmonic minor</b>. It’s why pieces in minor keys keep showing one extra sharp or natural.'],
- lab:['minor'],ex:()=>[excerpt('mojitoLead','Mojito is in A minor, but it uses <b>G♯</b>. That gold note is the raised 7th. Try the bar with a plain G and the pull towards A minor goes away.',{gold:gold(m=>m%12===8,'G♯, the leading note')})],
- dr:()=>[SC('A natural minor','A',MIN.natural,3,2,F1,F2,'All white keys, the same fingers as C major.'),SC('A harmonic minor','A',MIN.harmonic,3,2,F1,F2,'Feel the wide reach from F to <b>G♯</b>, then the short step home.'),SC('F harmonic minor','F',MIN.harmonic,4,3,[1,2,3,4,1,2,3,4],F2,'Ye Qu’s home scale, with its E natural.')]},
+ p:['<b>Natural minor</b> uses the same keys as its relative major but starts from a different home. A minor uses the white keys, just like C major.','Its 7th note is a whole step from home, so it doesn’t pull very hard. Composers often raise it by a half step to make a <b>leading note</b>, and that gives <b>harmonic minor</b>. It’s why pieces in minor keys keep showing one extra sharp or natural.','There are twelve minor keys, one beside each major key on the circle. In a few of them the raised 7th needs a <b>double sharp</b>, written ×: in G♯ minor it is F×, which is the white key G.'],
+ lab:['minor','parallel','tuneMinor'],ref:['minor'],ear:['scale'],ex:()=>[excerpt('mojitoLead','Mojito is in A minor, but it uses <b>G♯</b>. That gold note is the raised 7th. Try the bar with a plain G and the pull towards A minor goes away.',{gold:gold(m=>m%12===8,'G♯, the leading note')})],
+ dr:()=>[pickDrill([['Key',M12,'A']],k=>fiveDrill('minor',k)),pickDrill([['Key',M12,'A'],['Kind',['natural','harmonic','melodic'].map(x=>[x,cap(x)]),'harmonic']],(k,kind)=>scaleDrill('minor',k,kind))]},
 {id:'triad',t:'Triads',terms:[['chord','hợp âm'],['triad','hợp âm ba'],['root','âm gốc'],['diminished','giảm'],['augmented','tăng']],
- p:['A <b>triad</b> is three notes: a <b>root</b>, the <b>3rd</b> above it and the <b>5th</b> above it. On white keys, play one, skip one, play one, skip one, play one.','The 3rd sets the mood. Four half steps up gives <b>major</b>, and three gives <b>minor</b>. Squeeze the 5th as well and you get <b>diminished</b>. Stretch it and you get <b>augmented</b>.'],
- lab:['triad'],ex:()=>[excerpt('drive','Legacy Drive uses one plain triad per bar: <b>D minor, B♭ major, F major, A minor</b>. The right hand simply plays each triad one note at a time.')],
- dr:()=>[drill('White-key triads',line([['C4','E4','G4'],['D4','F4','A4'],['E4','G4','B4'],['F4','A4','C5'],['G4','B4','D5'],['F4','A4','C5'],['E4','G4','B4'],['D4','F4','A4']],Array(8).fill([1,3,5]),4),line([['C3','E3','G3'],['D3','F3','A3'],['E3','G3','B3'],['F3','A3','C4'],['G3','B3','D4'],['F3','A3','C4'],['E3','G3','B3'],['D3','F3','A3']],Array(8).fill([5,3,1]),4),'Keep the hand shape and slide. Name each one: major, minor, minor, major, major.'),
-  drill('Major to minor',line([['C4','E4','G4'],['C4','Eb4','G4'],['F4','A4','C5'],['F4','Ab4','C5'],['G4','B4','D5'],['G4','Bb4','D5']],Array(6).fill([1,3,5]),[8,8,8,8,8,8]),null,'Only the middle finger moves, one half step down.')]},
+ p:['A <b>triad</b> is three notes: a <b>root</b>, the <b>3rd</b> above it and the <b>5th</b> above it. On white keys, play one, skip one, play one, skip one, play one.','The 3rd sets the mood. Four half steps up gives <b>major</b>, and three gives <b>minor</b>. Squeeze the 5th as well and you get <b>diminished</b>. Stretch it and you get <b>augmented</b>.','Twelve roots and four kinds make 48 triads. They are all in the table below, and every one follows the same two counts of half steps.'],
+ lab:['triad'],ref:['triads'],ear:['triad'],ex:()=>[excerpt('drive','Legacy Drive uses one plain triad per bar: <b>D minor, B♭ major, F major, A minor</b>. The right hand simply plays each triad one note at a time.')],
+ dr:()=>[pickDrill([['Root',N12,0]],triadDrill),pickDrill([['Key',K12,'C']],scaleTriadsDrill)]},
 {id:'invert',t:'Inversions',terms:[['inversion','thể đảo'],['root position','thể gốc'],['bass','âm trầm / bè trầm']],
  p:['A chord keeps its name whichever note is lowest. With the root at the bottom it’s in <b>root position</b>. Move the root to the top and it’s in <b>first inversion</b>. Do it again for <b>second inversion</b>.','Inversions let your hand stay still while the chords change, and they let the <b>bass line</b> move by step. A slash shows the bass note: <b>G/B</b> means a G chord with B at the bottom.'],
- lab:['invert'],ex:()=>[excerpt('tronInv','Tron Legacy opens with inversions. The lowest notes go <b>G, F, E♭, C, B♭</b>, a falling line made by choosing which chord note goes at the bottom.'),excerpt('gentle','Here the bass notes go <b>E, D, C, B, A</b>, straight down the scale. The B comes from playing G major in first inversion, G/B. From the B on, the line moves up an octave to stay within reach.')],
- dr:()=>[drill('C major, three shapes',line([['C4','E4','G4'],['E4','G4','C5'],['G4','C5','E5'],['E4','G4','C5']],[[1,3,5],[1,2,5],[1,3,5],[1,2,5]],4),line([['C3','E3','G3'],['E3','G3','C4'],['G3','C4','E4'],['E3','G3','C4']],[[5,3,1],[5,3,1],[5,2,1],[5,3,1]],4),'Watch the fingering: the middle finger changes with the shape.'),
-  drill('Broken inversions',line(['C4','E4','G4','C5','E4','G4','C5','E5','G4','C5','E5','G5','C5'],[1,2,3,5,1,2,4,5,1,2,4,5,2],[1,1,1,1,1,1,1,1,1,1,1,1,4]),null,'One group per beat. Then try it in F and G.')]},
+ lab:['invert','smooth'],ref:['inversions'],ear:['invert'],ex:()=>[excerpt('tronInv','Tron Legacy opens with inversions. The lowest notes go <b>G, F, E♭, C, B♭</b>, a falling line made by choosing which chord note goes at the bottom.'),excerpt('gentle','Here the bass notes go <b>E, D, C, B, A</b>, straight down the scale. The B comes from playing G major in first inversion, G/B. From the B on, the line moves up an octave to stay within reach.')],
+ dr:()=>[pickDrill([['Root',N12,0],['Kind',[['major','Major'],['minor','Minor']],'major']],shapesDrill),pickDrill([['Root',N12,0],['Kind',[['major','Major'],['minor','Minor']],'major']],brokenInvDrill),pickDrill([['Key',K12,'C']],cadTriadDrill)]},
 {id:'colour',t:'Sevenths and suspended chords',terms:[['seventh chord','hợp âm bảy'],['dominant seventh','hợp âm bảy át'],['suspended','hợp âm treo'],['resolve','giải quyết']],
  p:['Add one more third on top of a triad and you get a <b>seventh chord</b>. The <b>dominant 7th</b> (A7) pushes forward. The <b>major 7th</b> (Fmaj7) floats. The <b>minor 7th</b> (Am7) is mellow.','A <b>suspended</b> chord holds back the 3rd and plays the 4th or 2nd instead. When a sus4 falls to the 3rd, we say it <b>resolves</b>.'],
- lab:['colour'],ex:()=>[excerpt('tronSus','Two bars of <b>Dsus4</b>, then two of <b>D</b>. The gold note is G falling to F♯. That one half step is the whole event.',{gold:gold(m=>m%12===7||m%12===6,'G, then F♯')}),excerpt('interArp','Interstellar’s big theme uses <b>Fmaj7, G6, Am, G6</b>. The gold E is in every chord, so the harmony moves while one note stays still.',{gold:gold(m=>m%12===4,'E, in every chord')})],
- dr:()=>[drill('Sus4 and release',line([['D4','G4','A4'],['D4','F#4','A4'],['G4','C5','D5'],['G4','B4','D5'],['A4','D5','E5'],['A4','C#5','E5']],[[1,4,5],[1,3,5],[1,4,5],[1,3,5],[1,4,5],[1,3,5]],8),line([['D2','D3'],['G2','G3'],['A2','A3']],[[5,1],[5,1],[5,1]],16),'Lean on the sus chord and relax into the release.'),
-  drill('Four sevenths',line([['F4','A4','C5','E5'],['G4','B4','D5','F5'],['A4','C5','E5','G5'],['D4','F4','A4','C5']],Array(4).fill([1,2,3,5]),8),null,'Fmaj7, G7, Am7, Dm7. All white keys, three different colours.')]},
+ lab:['colour','sevenths'],ref:['colours'],ear:['colour'],ex:()=>[excerpt('tronSus','Two bars of <b>Dsus4</b>, then two of <b>D</b>. The gold note is G falling to F♯. That one half step is the whole event.',{gold:gold(m=>m%12===7||m%12===6,'G, then F♯')}),excerpt('interArp','Interstellar’s big theme uses <b>Fmaj7, G6, Am, G6</b>. The gold E is in every chord, so the harmony moves while one note stays still.',{gold:gold(m=>m%12===4,'E, in every chord')})],
+ dr:()=>[pickDrill([['Root',N12,2]],susDrill),pickDrill([['Root',N12,0]],sevenKindsDrill),pickDrill([['Key',K12,'C']],keySeventhsDrill)]},
 {id:'keychords',t:'Chords in a key',terms:[['progression','vòng hoà âm'],['tonic','chủ'],['subdominant','hạ át'],['dominant','át']],
  p:['Build a triad on each note of a scale and you get that key’s family of chords. We number them with Roman numerals: capitals for major, small letters for minor.','Numerals show what a chord <b>does</b>, not just what it is. <b>I</b> is home, <b>IV</b> moves away and <b>V</b> pulls back. Learn a progression as numerals and you can play it in any key.'],
- lab:['keychords'],ex:()=>[excerpt('drive','In D minor these four chords are <b>i – VI – III – v</b>. The last one is a small v, a soft pull. That suits a loop, because it never fully lands.'),excerpt('celestial','<b>ii – V – V7 – I</b> in C major. It’s one of the most common ways to get home.')],
- dr:()=>[drill('Legacy Drive, close together',line([['D4','F4','A4'],['D4','F4','Bb4'],['C4','F4','A4'],['C4','E4','A4']],[[1,3,5],[1,2,5],[1,3,5],[1,2,5]],8),line([['D2','D3'],['Bb1','Bb2'],['F2','F3'],['A2','A3']],Array(4).fill([5,1]),8),'With inversions the right hand barely moves: <b>one or two notes change</b> each time, each by a single step.'),
-  drill('ii – V – I in C',line([['D4','F4','A4'],['D4','G4','B4'],['C4','E4','G4']],[[1,3,5],[1,3,5],[1,3,5]],[8,8,16]),line(['D3','G2','C3'],[2,5,2],[8,8,16]),'Then try it in G: Am, D, G.')]},
+ lab:['keychords'],ref:['keychords'],ear:['keychords'],ex:()=>[excerpt('drive','In D minor these four chords are <b>i – VI – III – v</b>. The last one is a small v, a soft pull. That suits a loop, because it never fully lands.'),excerpt('celestial','<b>ii – V – V7 – I</b> in C major. It’s one of the most common ways to get home.')],
+ dr:()=>[pickDrill([['Key',K12,'C'],['Chords',PROG.major.slice(0,5).map(([n],i)=>[i,n.join(' – ')]),1]],(k,i)=>progDrill(k,PROG.major[i][0])),pickDrill([['Key',M12,'D'],['Chords',PROG.minor.slice(0,5).map(([n,t],i)=>[i,n.join(' – ')+(t?` (${t})`:'')]),3]],(k,i)=>progDrill(k+'m',PROG.minor[i][0]))]},
 {id:'cadence',t:'Tension and endings',terms:[['cadence','kết'],['leading note','âm dẫn'],['tritone','quãng ba cung'],['dominant','át']],
- p:['A <b>cadence</b> is how a phrase ends, like punctuation. <b>V7 → I</b> is a full stop. Ending on V is a comma.','V7 works because it holds two restless notes. The <b>leading note</b> wants to climb a half step, and the chord’s <b>7th</b> wants to fall. Together they make a <b>tritone</b>, and home is where it relaxes.'],
- lab:['cadence'],ex:()=>[excerpt('driveEnd','Legacy Drive loops on a soft minor v, then saves the real pull for the end: <b>A7 → Dm</b>. The gold <b>C♯</b> is the leading note.',{gold:gold(m=>m%12===1,'C♯, the leading note')}),excerpt('gentle','The same trick in E minor. The major <b>B chord</b> in bar 23 brings in D♯, one half step below E.',{gold:gold(m=>m%12===3,'D♯, the leading note')})],
- dr:()=>[drill('Squeeze and release',line([['C#4','G4'],['D4','F4'],['C#4','G4'],['D4','F4']],[[2,5],[2,4],[2,5],[2,4]],8),line(['A2','D3','A2','D3'],[4,1,4,1],8),'A7 → Dm. The two right-hand notes close in, each by one step.'),
-  drill('I – IV – V7 – I',line([['C4','E4','G4'],['C4','F4','A4'],['B3','F4','G4'],['C4','E4','G4']],[[1,3,5],[1,3,5],[1,4,5],[1,3,5]],[8,8,8,8]),line(['C3','F3','G3','C3'],[5,2,1,5],8),'Learn this one in every key you meet. It covers a surprising number of songs.')]},
+ p:['A <b>cadence</b> is how a phrase ends, like punctuation. <b>V7 → I</b> is a full stop. Ending on V is a comma.','V7 works because it holds two restless notes. The <b>leading note</b> wants to climb a half step, and the chord’s <b>7th</b> wants to fall. Together they make a <b>tritone</b>, and home is where it relaxes.','Every key has its own V7, and minor keys use the same one as the major key on the same note. The table below lists all twenty-four.'],
+ lab:['cadence'],ref:['cadences'],ear:['cadence'],ex:()=>[excerpt('driveEnd','Legacy Drive loops on a soft minor v, then saves the real pull for the end: <b>A7 → Dm</b>. The gold <b>C♯</b> is the leading note.',{gold:gold(m=>m%12===1,'C♯, the leading note')}),excerpt('gentle','The same trick in E minor. The major <b>B chord</b> in bar 23 brings in D♯, one half step below E.',{gold:gold(m=>m%12===3,'D♯, the leading note')})],
+ dr:()=>[pickDrill([['Major key',K12,'C']],squeezeDrill),pickDrill([['Minor key',M12,'D']],k=>squeezeDrill(k+'m')),pickDrill([['Major key',K12,'C']],cadDrill),pickDrill([['Minor key',M12,'A']],k=>cadDrill(k+'m'))]},
 {id:'analysis',t:'How your pieces are built',terms:[['accompaniment','phần đệm'],['pentatonic','ngũ cung'],['broken chord','hợp âm rải'],['chromatic','nửa cung']],
  p:['You can now take a page apart with three questions. <b>What is home?</b> Check the signature, the last bass note, and any raised 7th. <b>What are the chords?</b> Collect the notes in each bar and stack them in thirds. <b>What is the pattern?</b> See how the left hand spreads the chord out.','This makes a piece much easier to learn. You remember “four chords, broken upwards” instead of a hundred separate notes.'],
- lab:['pattern'],ex:()=>[excerpt('wukong','The right hand uses only <b>A, C, E and G</b>. All four belong to the <b>pentatonic</b> scale A C D E G, the five-note sound behind a lot of East Asian music.'),excerpt('interArp','<b>Pattern:</b> the left hand rolls each chord up and back, twice a bar. <b>Chords:</b> VI – VII – i – VII. <b>Tune:</b> A, B, C, D on the first beat, one step higher each time the chord changes, always answered by E.')],
+ lab:['finder','pattern'],ear:['pattern'],ex:()=>[excerpt('wukong','The right hand uses only <b>A, C, E and G</b>. All four belong to the <b>pentatonic</b> scale A C D E G, the five-note sound behind a lot of East Asian music.'),excerpt('interArp','<b>Pattern:</b> the left hand rolls each chord up and back, twice a bar. <b>Chords:</b> VI – VII – i – VII. <b>Tune:</b> A, B, C, D on the first beat, one step higher each time the chord changes, always answered by E.')],
  dr:()=>[drill('Interstellar’s roll',null,line(['F2','C3','E3','A3','E3','C3','F2','C3','E3','A3','E3','C3','G2','D3','E3','B3','E3','D3','G2','D3','E3','B3','E3','D3','A2','C3','E3','C4','E3','C3','A2','C3','E3','C4','E3','C3'],[5,3,2,1,2,3,5,3,2,1,2,3,5,3,2,1,2,3,5,3,2,1,2,3,5,4,2,1,2,4,5,4,2,1,2,4],1),'One bar each of Fmaj7, G6 and Am, rolling twice a bar. The top note is a stretch, so let your wrist travel towards the thumb instead of holding the whole shape. If it hurts, stop.',3),
-  drill('Write your own',line([['C4','E4','A4'],['C4','F4','A4'],['C4','E4','G4'],['B3','D4','G4']],[[1,2,5],[1,3,5],[1,3,5],[1,2,5]],16),line(['A2','E3','A3','E3','F2','C3','F3','C3','C3','G3','C4','G3','G2','D3','G3','D3'],[5,2,1,2,5,2,1,2,5,2,1,2,5,2,1,2],4),'Am, F, C, G. Learn it as written, then change the left hand using a pattern from the top of this lesson.')]}
+  pickDrill([['Key',K12,'C']],ownDrill)]}
 ];
 
 /* ══ saved scores ════════════════════════════════════════ */
@@ -888,9 +1259,11 @@ function lesson(l,i){
   const a=h('article','lesson');a.append(h('div','eyebrow',`Lesson ${i+1} of ${L.length}`),h('h2','',l.t));
   const t=h('div','terms');l.terms.forEach(([e,v])=>t.append(h('span','term',`<b>${e}</b> · <span lang="vi">${v}</span>`)));a.append(t,h('div','prose',l.p.map(x=>`<p>${x}</p>`).join('')));
   a.append(h('h3','','Try it'),...l.lab.map(k=>LAB[k]()));
+  if(l.ref)a.append(h('h3','','In every key'),h('p','hint','The whole lesson written out twelve times over. Use it to look things up, or play down a column and listen to what stays the same.'),...l.ref.map(k=>REF[k]()));
   if(l.ex)a.append(h('h3','','In your music'),...l.ex());
+  if(l.ear)a.append(h('h3','','Train your ear'),...l.ear.map(k=>EAR[k]()));
   a.append(h('h3','','Practice'),practice([l.id]));
-  a.append(h('h3','','At the piano'),h('p','hint','Four clicks count you in (three in 3/4). The tempo slider is at the top. Fingers are numbered from the thumb, 1 to 5.'),...l.dr());
+  a.append(h('h3','','At the piano'),h('p','hint','Four clicks count you in (three in 3/4). The tempo slider is at the top. Fingers are numbered from the thumb, 1 to 5.'+(i>2?' Pick a key above each exercise: the notes and the fingering change with it.':'')),...l.dr());
   const f=h('div','foot2');const link=(j,s_)=>{const x=h('a','',s_);x.href='#'+L[j].id;return x;};
   f.append(i?link(i-1,'← '+L[i-1].t):h('span'),i<L.length-1?link(i+1,L[i+1].t+' →'):h('span'));a.append(f);return a;
 }
