@@ -10,6 +10,32 @@ and it works with the wifi off.
 
 https://koaha.github.io/musesheet/
 
+## Theory Room
+
+Thirteen lessons in one page: keys, rhythm, reading, intervals, major scales,
+the circle of fifths, minor keys, triads, inversions, sevenths, chords in a
+key, cadences, and how the pieces here are built. Each lesson has an
+interactive picture, a ten-question practice round (look, listen or play) and
+piano exercises with fingering. Key terms are given in English and
+Vietnamese. Scores are kept in the browser.
+
+From lesson 4 on, nothing is tied to C. Intervals start from any of the
+twelve notes, going up or down. Scales, chords, inversions, chord families
+and cadences can be moved to every major and minor key, and each lesson has
+tables that write the whole topic out twelve times, an ear trainer, and
+exercises that regenerate their notes and fingering for the key you pick.
+
+The page is built from `Theory/src/`:
+
+    python3 Theory/src/build.py     writes Theory/theory.html
+    node Theory/src/check.js        checks spelling, fingering, questions and excerpts
+
+The excerpts are copied note for note from the FULL array of each practice
+page, so if a page's notes change, the EX constant in the theory page needs
+the same change.
+
+https://koaha.github.io/musesheet/Theory/theory.html
+
 ## Contents
 
 ### Celestial Symphony (Black Myth: Wukong)
@@ -124,6 +150,8 @@ https://koaha.github.io/musesheet/Ye%20Qu/ye-qu-gentle.html
 ## Repository layout
 
     index.html              library index, links to every page
+    Theory/theory.html      the theory lessons
+    Theory/src/             sources and checks for the theory page
     <Song>/<page>.html      the practice page
     <Song>/midi/            MIDI generated from that page
     <Song>/sheets/          source scores, not tracked in git

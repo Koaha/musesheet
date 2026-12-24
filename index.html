@@ -68,6 +68,13 @@ h1{font-size:clamp(34px,6vw,56px);font-weight:900;letter-spacing:.01em;margin:14
 .entry.hide{display:none}
 .noresult{font-size:15px;color:var(--ink-3);padding:24px 2px}
 
+.theory{display:grid;gap:6px;margin-top:34px;padding:22px 24px;background:var(--paper);
+  border:1px solid var(--rule);border-left:5px solid var(--gold);box-shadow:var(--shadow);
+  text-decoration:none;color:var(--ink)}
+.theory:hover{background:var(--gold-soft)}
+.theory:focus-visible{outline:2px solid var(--rh);outline-offset:2px}
+.theory h2{font-size:clamp(24px,4vw,32px)}
+.theory .go{font-weight:600;font-size:14.5px;color:var(--rh);margin-top:4px}
 .entry{background:var(--paper);border:1px solid var(--rule);box-shadow:var(--shadow);
   margin-bottom:20px;overflow:hidden}
 .entry-top{padding:22px 24px 18px;display:grid;gap:8px}
@@ -105,6 +112,13 @@ footer a{color:var(--ink-2)}
   <h1>Practice Room</h1>
   <p class="sub">Arrangements worked out key by key, hand by hand — each one a page you can prop on the music stand and play along with. Everything here runs offline.</p>
 </header>
+
+<a class="theory" href="Theory/theory.html">
+  <span class="tag">Learn · 13 lessons</span>
+  <h2>Theory Room</h2>
+  <span class="note">Music theory from the names of the keys to cadences, taught with excerpts from the pieces below. Every lesson has something to touch, a practice round and exercises for the piano, and from intervals onward everything works in all twelve keys.</span>
+  <span class="go">Open the lessons</span>
+</a>
 
 <span class="count" id="count"></span>
 <div class="summary" id="summary"></div>
